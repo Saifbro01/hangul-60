@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;700;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #07070f;
+  --color-navy: #0b0d1f;
+  --color-charcoal: #15162a;
+  --color-accent: #8b5cf6;
+  --color-electric: #3b82f6;
+  --color-success: #22c55e;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-korean: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #07070f;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+}
+
+.korean {
+  font-family: var(--font-korean);
+  letter-spacing: 0.01em;
+}
+
+/* Smooth page transitions */
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-in { animation: page-in 320ms ease-out both; }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.toast-in { animation: toast-in 220ms ease-out both; }
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.shimmer {
+  background-image: linear-gradient(90deg, rgba(255,255,255,0.04) 0%, rgba(255,255,255,0.10) 50%, rgba(255,255,255,0.04) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-in, .toast-in, .shimmer { animation: none; }
+}

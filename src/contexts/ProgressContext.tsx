@@ -1,0 +1,230 @@
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
+import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types';
+import { useAuth } from './AuthContext';
+import { useToast } from '../components/ui';
+import { supabase } from '../lib/supabase';
+import { localDateKey } from '../lib/localDate';
+import { pullRemote, pushChanges } from '../services/progressService';
+import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
+
+export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
+
+interface ProgressValue {
+  state: ProgressState;
+  sync: SyncStatus;
+  lesson: (day: number) => LessonProgress;
+  setFlag: (day: number, flag: 'reading' | 'listening' | 'speaking') => void;
+  recordQuiz: (day: number, score: number, total: number, wrong: string[]) => void;
+  toggleBookmark: (vocab: Vocab) => void;
+  addStudyMinute: () => void;
+  setLastLesson: (day: number) => void;
+  replaceState: (next: ProgressState) => void;
+  resetState: () => void;
+}
+
+const ProgressContext = createContext<ProgressValue | null>(null);
+
+const XP = { reading: 10, listening: 10, speaking: 10, quizPerCorrect: 2, lesson: 20 };
+
+function storageKey(scope: string): string {
+  return `hangul60:progress:${scope}`;
+}
+
+function loadLocal(scope: string): ProgressState {
+  try {
+    const raw = localStorage.getItem(storageKey(scope));
+    return raw ? { ...emptyState(), ...(JSON.parse(raw) as ProgressState) } : emptyState();
+  } catch {
+    return emptyState();
+  }
+}
+
+function saveLocal(scope: string, state: ProgressState): void {
+  try {
+    localStorage.setItem(storageKey(scope), JSON.stringify(state));
+  } catch {
+    // Storage full or blocked: progress still lives in memory for this visit.
+  }
+}
+
+function bumpDaily(state: ProgressState, delta: { minutes?: number; xp?: number }): ProgressState {
+  const key = localDateKey();
+  const cur = state.daily[key] ?? { minutes: 0, xp: 0 };
+  return {
+    ...state,
+    daily: {
+      ...state.daily,
+      [key]: {
+        minutes: cur.minutes + (delta.minutes ?? 0),
+        xp: cur.xp + (delta.xp ?? 0),
+      },
+    },
+  };
+}
+
+export function ProgressProvider({ children }: { children: ReactNode }) {
+  const { user, loading: authLoading } = useAuth();
+  const { show } = useToast();
+  const scope = user?.id ?? 'guest';
+  const scopeRef = useRef(scope);
+  scopeRef.current = scope;
+
+  const [state, setState] = useState<ProgressState>(() => loadLocal(scope));
+  const [sync, setSync] = useState<SyncStatus>('local');
+
+  // Snapshot of what the server is known to hold, used to compute minimal pushes.
+  const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);
+
+  // Load progress whenever the logged-in user changes.
+  useEffect(() => {
+    if (authLoading) return;
+    const local = loadLocal(scope);
+    setState(local);
+    snapshot.current = null;
+
+    if (!user || !supabase) {
+      setSync('local');
+      return;
+    }
+
+    let cancelled = false;
+    setSync('syncing');
+    pullRemote(user.id)
+      .then(async (remote) => {
+        if (cancelled) return;
+        const merged = mergeStates(local, remote);
+        setState(merged);
+        saveLocal(scope, merged);
+        await pushChanges(user.id, remote, merged);
+        if (cancelled) return;
+        snapshot.current = { scope, state: merged };
+        setSync('synced');
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        const offline = typeof navigator !== 'undefined' && !navigator.onLine;
+        setSync(offline ? 'offline' : 'error');
+        show(
+          offline
+            ? 'You are offline. Progress is saved on this device and will sync later.'
+            : `Could not sync progress: ${err instanceof Error ? err.message : 'unknown error'}`,
+          'error',
+        );
+      });
+
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [scope, authLoading, user?.id]);
+
+  // Push local changes to the server after every state change (only for the signed-in student).
+  useEffect(() => {
+    const snap = snapshot.current;
+    if (!user || !supabase || !snap || snap.scope !== scope) return;
+    const uid = user.id;
+    const prev = snap.state;
+    pushChanges(uid, prev, state)
+      .then(() => {
+        snapshot.current = { scope, state };
+        setSync('synced');
+      })
+      .catch(() => {
+        setSync(typeof navigator !== 'undefined' && !navigator.onLine ? 'offline' : 'error');
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state]);
+
+  const update = useCallback((fn: (s: ProgressState) => ProgressState) => {
+    setState((prev) => {
+      const next = fn(prev);
+      saveLocal(scopeRef.current, next);
+      return next;
+    });
+  }, []);
+
+  const value: ProgressValue = {
+    state,
+    sync,
+    lesson: (day) => lessonOf(state, day),
+
+    setFlag(day, flag) {
+      update((s) => {
+        const cur = lessonOf(s, day);
+        if (cur[flag]) return s;
+        const patched: LessonProgress = { ...cur, [flag]: true };
+        const lessons = {
+          ...s.lessons,
+          [String(day)]: withCompletion(patched),
+        };
+        const wasCompleted = cur.completed;
+        const nowCompleted = lessons[String(day)].completed;
+        const xp = XP[flag] + (nowCompleted && !wasCompleted ? XP.lesson : 0);
+        return bumpDaily({ ...s, lessons, lastLessonDay: day }, { xp });
+      });
+    },
+
+    recordQuiz(day, score, total, wrong) {
+      update((s) => {
+        const percent = total > 0 ? Math.round((score / total) * 100) : 0;
+        const cur = lessonOf(s, day);
+        const attempt: QuizAttempt = {
+          id: crypto.randomUUID(),
+          day,
+          score,
+          total,
+          date: new Date().toISOString(),
+          wrong,
+        };
+        const lessons = {
+          ...s.lessons,
+          [String(day)]: withCompletion({
+            ...cur,
+            quizBest: Math.max(cur.quizBest ?? 0, percent),
+          }),
+        };
+        const wasCompleted = cur.completed;
+        const nowCompleted = lessons[String(day)].completed;
+        const xp = score * XP.quizPerCorrect + (nowCompleted && !wasCompleted ? XP.lesson : 0);
+        return bumpDaily(
+          { ...s, lessons, attempts: [attempt, ...s.attempts].slice(0, 200), lastLessonDay: day },
+          { xp },
+        );
+      });
+    },
+
+    toggleBookmark(vocab) {
+      update((s) => {
+        const exists = s.bookmarks.some((b) => b.korean === vocab.korean);
+        return {
+          ...s,
+          bookmarks: exists ? s.bookmarks.filter((b) => b.korean !== vocab.korean) : [...s.bookmarks, vocab],
+        };
+      });
+    },
+
+    addStudyMinute() {
+      update((s) => bumpDaily(s, { minutes: 1 }));
+    },
+
+    setLastLesson(day) {
+      update((s) => (s.lastLessonDay === day ? s : { ...s, lastLessonDay: day }));
+    },
+
+    replaceState(next) {
+      update(() => next);
+    },
+
+    resetState() {
+      update(() => emptyState());
+    },
+  };
+
+  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
+}
+
+export function useProgress(): ProgressValue {
+  const ctx = useContext(ProgressContext);
+  if (!ctx) throw new Error('useProgress must be used inside ProgressProvider');
+  return ctx;
+}
