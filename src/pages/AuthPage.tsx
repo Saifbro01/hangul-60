@@ -135,29 +135,6 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                 {busy ? 'Please wait…' : COPY[mode].submit}
               </Button>
 
-              {(mode === 'login' || mode === 'signup') && (
-                <>
-                  <div className="flex items-center gap-3 text-xs text-slate-500">
-                    <span className="h-px flex-1 bg-white/10" />
-                    or
-                    <span className="h-px flex-1 bg-white/10" />
-                  </div>
-                  <Button
-                    type="button"
-                    variant="secondary"
-                    className="w-full"
-                    disabled={busy || !auth.configured}
-                    onClick={async () => {
-                      setError(null);
-                      const err = await auth.signInWithGoogle();
-                      if (err) setError(err);
-                    }}
-                  >
-                    <span className="font-bold text-electric">G</span> Continue with Google
-                  </Button>
-                </>
-              )}
-
               <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-400">
                 {mode === 'login' && (
                   <>

@@ -60,18 +60,6 @@ Without Supabase keys the app still runs as a **guest**, and progress is saved i
 
 These must match exactly, or verification and password-reset links will fail.
 
-### Google sign-in (optional, free)
-
-1. Go to <https://console.cloud.google.com>, create a project, then **APIs & Services → OAuth consent screen**. Choose *External*, fill in the app name and your email, and add yourself as a test user.
-2. **APIs & Services → Credentials → Create credentials → OAuth client ID → Web application.**
-3. Under **Authorized redirect URIs**, add exactly:
-   `https://<your-project-ref>.supabase.co/auth/v1/callback`
-4. Copy the **Client ID** and **Client secret**.
-5. In Supabase: **Authentication → Providers → Google**, turn it on, paste both values, and save.
-6. The site URL and redirect URLs from section 2 must already be set, because Google returns the student there.
-
-Until the Google keys are added to Supabase, the Google button will show an error. Email login keeps working.
-
 ## 3. Deploy to GitHub Pages
 
 1. Create a GitHub repository named **`hangul-60`** and push this code to the `main` branch.
