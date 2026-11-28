@@ -92,10 +92,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     pullRemote(user.id)
       .then(async (remote) => {
         if (cancelled) return;
-        const merged = mergeStates(local, remote);
+        // Progress studied as a guest (before signing in) is carried into the account.
+        const guest = loadLocal('guest');
+        const merged = mergeStates(mergeStates(local, guest), remote);
         setState(merged);
         saveLocal(scope, merged);
         await pushChanges(user.id, remote, merged);
+        // Guest copy is no longer needed once it is in the account. Removing it stops a later reset from being undone.
+        try {
+          localStorage.removeItem(storageKey('guest'));
+        } catch {
+          // Storage blocked: the guest copy stays, and merging it again is harmless.
+        }
         if (cancelled) return;
         snapshot.current = { scope, state: merged };
         setSync('synced');
