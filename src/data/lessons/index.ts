@@ -1,18 +1,22 @@
 import type { LessonData, QuizQuestion, Vocab } from '../../types';
 import { MODULE1 } from './module1';
+import { MODULE2 } from './module2';
+import { MODULE3 } from './module3';
 
-// Course catalogue. Only real, finished lessons are listed here.
-// Modules 2–6 are shown in the app as "coming in a later build" until their content is written.
+// The 60-day course has 8 modules. Only lessons that are fully written are listed in LESSONS.
+// Days without content are shown as "coming soon" in the app; nothing is faked.
 export const MODULES = [
-  { number: 1, title: 'Hangul Fundamentals', days: [1, 10] as const },
-  { number: 2, title: 'Basic Vocabulary and Sentences', days: [11, 20] as const },
-  { number: 3, title: 'Everyday Conversations', days: [21, 30] as const },
-  { number: 4, title: 'Practical Grammar', days: [31, 40] as const },
-  { number: 5, title: 'Real-life Listening', days: [41, 50] as const },
-  { number: 6, title: 'Speaking and Communication', days: [51, 60] as const },
+  { number: 1, title: 'Hangul Mastery', days: [1, 7] as const },
+  { number: 2, title: 'Essential Vocabulary', days: [8, 14] as const },
+  { number: 3, title: 'Grammar Foundation', days: [15, 21] as const },
+  { number: 4, title: 'Everyday Communication', days: [22, 28] as const },
+  { number: 5, title: 'Verbs and Tenses', days: [29, 35] as const },
+  { number: 6, title: 'Real Life in Korea', days: [36, 42] as const },
+  { number: 7, title: 'Listening and Speaking', days: [43, 49] as const },
+  { number: 8, title: 'TOPIK I Foundation and Graduation', days: [50, 60] as const },
 ];
 
-export const LESSONS: LessonData[] = [...MODULE1];
+export const LESSONS: LessonData[] = [...MODULE1, ...MODULE2, ...MODULE3];
 
 export const PASS_PERCENT = 70;
 

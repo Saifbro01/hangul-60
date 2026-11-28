@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, Headphones, Mic, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Button, Tag } from '../components/ui';
-import { MODULES } from '../data/lessons';
+import { LESSONS, MODULES } from '../data/lessons';
 
 export default function LandingPage() {
   const { user } = useAuth();
@@ -71,17 +71,20 @@ export default function LandingPage() {
       </section>
 
       <section className="relative mx-auto max-w-5xl px-5 py-16">
-        <h2 className="text-2xl font-bold">Six modules, 60 days</h2>
+        <h2 className="text-2xl font-bold">Eight modules, 60 days</h2>
         <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {MODULES.map((m) => (
-            <div key={m.number} className="flex items-center justify-between rounded-xl border border-white/10 bg-charcoal/60 px-5 py-4">
-              <div>
-                <p className="text-xs text-slate-500">Module {m.number} · Days {m.days[0]}–{m.days[1]}</p>
-                <p className="font-semibold">{m.title}</p>
+          {MODULES.map((m) => {
+            const live = LESSONS.some((l) => l.module === m.number);
+            return (
+              <div key={m.number} className="flex items-center justify-between rounded-xl border border-white/10 bg-charcoal/60 px-5 py-4">
+                <div>
+                  <p className="text-xs text-slate-500">Module {m.number} · Days {m.days[0]}–{m.days[1]}</p>
+                  <p className="font-semibold">{m.title}</p>
+                </div>
+                {live ? <Tag tone="success">Available</Tag> : <Tag tone="muted">Coming soon</Tag>}
               </div>
-              {m.number === 1 ? <Tag tone="success">Available</Tag> : <Tag tone="muted">Coming soon</Tag>}
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
