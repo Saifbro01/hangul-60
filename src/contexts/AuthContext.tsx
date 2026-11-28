@@ -11,6 +11,7 @@ interface AuthValue {
   fullName: string;
   signUp: (email: string, password: string, fullName: string) => Promise<string | null>;
   signIn: (email: string, password: string) => Promise<string | null>;
+  signInWithGoogle: () => Promise<string | null>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
@@ -88,6 +89,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async signIn(email, password) {
       if (!supabase) return 'Cloud sign-in is not configured yet.';
       const { error } = await supabase.auth.signInWithPassword({ email, password });
+      return error ? error.message : null;
+    },
+
+    async signInWithGoogle() {
+      if (!supabase) return 'Cloud sign-in is not configured yet.';
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: appUrl() },
+      });
       return error ? error.message : null;
     },
 
