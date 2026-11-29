@@ -1,15 +1,30 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Download, Trash2, Upload } from 'lucide-react';
+import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
+import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
-import { Button, Card, useToast } from '../components/ui';
-import { validateImport } from '../utils/progressState';
+import { Button, Card, ProgressBar, useToast } from '../components/ui';
+import { TOTAL_LESSONS, badgesFor, completedDays, totalXp, validateImport } from '../utils/progressState';
 import { deleteRemoteProgress } from '../services/progressService';
 
 export default function ProfilePage() {
-  const { user, configured, fullName, updateName } = useAuth();
+  const { user, configured, fullName, updateName, signOut } = useAuth();
   const { state, replaceState, resetState } = useProgress();
   const { show } = useToast();
+  const navigate = useNavigate();
+
+  const done = completedDays(state).length;
+  const xp = totalXp(state);
+  const badges = badgesFor(state);
+  const unlocked = badges.filter((b) => b.unlocked).length;
+  const percent = Math.round((done / TOTAL_LESSONS) * 100);
+  const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
+
+  const handleSignOut = async () => {
+    await signOut();
+    show('You have been signed out.', 'info');
+    navigate('/');
+  };
   const [name, setName] = useState(fullName);
   const [saving, setSaving] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -75,6 +90,47 @@ export default function ProfilePage() {
     <div className="space-y-6">
       <h1 className="text-3xl font-extrabold">Profile</h1>
 
+      <Card className="space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <p className="text-xl font-bold">{displayName}</p>
+            <p className="text-sm text-slate-400">
+              {configured && user ? user.email : 'Guest — progress is saved on this device only'}
+            </p>
+          </div>
+          {!(configured && user) && (
+            <Link to="/login" className="text-sm font-semibold text-accent hover:underline">Sign in to save to your account</Link>
+          )}
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <Stat icon={<BookOpen size={18} />} label="Lessons done" value={`${done} / ${TOTAL_LESSONS}`} />
+          <Stat icon={<Zap size={18} />} label="Total XP" value={String(xp)} />
+          <Stat icon={<Bookmark size={18} />} label="Saved words" value={String(state.bookmarks.length)} />
+          <Stat icon={<Award size={18} />} label="Badges" value={`${unlocked} / ${badges.length}`} />
+        </div>
+
+        <ProgressBar value={percent} label="Course progress" />
+
+        <div>
+          <h2 className="mb-2 font-bold">Badges</h2>
+          <ul className="grid gap-2 sm:grid-cols-2">
+            {badges.map((b) => (
+              <li
+                key={b.id}
+                className={`flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${
+                  b.unlocked ? 'border-accent/40 bg-accent/10 text-white' : 'border-white/10 text-slate-500'
+                }`}
+              >
+                <CheckCircle2 size={16} className={b.unlocked ? 'text-accent' : 'text-slate-600'} />
+                {b.title}
+                <span className="ml-auto text-xs">{b.unlocked ? 'Unlocked' : 'Locked'}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Card>
+
       {configured && user && (
         <Card>
           <form onSubmit={saveName} className="space-y-3">
@@ -133,6 +189,27 @@ export default function ProfilePage() {
           </div>
         )}
       </Card>
+
+      {configured && user && (
+        <Card className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-bold">Sign out</h2>
+            <p className="text-sm text-slate-400">Your progress stays in your account. Sign in again to continue.</p>
+          </div>
+          <Button variant="secondary" onClick={handleSignOut}>
+            <LogOut size={16} /> Sign out
+          </Button>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function Stat({ icon, label, value }: { icon: ReactNode; label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-white/10 bg-white/5 p-3">
+      <div className="flex items-center gap-2 text-xs text-slate-400">{icon} {label}</div>
+      <p className="mt-1 text-xl font-bold">{value}</p>
     </div>
   );
 }
