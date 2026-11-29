@@ -3,6 +3,7 @@ import { MODULE1 } from './module1';
 import { MODULE2 } from './module2';
 import { MODULE3 } from './module3';
 import { MODULE4 } from './module4';
+import { MODULE5 } from './module5';
 
 // The 60-day course has 8 modules. Only lessons that are fully written are listed in LESSONS.
 // Days without content are shown as "coming soon" in the app; nothing is faked.
@@ -17,7 +18,7 @@ export const MODULES = [
   { number: 8, title: 'TOPIK I Foundation and Graduation', days: [50, 60] as const },
 ];
 
-export const LESSONS: LessonData[] = [...MODULE1, ...MODULE2, ...MODULE3, ...MODULE4];
+export const LESSONS: LessonData[] = [...MODULE1, ...MODULE2, ...MODULE3, ...MODULE4, ...MODULE5];
 
 export const PASS_PERCENT = 70;
 
