@@ -11,18 +11,41 @@ export interface DialogueLine {
   english: string;
 }
 
+export interface ExampleSentence {
+  korean: string;
+  bangla: string;
+  english: string;
+}
+
+export interface ListeningQuestion {
+  speak?: string; // Korean line to play before the question
+  question: string;
+  options: string[];
+  answer: number; // index into options
+}
+
+export interface WritingExercise {
+  prompt: string;
+  answers: string[]; // accepted Korean answers (spacing and punctuation are ignored when checking)
+  hint?: string;
+}
+
 export interface LessonData {
   day: number;
   module: number;
   title: string;
   description: string;
   objectives: string[];
-  explainEn: string;
-  explainBn: string;
+  explainEn: string; // grammar explanation in English
+  explainBn: string; // grammar explanation in Bangla
   vocabulary: Vocab[]; // 10 items: used as the reading material and quiz source
+  examples?: ExampleSentence[];
+  realLife?: string[];
   dialogue: DialogueLine[];
+  listeningQuestions?: ListeningQuestion[];
   roleplay: { scenario: string; prompt: string };
   challenge: { prompt: string; target: string }; // spoken challenge
+  writing?: WritingExercise;
   homework: { vocabulary: string; reading: string; listening: string; speaking: string };
 }
 

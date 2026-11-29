@@ -10,7 +10,8 @@ Built with React, TypeScript, Vite, Tailwind CSS, Supabase (Auth + PostgreSQL + 
 | Area | Status |
 |---|---|
 | Module 1 — Days 1–10 (Hangul Fundamentals) | ✅ Written: reading, listening, speaking, 10 MCQ + 5 listening test, homework |
-| Modules 2–6 — Days 11–60 | ⏳ Not written yet. Shown as "Coming soon". Nothing is faked. |
+| Module 2 (Days 8–14) and Module 3 (Days 15–20) | ✅ Written. Days 8–10 kept as before; Days 11–20 new. Days 21 onward are "Coming soon". |
+| Days 21–60 | ⏳ Not written yet. Shown as "Coming soon". Nothing is faked. |
 | Sign up / log in / log out / verify email / forgot & reset password | ✅ Implemented (needs Supabase setup below) |
 | Google sign-in | ⛔ Not added. It needs an OAuth setup that is not in the free-only scope yet. |
 | Protected dashboard, profile editing | ✅ Implemented |
@@ -42,7 +43,8 @@ Without Supabase keys the app still runs as a **guest**, and progress is saved i
 1. Go to <https://supabase.com>, create a project named `hangul-60`.
 2. **SQL Editor → New query**: paste the contents of `supabase/migrations/0001_init.sql` and press **Run**.
 3. Then paste `supabase/migrations/0002_seed_module1.sql` and press **Run**.
-4. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
+4. Then paste `supabase/migrations/0003_curriculum_modules_11_20.sql` and press **Run** (adds Days 11–20 and the 8-module structure).
+5. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
    Do **not** copy or use the `service_role` key anywhere in this project.
 
 ### Authentication settings

@@ -301,7 +301,7 @@ export const MODULE1: LessonData[] = [
   },
   {
     day: 8,
-    module: 1,
+    module: 2,
     title: 'Greetings and polite endings',
     description: 'Use the most important polite phrases in Korean.',
     objectives: [
@@ -342,7 +342,7 @@ export const MODULE1: LessonData[] = [
   },
   {
     day: 9,
-    module: 1,
+    module: 2,
     title: 'Numbers 1–10 (native Korean)',
     description: 'Count from one to ten with native Korean numbers.',
     objectives: [
@@ -383,7 +383,7 @@ export const MODULE1: LessonData[] = [
   },
   {
     day: 10,
-    module: 1,
+    module: 2,
     title: 'First sentences: introducing yourself',
     description: 'Say who you are and ask someone their name.',
     objectives: [

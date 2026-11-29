@@ -44,7 +44,7 @@ export default function LessonsPage() {
             {items.length === 0 ? (
               <Card>
                 <p className="text-sm text-slate-400">
-                  {m.number === 1 || LESSONS.some((l) => l.module === m.number)
+                  {LESSONS.some((l) => l.module === m.number)
                     ? 'No lessons match your search.'
                     : 'Coming in a later update. The content for this module has not been published yet.'}
                 </p>

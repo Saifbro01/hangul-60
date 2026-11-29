@@ -82,6 +82,26 @@ export default function DashboardPage() {
         </div>
       </Card>
 
+      {/* Daily 60-minute routine */}
+      <Card>
+        <h2 className="font-bold">Daily 60-minute routine</h2>
+        <div className="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+          {[
+            ['Vocabulary', '10 min'],
+            ['Grammar', '15 min'],
+            ['Listening', '10 min'],
+            ['Speaking', '10 min'],
+            ['Writing', '10 min'],
+            ['Daily quiz', '5 min'],
+          ].map(([label, mins]) => (
+            <div key={label} className="flex justify-between rounded-lg bg-white/5 px-3 py-2">
+              <span className="text-slate-300">{label}</span>
+              <span className="text-slate-500">{mins}</span>
+            </div>
+          ))}
+        </div>
+      </Card>
+
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon={Trophy} label="Lessons done" value={`${doneCount} / ${TOTAL_LESSONS}`} />
@@ -111,7 +131,10 @@ export default function DashboardPage() {
                 <p className="mt-1 font-semibold">{m.title}</p>
                 {available && (
                   <div className="mt-3">
-                    <ProgressBar value={(doneInModule / 10) * 100} label={`${doneInModule} of 10 lessons`} />
+                    <ProgressBar
+                      value={(doneInModule / (m.days[1] - m.days[0] + 1)) * 100}
+                      label={`${doneInModule} of ${m.days[1] - m.days[0] + 1} lessons`}
+                    />
                   </div>
                 )}
               </Card>
