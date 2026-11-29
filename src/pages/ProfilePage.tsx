@@ -4,7 +4,7 @@ import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, Check
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
-import { TOTAL_LESSONS, badgesFor, completedDays, totalXp, validateImport } from '../utils/progressState';
+import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
 import { deleteRemoteProgress } from '../services/progressService';
 
 export default function ProfilePage() {
@@ -89,6 +89,23 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <h1 className="text-3xl font-extrabold">Profile</h1>
+
+      <Card className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="font-bold">Final exam and certificate</h2>
+          <p className="text-sm text-slate-400">
+            {passedFinal(state)
+              ? 'You have passed the final exam. Your certificate is ready.'
+              : courseComplete(state)
+                ? 'All 60 lessons are complete. Take the final exam to earn your certificate.'
+                : `Complete all ${TOTAL_LESSONS} lessons to unlock the final exam (${done} of ${TOTAL_LESSONS} done).`}
+          </p>
+        </div>
+        <div className="flex gap-3">
+          <Link to="/final" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">Final exam</Link>
+          <Link to="/certificate" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">Certificate</Link>
+        </div>
+      </Card>
 
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
