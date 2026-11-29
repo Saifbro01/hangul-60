@@ -439,4 +439,78 @@ export const MODULE3: LessonData[] = [
       speaking: 'Ask a partner two questions with 있어요?, and answer each with 있어요 or 없어요.',
     },
   },
+  {
+    day: 21,
+    module: 3,
+    title: 'Grammar assessment',
+    description: 'Review Days 15–20: word order, the particles, 이에요/예요 and 있어요/없어요.',
+    objectives: [
+      'Choose 는/은, 이/가 or 을/를 correctly from the last letter of a noun',
+      'Build a simple SOV sentence and put the verb last',
+      'Use 이에요/예요/아니에요 and 있어요/없어요 in short sentences',
+    ],
+    explainEn:
+      'This is a review lesson for Module 3. Check the rules from the last six lessons. Noun ends in a consonant: use 은, 이, 을, 이에요. Noun ends in a vowel: use 는, 가, 를, 예요. Topic (은/는), subject (이/가), object (을/를). Verb always comes last. Use 있어요/없어요 for "there is / I have" and "there is not / I do not have". A score of 70% or more passes this lesson.',
+    explainBn:
+      'এটি Module 3-এর রিভিশন পাঠ। শেষ ছয়টি পাঠের নিয়মগুলো মিলিয়ে দেখুন। শব্দ ব্যঞ্জনে শেষ হলে: 은, 이, 을, 이에요। স্বরে শেষ হলে: 는, 가, 를, 예요। বিষয় (은/는), কর্তা (이/가), কর্ম (을/를)। ক্রিয়া সবসময় শেষে। "আছে / নেই" বোঝাতে 있어요/없어요। ৭০% বা তার বেশি স্কোর করলে এই পাঠ পাস।',
+    vocabulary: [
+      { korean: '저', romanization: 'jeo', bangla: 'জো', english: 'I (polite, humble)' },
+      { korean: '책', romanization: 'chaek', bangla: 'চেক', english: 'book' },
+      { korean: '학생', romanization: 'haksaeng', bangla: 'হাকসেং', english: 'student' },
+      { korean: '밥', romanization: 'bap', bangla: 'বাপ', english: 'cooked rice / meal' },
+      { korean: '물', romanization: 'mul', bangla: 'মুল', english: 'water' },
+      { korean: '날씨', romanization: 'nalssi', bangla: 'নালশি', english: 'weather' },
+      { korean: '음악', romanization: 'eumak', bangla: 'উমাক', english: 'music' },
+      { korean: '이것', romanization: 'igeot', bangla: 'ইগত', english: 'this (thing)' },
+      { korean: '질문', romanization: 'jilmun', bangla: 'জিলমুন', english: 'question' },
+      { korean: '돈', romanization: 'don', bangla: 'দন', english: 'money' },
+    ],
+    examples: [
+      { korean: '저는 학생이에요.', bangla: 'আমি ছাত্র।', english: 'I am a student.' },
+      { korean: '이것은 책이에요.', bangla: 'এটি একটি বই।', english: 'This is a book.' },
+      { korean: '날씨가 좋아요.', bangla: 'আবহাওয়া ভালো।', english: 'The weather is good.' },
+      { korean: '저는 음악을 들어요.', bangla: 'আমি গান শুনি।', english: 'I listen to music.' },
+      { korean: '돈이 없어요.', bangla: 'আমার টাকা নেই।', english: 'I do not have money.' },
+    ],
+    realLife: [
+      'Checking if someone has a question: 질문 있어요? (Do you have a question?)',
+      'Saying what you are doing today: 저는 책을 읽어요. (I am reading a book.)',
+    ],
+    dialogue: [
+      { speaker: 'A', korean: '이것은 뭐예요?', english: 'What is this?' },
+      { speaker: 'B', korean: '책이에요. 저는 책을 읽어요.', english: 'It is a book. I read the book.' },
+      { speaker: 'A', korean: '시간 있어요?', english: 'Do you have time?' },
+      { speaker: 'B', korean: '아니요, 지금 시간이 없어요.', english: 'No, I do not have time now.' },
+    ],
+    listeningQuestions: [
+      {
+        speak: '저는 음악을 들어요.',
+        question: 'What does the speaker do?',
+        options: ['책을 읽어요 (read a book)', '음악을 들어요 (listen to music)', '밥을 먹어요 (eat rice)', '물을 마셔요 (drink water)'],
+        answer: 1,
+      },
+      {
+        speak: '돈이 없어요.',
+        question: 'What does the speaker say?',
+        options: ['I have money.', 'I do not have money.', 'I have time.', 'I am busy.'],
+        answer: 1,
+      },
+    ],
+    roleplay: {
+      scenario: 'Checking a classmate’s book and time',
+      prompt: 'Point at an object and say what it is, then ask “Do you have time?” and answer with 있어요 or 없어요.',
+    },
+    challenge: { prompt: 'Say “I have a question.”', target: '질문이 있어요' },
+    writing: {
+      prompt: 'Write “This is a book.” in Korean.',
+      answers: ['이것은 책이에요', '이건 책이에요'],
+      hint: '이것은 + 책 + 이에요 (책 ends in a consonant, so 이에요)',
+    },
+    homework: {
+      vocabulary: 'Write the 10 words and add the correct particle (은/는, 이/가 or 을/를) after each one.',
+      reading: 'Read the 5 examples aloud and find the particle in each sentence.',
+      listening: 'Listen to the two clips and answer the questions without looking at the text.',
+      speaking: 'Say 5 sentences about your day in SOV order, with 이에요/예요 or 있어요/없어요 in at least two of them.',
+    },
+  },
 ];
