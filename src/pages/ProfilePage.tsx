@@ -1,4 +1,4 @@
-import { useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -27,17 +27,33 @@ export default function ProfilePage() {
   };
   const [name, setName] = useState(fullName);
   const [saving, setSaving] = useState(false);
+  const [savedNote, setSavedNote] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetting, setResetting] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
 
+  // The name arrives asynchronously from the profile row, so keep the field in step with it.
+  useEffect(() => {
+    setName(fullName);
+  }, [fullName]);
+
+  const trimmedName = name.trim();
+  const nameUnchanged = trimmedName === fullName.trim();
+
   const saveName = async (e: FormEvent) => {
     e.preventDefault();
+    if (!trimmedName) return;
     setSaving(true);
-    const err = await updateName(name);
+    setSavedNote(null);
+    const err = await updateName(trimmedName);
     setSaving(false);
-    if (err) show(err, 'error');
-    else show('Profile updated.', 'success');
+    if (err) {
+      show(err, 'error');
+      return;
+    }
+    setName(trimmedName);
+    setSavedNote(`Saved. Your display name is now "${trimmedName}".`);
+    show('Profile updated.', 'success');
   };
 
   const exportJson = () => {
@@ -156,12 +172,20 @@ export default function ProfilePage() {
               <input
                 className="mt-1.5 w-full rounded-xl border border-white/10 bg-ink px-4 py-2.5 outline-none focus:border-accent"
                 value={name}
-                onChange={(e) => setName(e.target.value)}
+                onChange={(e) => {
+                  setName(e.target.value);
+                  setSavedNote(null);
+                }}
                 maxLength={80}
               />
             </label>
             <p className="text-xs text-slate-500">Email: {user.email}</p>
-            <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save profile'}</Button>
+            {savedNote && (
+              <p role="status" className="rounded-lg bg-accent/10 px-3 py-2 text-sm text-accent">{savedNote}</p>
+            )}
+            <Button type="submit" disabled={saving || !trimmedName || nameUnchanged}>
+              {saving ? 'Saving…' : nameUnchanged && savedNote ? 'Saved' : 'Save profile'}
+            </Button>
           </form>
         </Card>
       )}
