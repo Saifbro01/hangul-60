@@ -13,6 +13,9 @@ interface AuthValue {
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
+  verifySignupCode: (email: string, code: string) => Promise<string | null>;
+  resendSignupCode: (email: string) => Promise<string | null>;
+  verifyResetCode: (email: string, code: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
   updateName: (fullName: string) => Promise<string | null>;
 }
@@ -98,6 +101,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async sendReset(email) {
       if (!supabase) return 'Cloud accounts are not configured yet.';
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: appUrl() });
+      return error ? error.message : null;
+    },
+
+    // OTP flows: the student types the 6-digit code from the email. No link is clicked.
+    async verifySignupCode(email, code) {
+      if (!supabase) return 'Cloud accounts are not configured yet.';
+      const { error } = await supabase.auth.verifyOtp({ email, token: code.trim(), type: 'signup' });
+      return error ? error.message : null;
+    },
+
+    async resendSignupCode(email) {
+      if (!supabase) return 'Cloud accounts are not configured yet.';
+      const { error } = await supabase.auth.resend({ type: 'signup', email });
+      return error ? error.message : null;
+    },
+
+    async verifyResetCode(email, code) {
+      if (!supabase) return 'Cloud accounts are not configured yet.';
+      const { error } = await supabase.auth.verifyOtp({ email, token: code.trim(), type: 'recovery' });
       return error ? error.message : null;
     },
 
