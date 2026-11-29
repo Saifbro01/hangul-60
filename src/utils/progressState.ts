@@ -82,6 +82,21 @@ export interface Badge {
   unlocked: boolean;
 }
 
+/** True when all 60 lessons are complete (reading, listening, speaking and the daily test). */
+export function courseComplete(state: ProgressState): boolean {
+  return completedDays(state).length >= TOTAL_LESSONS;
+}
+
+/** Final exam attempts are stored with an id that starts with "final-". */
+export function finalAttempts(state: ProgressState): QuizAttempt[] {
+  return state.attempts.filter((a) => a.id.startsWith('final-'));
+}
+
+/** The most recent final exam attempt that reached the pass mark, or null. */
+export function passedFinal(state: ProgressState): QuizAttempt | null {
+  return finalAttempts(state).find((a) => a.total > 0 && (a.score / a.total) * 100 >= PASS_PERCENT) ?? null;
+}
+
 export function badgesFor(state: ProgressState): Badge[] {
   const done = completedDays(state);
   const streak = currentStreak(activeDaySet(state));
@@ -93,6 +108,8 @@ export function badgesFor(state: ProgressState): Badge[] {
     { id: 'streak7', title: '7-day streak', unlocked: streak >= 7 },
     { id: 'perfect', title: 'Perfect daily test', unlocked: perfect },
     { id: 'bookmarks5', title: '5 saved words', unlocked: state.bookmarks.length >= 5 },
+    { id: 'course', title: 'Course complete (60 days)', unlocked: courseComplete(state) },
+    { id: 'final', title: 'Final exam passed', unlocked: passedFinal(state) !== null },
   ];
 }
 

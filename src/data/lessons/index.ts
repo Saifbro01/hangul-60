@@ -37,6 +37,38 @@ export function findVocab(korean: string): Vocab | null {
   return null;
 }
 
+/**
+ * Builds the final exam: 30 multiple-choice questions sampled from the vocabulary of all lessons.
+ * Each question is about one word (meaning or romanization). Words are unique by Korean form.
+ */
+export function buildFinalExam(): QuizQuestion[] {
+  const seen = new Set<string>();
+  const all: Vocab[] = [];
+  for (const l of LESSONS) {
+    for (const v of l.vocabulary) {
+      if (!seen.has(v.korean)) {
+        seen.add(v.korean);
+        all.push(v);
+      }
+    }
+  }
+  const picked = all.filter((_, i) => i % 2 === 0).slice(0, 30);
+  return picked.map((item, i) => {
+    const askMeaning = i % 2 === 0;
+    const correct = askMeaning ? item.english : item.romanization;
+    const pool = all.filter((x) => x.korean !== item.korean).map((x) => (askMeaning ? x.english : x.romanization));
+    const options = arrange(correct, pool, i * 7 + 3);
+    return {
+      id: `final-q-${i}`,
+      kind: 'mcq' as const,
+      prompt: askMeaning ? `What does "${item.korean}" mean?` : `How is "${item.korean}" pronounced (romanized)?`,
+      options,
+      answer: options.indexOf(correct),
+      wordKorean: item.korean,
+    };
+  });
+}
+
 // Puts `correct` at `slot` (0–3) and fills the rest with three distractors taken from `pool`.
 function arrange(correct: string, pool: string[], seed: number): string[] {
   const distractors: string[] = [];

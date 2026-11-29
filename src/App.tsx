@@ -8,6 +8,8 @@ import LessonsPage from './pages/LessonsPage';
 import LessonPage from './pages/LessonPage';
 import RevisionPage from './pages/RevisionPage';
 import ProfilePage from './pages/ProfilePage';
+import FinalExamPage from './pages/FinalExamPage';
+import CertificatePage from './pages/CertificatePage';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -49,6 +51,8 @@ export default function App() {
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/final" element={<FinalExamPage />} />
+          <Route path="/certificate" element={<CertificatePage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

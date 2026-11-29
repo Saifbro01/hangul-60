@@ -15,6 +15,7 @@ interface ProgressValue {
   lesson: (day: number) => LessonProgress;
   setFlag: (day: number, flag: 'reading' | 'listening' | 'speaking') => void;
   recordQuiz: (day: number, score: number, total: number, wrong: string[]) => void;
+  recordFinal: (score: number, total: number, wrong: string[]) => void;
   toggleBookmark: (vocab: Vocab) => void;
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
@@ -197,6 +198,25 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         return bumpDaily(
           { ...s, lessons, attempts: [attempt, ...s.attempts].slice(0, 200), lastLessonDay: day },
           { xp },
+        );
+      });
+    },
+
+    recordFinal(score, total, wrong) {
+      // Final exam attempts use the id prefix "final-" and are stored against day 60.
+      // They do not change the Day 60 daily test score.
+      update((s) => {
+        const attempt: QuizAttempt = {
+          id: `final-${Date.now()}`,
+          day: 60,
+          score,
+          total,
+          date: new Date().toISOString(),
+          wrong,
+        };
+        return bumpDaily(
+          { ...s, attempts: [attempt, ...s.attempts].slice(0, 200) },
+          { xp: score * XP.quizPerCorrect },
         );
       });
     },
