@@ -9,13 +9,10 @@ interface AuthValue {
   loading: boolean;
   recovering: boolean; // true after a password-reset link was opened
   fullName: string;
-  signUp: (email: string, password: string, fullName: string) => Promise<string | null>;
+  signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null; signedIn: boolean }>;
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
-  verifySignupCode: (email: string, code: string) => Promise<string | null>;
-  resendSignupCode: (email: string) => Promise<string | null>;
-  verifyResetCode: (email: string, code: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
   updateName: (fullName: string) => Promise<string | null>;
 }
@@ -79,13 +76,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     fullName,
 
     async signUp(email, password, name) {
-      if (!supabase) return 'Cloud sign-up is not configured yet.';
-      const { error } = await supabase.auth.signUp({
+      if (!supabase) return { error: 'Cloud sign-up is not configured yet.', signedIn: false };
+      const { data, error } = await supabase.auth.signUp({
         email,
         password,
         options: { data: { full_name: name }, emailRedirectTo: appUrl() },
       });
-      return error ? error.message : null;
+      if (error) return { error: error.message, signedIn: false };
+      // With email confirmation off, Supabase returns a session straight away.
+      return { error: null, signedIn: !!data.session };
     },
 
     async signIn(email, password) {
@@ -101,25 +100,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async sendReset(email) {
       if (!supabase) return 'Cloud accounts are not configured yet.';
       const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: appUrl() });
-      return error ? error.message : null;
-    },
-
-    // OTP flows: the student types the 6-digit code from the email. No link is clicked.
-    async verifySignupCode(email, code) {
-      if (!supabase) return 'Cloud accounts are not configured yet.';
-      const { error } = await supabase.auth.verifyOtp({ email, token: code.trim(), type: 'signup' });
-      return error ? error.message : null;
-    },
-
-    async resendSignupCode(email) {
-      if (!supabase) return 'Cloud accounts are not configured yet.';
-      const { error } = await supabase.auth.resend({ type: 'signup', email });
-      return error ? error.message : null;
-    },
-
-    async verifyResetCode(email, code) {
-      if (!supabase) return 'Cloud accounts are not configured yet.';
-      const { error } = await supabase.auth.verifyOtp({ email, token: code.trim(), type: 'recovery' });
       return error ? error.message : null;
     },
 
