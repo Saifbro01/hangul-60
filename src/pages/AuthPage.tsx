@@ -100,7 +100,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
   return (
     <div className="grid min-h-dvh place-items-center bg-ink px-4 py-10">
-      <div className="w-full max-w-md">
+      <div className="page-in w-full max-w-md">
         <Link to="/" className="mb-8 flex items-center justify-center gap-2 font-extrabold">
           <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-electric">
             <Sparkles size={18} />
