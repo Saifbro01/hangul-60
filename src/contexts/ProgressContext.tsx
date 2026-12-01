@@ -77,6 +77,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // Snapshot of what the server is known to hold, used to compute minimal pushes.
   const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);
   const loginRecorded = useRef<string | null>(null);
+  const loginToastShown = useRef<string | null>(null);
 
   const recordLogin = useCallback(() => {
     const today = localDateKey();
@@ -89,7 +90,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const next = bumpDaily({ ...prev, loginDays: [...days, today].sort() }, { xp: 2 });
       saveLocal(scopeRef.current, next);
       const streak = currentStreak(new Set(next.loginDays), today);
-      show(`Day ${streak} login streak 🔥`, 'success');
+      if (loginToastShown.current !== token) {
+        loginToastShown.current = token;
+        show(`Day ${streak} login streak 🔥`, 'success');
+      }
       return next;
     });
   }, [show]);
@@ -117,7 +121,6 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const merged = mergeStates(mergeStates(local, guest), remote);
         setState(merged);
         saveLocal(scope, merged);
-        recordLogin();
         await pushChanges(user.id, remote, merged);
         // Guest copy is no longer needed once it is in the account. Removing it stops a later reset from being undone.
         try {
@@ -128,9 +131,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         snapshot.current = { scope, state: merged };
         setSync('synced');
+        recordLogin();
       })
       .catch((err: unknown) => {
         if (cancelled) return;
+        recordLogin();
         const offline = typeof navigator !== 'undefined' && !navigator.onLine;
         setSync(offline ? 'offline' : 'error');
         show(
