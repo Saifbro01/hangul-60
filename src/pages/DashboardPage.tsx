@@ -106,7 +106,7 @@ export default function DashboardPage() {
               <p className="text-xs font-semibold uppercase tracking-[.2em] text-orange-200/80">Daily login streak</p>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="text-5xl font-black tracking-tight text-gradient tabular-nums">{loginCount}</span>
-                <span className="text-lg font-semibold text-slate-200">days</span>
+                <span className="text-lg font-semibold text-slate-200">{loginCount === 1 ? 'day' : 'days'}</span>
               </div>
               <p className="mt-1 text-sm text-slate-400">
                 {loginCount === 0 ? 'Start your streak today. A little progress every day adds up.' : 'Showing up is a win. Keep your learning momentum alive!'}
