@@ -262,6 +262,7 @@ function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: bool
             <p className="text-xs uppercase tracking-wider text-slate-500">{line.speaker}</p>
             <p className="korean mt-1 text-2xl font-bold text-white">{line.korean}</p>
             <p className="mt-1 text-sm text-slate-400">{line.english}</p>
+            {line.bangla && <p className="mt-1 text-xs text-slate-500">{line.bangla}</p>}
             <div className="mt-3">
               <KoreanPlayer text={line.korean} compact onPlay={() => setHeard(true)} />
             </div>

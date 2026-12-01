@@ -217,7 +217,7 @@ export const MODULE6: LessonData[] = [
     challenge: { prompt: 'Say “One iced tea, please.”', target: '아이스 차 한 잔 주세요' },
     writing: {
       prompt: 'Write “Two americanos, please.” in Korean.',
-      answers: ['아메리카노 두 잔 주세요', '아메리카노 두 잔 주세요'],
+      answers: ['아메리카노 두 잔 주세요'],
       hint: '아메리카노 + 두 잔 + 주세요',
     },
     homework: {
@@ -291,7 +291,7 @@ export const MODULE6: LessonData[] = [
     challenge: { prompt: 'Say “My stomach hurts.”', target: '배가 아파요' },
     writing: {
       prompt: 'Write “My head hurts.” in Korean.',
-      answers: ['머리가 아파요', '머리가 아파요'],
+      answers: ['머리가 아파요'],
       hint: '머리 + 가 + 아파요',
     },
     homework: {
@@ -365,7 +365,7 @@ export const MODULE6: LessonData[] = [
     challenge: { prompt: 'Say “Please speak slowly.”', target: '천천히 말해 주세요' },
     writing: {
       prompt: 'Write “Please say it again.” in Korean.',
-      answers: ['다시 말해 주세요', '다시 말해 주세요'],
+      answers: ['다시 말해 주세요'],
       hint: '다시 + 말해 주세요',
     },
     homework: {
@@ -439,7 +439,7 @@ export const MODULE6: LessonData[] = [
     challenge: { prompt: 'Say “Please help me.”', target: '도와주세요' },
     writing: {
       prompt: 'Write “I lost my wallet.” in Korean.',
-      answers: ['지갑을 잃어버렸어요', '지갑을 잃어버렸어요'],
+      answers: ['지갑을 잃어버렸어요'],
       hint: '지갑 + 을 + 잃어버렸어요',
     },
     homework: {

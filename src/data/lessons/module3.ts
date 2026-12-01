@@ -179,7 +179,7 @@ export const MODULE3: LessonData[] = [
       { korean: '비가 와요.', bangla: 'বৃষ্টি হচ্ছে।', english: 'It is raining.' },
       { korean: '제가 학생이에요.', bangla: 'আমিই ছাত্র।', english: 'I am the student.' },
       { korean: '가게가 커요.', bangla: 'দোকানটি বড়।', english: 'The shop is big.' },
-      { korean: '친구가 작아요?', bangla: 'বন্ধুটি কি ছোট?', english: 'Is the friend small?' },
+      { korean: '친구가 키가 커요?', bangla: 'বন্ধুটি কি লম্বা?', english: 'Is your friend tall?' },
     ],
     realLife: [
       'Talking about weather with someone: 오늘 날씨가 좋아요. (The weather is good today.)',

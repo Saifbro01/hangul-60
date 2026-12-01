@@ -11,8 +11,8 @@ import { MODULE8 } from './module8';
 // The 60-day course has 8 modules. Only lessons that are fully written are listed in LESSONS.
 // Days without content are shown as "coming soon" in the app; nothing is faked.
 export const MODULES = [
-  { number: 1, title: 'Hangul Mastery', days: [1, 7] as const },
-  { number: 2, title: 'Essential Vocabulary', days: [8, 14] as const },
+  { number: 1, title: 'Hangul Mastery', days: [1, 10] as const },
+  { number: 2, title: 'Essential Vocabulary', days: [11, 14] as const },
   { number: 3, title: 'Grammar Foundation', days: [15, 21] as const },
   { number: 4, title: 'Everyday Communication', days: [22, 28] as const },
   { number: 5, title: 'Verbs and Tenses', days: [29, 35] as const },
@@ -41,7 +41,11 @@ export function findVocab(korean: string): Vocab | null {
  * Builds the final exam: 30 multiple-choice questions sampled from the vocabulary of all lessons.
  * Each question is about one word (meaning or romanization). Words are unique by Korean form.
  */
+// Questions per module, in MODULES order (8 modules, 30 questions in total).
+const FINAL_COUNTS = [4, 4, 4, 4, 4, 4, 3, 3];
+
 export function buildFinalExam(): QuizQuestion[] {
+  // Distractors come from every unique word in the course.
   const seen = new Set<string>();
   const all: Vocab[] = [];
   for (const l of LESSONS) {
@@ -52,7 +56,31 @@ export function buildFinalExam(): QuizQuestion[] {
       }
     }
   }
-  const picked = all.filter((_, i) => i % 2 === 0).slice(0, 30);
+
+  // Questions are sampled evenly from each module's unique words, so no module dominates and no word repeats.
+  const used = new Set<string>();
+  const picked: Vocab[] = [];
+  MODULES.forEach((m, mi) => {
+    const pool: Vocab[] = [];
+    const poolSeen = new Set<string>();
+    for (const l of LESSONS) {
+      if (l.module !== m.number) continue;
+      for (const v of l.vocabulary) {
+        if (used.has(v.korean) || poolSeen.has(v.korean)) continue;
+        poolSeen.add(v.korean);
+        pool.push(v);
+      }
+    }
+    const want = FINAL_COUNTS[mi] ?? 0;
+    const step = pool.length / Math.max(want, 1);
+    const count = Math.min(want, pool.length);
+    for (let k = 0; k < count; k++) {
+      // step >= 1 whenever count === want, so the indexes are distinct.
+      const item = pool[count === want ? Math.floor(k * step) : k];
+      used.add(item.korean);
+      picked.push(item);
+    }
+  });
   return picked.map((item, i) => {
     const askMeaning = i % 2 === 0;
     const correct = askMeaning ? item.english : item.romanization;

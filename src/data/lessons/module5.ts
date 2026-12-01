@@ -94,7 +94,7 @@ export const MODULE5: LessonData[] = [
     vocabulary: [
       { korean: '가다', romanization: 'gada', bangla: 'গাদা', english: 'to go' },
       { korean: '살다', romanization: 'salda', bangla: 'সালদা', english: 'to live' },
-      { korean: '앉다', romanization: 'anda', bangla: 'আনদা', english: 'to sit' },
+      { korean: '앉다', romanization: 'anjda', bangla: 'আনজ্দা', english: 'to sit' },
       { korean: '일하다', romanization: 'ilhada', bangla: 'ইলহাদা', english: 'to work' },
       { korean: '배우다', romanization: 'baeuda', bangla: 'বেউদা', english: 'to learn' },
       { korean: '주다', romanization: 'juda', bangla: 'জুদা', english: 'to give' },
@@ -214,7 +214,7 @@ export const MODULE5: LessonData[] = [
     challenge: { prompt: 'Say “I studied yesterday.”', target: '어제 공부했어요' },
     writing: {
       prompt: 'Write “I went to school yesterday.” in Korean.',
-      answers: ['어제 학교에 갔어요', '어제 학교에 갔어요'],
+      answers: ['어제 학교에 갔어요'],
       hint: '어제 + 학교에 + 갔어요',
     },
     homework: {
@@ -288,7 +288,7 @@ export const MODULE5: LessonData[] = [
     challenge: { prompt: 'Say “I will eat rice tomorrow.”', target: '내일 밥을 먹을 거예요' },
     writing: {
       prompt: 'Write “I will watch a movie tomorrow.” in Korean.',
-      answers: ['내일 영화를 볼 거예요', '내일 영화를 볼 거예요'],
+      answers: ['내일 영화를 볼 거예요'],
       hint: '내일 + 영화를 + 볼 거예요',
     },
     homework: {
@@ -505,7 +505,7 @@ export const MODULE5: LessonData[] = [
     challenge: { prompt: 'Say “I want to go to Korea.”', target: '한국에 가고 싶어요' },
     writing: {
       prompt: 'Write “I will go to school tomorrow.” in Korean.',
-      answers: ['내일 학교에 갈 거예요', '내일 학교에 갈 거예요'],
+      answers: ['내일 학교에 갈 거예요'],
       hint: '내일 + 학교에 + 갈 거예요',
     },
     homework: {
