@@ -225,7 +225,7 @@ export function validateImport(raw: unknown): ProgressState | string {
       ? r.lastLessonDay
       : null;
 
-  const loginDays = Array.isArray(r.loginDays) ? [...new Set(r.loginDays.filter((d): d is string => typeof d === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(d)))].sort() : [];
+  const loginDays = Array.isArray(r.loginDays) ? [...new Set(r.loginDays.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort() : [];
 
   return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay };
 }
