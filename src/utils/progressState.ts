@@ -151,6 +151,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     attempts,
     bookmarks: [...bookmarkMap.values()],
     daily,
+    loginDays: [...new Set([...(a.loginDays ?? []), ...(b.loginDays ?? [])])].sort(),
     lastLessonDay: a.lastLessonDay ?? b.lastLessonDay,
   };
 }
