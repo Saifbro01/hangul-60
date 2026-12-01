@@ -81,7 +81,7 @@ export default function LessonPage() {
       </Card>
 
       {/* Tabs */}
-      <div role="tablist" className="flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-charcoal/60 p-1">
+      <div role="tablist" className="flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-xl border border-white/10 bg-charcoal/60 p-1">
         {TABS.map((t) => (
           <button
             key={t.id}
@@ -225,7 +225,7 @@ function ReadingTab({
                 <button
                   onClick={() => toggleBookmark(v)}
                   aria-label={saved ? 'Remove bookmark' : 'Bookmark this word'}
-                  className="rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"
+                  className="tap-target inline-flex items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"
                 >
                   {saved ? <BookmarkCheck size={20} className="text-accent" /> : <Bookmark size={20} />}
                 </button>
@@ -312,7 +312,7 @@ function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['
                     key={oi}
                     disabled={answered}
                     onClick={() => setPicked((p) => ({ ...p, [qi]: oi }))}
-                    className={`rounded-xl border px-4 py-2.5 text-left text-sm transition ${
+                    className={`min-h-12 rounded-xl border px-4 py-2.5 text-left text-sm transition ${
                       answered && isRight
                         ? 'border-success bg-success/15 text-green-200'
                         : answered && choice === oi
@@ -447,7 +447,7 @@ function TestTab({
                     key={oi}
                     disabled={!!result}
                     onClick={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
-                    className={`korean rounded-xl border px-4 py-3 text-left text-sm transition ${
+                    className={`korean min-h-12 rounded-xl border px-4 py-3 text-left text-sm transition ${
                       showCorrect
                         ? 'border-success bg-success/15 text-green-200'
                         : showWrong
