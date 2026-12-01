@@ -95,3 +95,4 @@ export default function TypingPage(){
 
   {tab==='tips'&&<Card className="space-y-4"><div className="flex items-center gap-2"><Lightbulb size={19} className="text-violet-200"/><h2 className="text-xl font-bold">Typing tips</h2></div><div className="grid gap-3 sm:grid-cols-2">{TIPS.map((tip,i)=><div key={tip} className="flex gap-3 rounded-xl bg-white/[.035] p-4"><span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-violet-400/15 text-xs font-bold text-violet-200">{i+1}</span><p className="text-sm leading-relaxed text-slate-300">{tip}</p></div>)}</div></Card>}
  </div>;
+}
