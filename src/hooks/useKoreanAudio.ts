@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
+  audioSupported,
   cancelSpeech,
   getKoreanVoices,
   pauseSpeech,
@@ -11,7 +12,8 @@ import {
 } from '../services/koreanAudio';
 
 export function useKoreanAudio() {
-  const supported = ttsSupported();
+  // Playback works with a device voice or with the online fallback, so "supported" means any audio path.
+  const supported = audioSupported();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
   const [voiceName, setVoiceName] = useState('');
   const [mode, setMode] = useState<SpeedMode>('normal');
@@ -20,14 +22,14 @@ export function useKoreanAudio() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!supported) return;
+    if (!ttsSupported()) return;
     const load = () => setVoices(getKoreanVoices());
     load();
     window.speechSynthesis.onvoiceschanged = load;
     return () => {
       window.speechSynthesis.onvoiceschanged = null;
     };
-  }, [supported]);
+  }, []);
 
   const voice = useMemo(
     () => voices.find((v) => v.name === voiceName) ?? voices[0] ?? null,
