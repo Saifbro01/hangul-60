@@ -22,24 +22,24 @@ export function KoreanPlayer({
   };
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="secondary" className={compact ? 'px-3 py-1.5' : ''} onClick={play} aria-label={`Play ${text}`}>
+      <Button variant="secondary" className={compact ? 'min-h-11 min-w-11 px-3 py-1.5' : 'min-h-11'} onClick={play} aria-label={`Play ${text}`}>
         <Volume2 size={16} /> {audio.speaking ? 'Playing…' : 'Play'}
       </Button>
       {audio.speaking && !audio.paused && (
-        <Button variant="ghost" onClick={audio.pause} aria-label="Pause">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.pause} aria-label="Pause">
           <Pause size={16} />
         </Button>
       )}
       {audio.speaking && audio.paused && (
-        <Button variant="ghost" onClick={audio.resume} aria-label="Resume">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.resume} aria-label="Resume">
           <Play size={16} />
         </Button>
       )}
-      <Button variant="ghost" onClick={play} aria-label="Replay">
+      <Button variant="ghost" className="min-h-11 min-w-11" onClick={play} aria-label="Replay">
         <RotateCcw size={16} />
       </Button>
       {audio.speaking && (
-        <Button variant="ghost" onClick={audio.cancel} aria-label="Stop">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.cancel} aria-label="Stop">
           <Square size={14} />
         </Button>
       )}

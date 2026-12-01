@@ -85,7 +85,7 @@ export default function TranslatorPage() {
         <p className="mt-1 text-slate-400">Translate between Korean, Bangla and English. Free machine translation.</p>
       </div>
 
-      <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Translation direction">
+      <div className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3" role="radiogroup" aria-label="Translation direction">
         {PAIRS.map(([a, b], i) => (
           <button
             key={`${a}-${b}`}
@@ -97,7 +97,7 @@ export default function TranslatorPage() {
               setOutput('');
               setError(null);
             }}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold transition ${
+            className={`min-w-0 whitespace-normal rounded-xl border px-2 py-2.5 text-xs font-semibold leading-snug transition sm:px-3 sm:text-sm ${
               pair === i ? 'border-accent bg-accent/20 text-white' : 'border-white/10 text-slate-400 hover:bg-white/5'
             }`}
           >
@@ -106,7 +106,7 @@ export default function TranslatorPage() {
         ))}
       </div>
 
-      <Card className="space-y-4">
+      <Card className="min-w-0 space-y-4">
         <label className="block">
           <span className="text-sm text-slate-300">{LANG_NAME[from]}</span>
           <textarea
@@ -114,7 +114,7 @@ export default function TranslatorPage() {
             onChange={(e) => setText(e.target.value)}
             rows={5}
             placeholder={from === 'ko' ? '여기에 입력하세요' : `Type in ${LANG_NAME[from]}`}
-            className={`mt-1.5 w-full resize-y rounded-xl border bg-ink px-4 py-3 text-lg text-slate-100 outline-none focus:ring-2 focus:ring-accent/40 ${
+            className={`mt-1.5 w-full min-w-0 resize-y rounded-xl border bg-ink px-4 py-3 text-base text-slate-100 outline-none focus:ring-2 focus:ring-accent/40 ${
               from === 'ko' ? 'korean' : ''
             } ${tooLong ? 'border-red-500/60' : 'border-white/10 focus:border-accent'}`}
           />

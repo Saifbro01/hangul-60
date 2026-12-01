@@ -24,8 +24,8 @@ function PhraseCard({ phrase, onSpeak, onSlow }: { phrase: SurvivalPhrase; onSpe
           <p className="mt-1 text-xs text-violet-200/80">{phrase.romanization}</p>
         </div>
         <div className="flex shrink-0 gap-1.5">
-          <button type="button" onClick={onSpeak} aria-label={'Play Korean: ' + phrase.korean} title="Play" className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Volume2 size={17} /></button>
-          <button type="button" onClick={onSlow} aria-label={'Play slowly: ' + phrase.korean} title="Slow replay" className="rounded-xl border border-white/10 bg-white/5 px-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">0.6×</button>
+          <button type="button" onClick={onSpeak} aria-label={'Play Korean: ' + phrase.korean} title="Play" className="tap-target inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Volume2 size={17} /></button>
+          <button type="button" onClick={onSlow} aria-label={'Play slowly: ' + phrase.korean} title="Slow replay" className="tap-target inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 px-2 text-xs font-semibold text-slate-300 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">0.6×</button>
         </div>
       </div>
       <p className="mt-3 text-sm font-medium text-slate-100">{phrase.bangla}</p>
@@ -130,10 +130,10 @@ export default function SurvivalPage() {
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
           {SURVIVAL_SCENARIOS.map((scenario) => (
             <button key={scenario.id} type="button" onClick={() => selectScenario(scenario)} aria-pressed={selectedId === scenario.id}
-              className={'glass-hover min-h-24 rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ' + (selectedId === scenario.id ? 'border-violet-300/40 bg-violet-400/10' : 'border-white/10 bg-white/[.025]')}>
+              className={'glass-hover min-h-[88px] rounded-2xl border p-3 text-left transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ' + (selectedId === scenario.id ? 'border-violet-300/40 bg-violet-400/10' : 'border-white/10 bg-white/[.025]')}>
               <div className="flex items-center justify-between"><span className="text-2xl">{scenario.emoji}</span>{completed.includes(scenario.id) && <CheckCircle2 size={16} className="text-emerald-300" aria-label="Practiced" />}</div>
-              <p className="mt-2 truncate text-sm font-bold text-white">{scenario.titleKo}</p>
-              <p className="truncate text-[11px] text-slate-400">{scenario.titleEn}</p>
+              <p className="mt-2 break-words text-sm font-bold leading-snug text-white">{scenario.titleKo}</p>
+              <p className="break-words text-[11px] leading-snug text-slate-400">{scenario.titleEn}</p>
             </button>
           ))}
         </div>
@@ -197,7 +197,7 @@ export default function SurvivalPage() {
               {selected.dialogue.map((line, index) => (
                 <div key={index} className={'flex ' + (index % 2 ? 'justify-end' : 'justify-start')}>
                   <div className={'max-w-[90%] rounded-2xl border p-3 sm:max-w-[78%] ' + (index % 2 ? 'border-violet-300/15 bg-violet-400/10' : 'border-white/10 bg-white/5')}>
-                    <div className="mb-1 flex items-center justify-between gap-4"><span className="text-[11px] font-semibold text-slate-400">{line.speaker}</span><button type="button" onClick={() => speak(line.korean)} aria-label={'Play dialogue line ' + (index + 1)} className="rounded-lg p-1.5 text-violet-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Play size={14} /></button></div>
+                    <div className="mb-1 flex items-center justify-between gap-4"><span className="text-[11px] font-semibold text-slate-400">{line.speaker}</span><button type="button" onClick={() => speak(line.korean)} aria-label={'Play dialogue line ' + (index + 1)} className="tap-target inline-flex items-center justify-center rounded-lg p-1.5 text-violet-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Play size={14} /></button></div>
                     <p className="korean text-lg font-semibold">{line.korean}</p><p className="text-xs text-violet-200/80">{line.romanization}</p><p className="mt-1 text-sm text-slate-200">{line.bangla}</p><p className="text-xs text-slate-400">{line.english}</p>
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export default function SurvivalPage() {
                       const chosen = answers[questionIndex] === optionIndex;
                       const isCorrect = question.answer === optionIndex;
                       return <button key={optionIndex} type="button" disabled={answers[questionIndex] !== undefined} onClick={() => answerQuiz(questionIndex, optionIndex)}
-                        className={'rounded-xl border px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default ' + (chosen ? (isCorrect ? 'border-emerald-300/40 bg-emerald-400/10 text-emerald-100' : 'border-rose-300/40 bg-rose-400/10 text-rose-100') : answers[questionIndex] !== undefined && isCorrect ? 'border-emerald-300/30 bg-emerald-400/5 text-emerald-100' : 'border-white/10 bg-white/[.025] text-slate-300 hover:bg-white/[.06]')}>
+                        className={'min-h-12 rounded-xl border px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default ' + (chosen ? (isCorrect ? 'border-emerald-300/40 bg-emerald-400/10 text-emerald-100' : 'border-rose-300/40 bg-rose-400/10 text-rose-100') : answers[questionIndex] !== undefined && isCorrect ? 'border-emerald-300/30 bg-emerald-400/5 text-emerald-100' : 'border-white/10 bg-white/[.025] text-slate-300 hover:bg-white/[.06]')}>
                         {option}
                       </button>;
                     })}
@@ -237,7 +237,7 @@ export default function SurvivalPage() {
         <div className="grid gap-3 md:grid-cols-2">
           {BUSAN_EXPRESSIONS.map((item) => (
             <div key={item.expression} className="glass-hover rounded-2xl border border-white/10 bg-white/[.025] p-4">
-              <div className="flex items-start justify-between gap-3"><div><p className="korean text-xl font-bold">{item.expression}</p><p className="mt-1 text-xs text-violet-200">Standard: {item.standard}</p></div><button type="button" onClick={() => speak(item.expression)} aria-label={'Play Busan dialect ' + item.expression} className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Volume2 size={17} /></button></div>
+              <div className="flex items-start justify-between gap-3"><div><p className="korean text-xl font-bold">{item.expression}</p><p className="mt-1 text-xs text-violet-200">Standard: {item.standard}</p></div><button type="button" onClick={() => speak(item.expression)} aria-label={'Play Busan dialect ' + item.expression} className="tap-target inline-flex items-center justify-center rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Volume2 size={17} /></button></div>
               <p className="mt-2 text-sm text-slate-200">{item.bangla}</p><p className="text-xs text-slate-400">{item.english}</p>
               <div className="mt-3 space-y-2 border-t border-white/5 pt-3">{item.example.map((example, index) => <div key={index}><p className="korean text-sm">{example.korean}</p><p className="text-xs text-slate-400">{example.bangla}</p><p className="text-[11px] text-slate-500">{example.english}</p></div>)}</div>
             </div>

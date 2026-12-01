@@ -89,9 +89,9 @@ export default function AppLayout() {
         </div>
       </main>
 
-      <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 rounded-none border-x-0 border-b-0 px-1.5 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-2xl md:hidden">
+      <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 rounded-none border-x-0 border-b-0 px-1.5 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] pt-2 backdrop-blur-2xl md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `relative flex min-w-0 flex-col items-center gap-1 rounded-lg px-0.5 py-1.5 text-[10px] font-medium leading-tight transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
+          <NavLink key={to} to={to} className={({ isActive }) => `relative flex min-w-0 flex-col items-center gap-1 rounded-lg px-0.5 py-1.5 text-[9px] font-medium leading-tight transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
             <Icon size={18} /> <span className="truncate">{label}</span>
           </NavLink>
         ))}
