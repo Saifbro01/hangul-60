@@ -7,7 +7,7 @@ export interface SurvivalScenario {
 }
 export interface BusanExpression {
   expression: string; standard: string; bangla: string; english: string;
-  example: { korean: string; bangla: string }[];
+  example: { korean: string; bangla: string; english: string }[];
 }
 const content = {
   "scenarios": [
@@ -1411,11 +1411,13 @@ const content = {
       "example": [
         {
           "korean": "지금 뭐하노?",
-          "bangla": "এখন কী করছ?"
+          "bangla": "এখন কী করছ?",
+          "english": "What are you doing now?"
         },
         {
           "korean": "친구 기다린다.",
-          "bangla": "বন্ধুর জন্য অপেক্ষা করছি।"
+          "bangla": "বন্ধুর জন্য অপেক্ষা করছি।",
+          "english": "I’m waiting for a friend."
         }
       ]
     },
@@ -1427,11 +1429,13 @@ const content = {
       "example": [
         {
           "korean": "니 밥 뭇나?",
-          "bangla": "তুই খেয়েছিস?"
+          "bangla": "তুই খেয়েছিস?",
+          "english": "Have you eaten?"
         },
         {
           "korean": "응, 먹었다.",
-          "bangla": "হ্যাঁ, খেয়েছি।"
+          "bangla": "হ্যাঁ, খেয়েছি।",
+          "english": "Yes, I have."
         }
       ]
     },
@@ -1443,11 +1447,13 @@ const content = {
       "example": [
         {
           "korean": "오늘 억수로 덥다.",
-          "bangla": "আজ ভীষণ গরম।"
+          "bangla": "আজ ভীষণ গরম।",
+          "english": "It’s extremely hot today."
         },
         {
           "korean": "사람이 억수로 많네.",
-          "bangla": "মানুষ খুব বেশি।"
+          "bangla": "মানুষ খুব বেশি।",
+          "english": "There are so many people."
         }
       ]
     },
@@ -1459,11 +1465,13 @@ const content = {
       "example": [
         {
           "korean": "마, 잠깐 온나.",
-          "bangla": "এই যে, একটু এদিকে আয়।"
+          "bangla": "এই যে, একটু এদিকে আয়।",
+          "english": "Hey, come here for a moment."
         },
         {
           "korean": "무슨 일이고?",
-          "bangla": "কী ব্যাপার?"
+          "bangla": "কী ব্যাপার?",
+          "english": "What’s going on?"
         }
       ]
     },
@@ -1475,11 +1483,13 @@ const content = {
       "example": [
         {
           "korean": "퍼뜩 온나.",
-          "bangla": "তাড়াতাড়ি চলে আয়।"
+          "bangla": "তাড়াতাড়ি চলে আয়।",
+          "english": "Come quickly."
         },
         {
           "korean": "알았다, 간다.",
-          "bangla": "আচ্ছা, আসছি।"
+          "bangla": "আচ্ছা, আসছি।",
+          "english": "Okay, I’m coming."
         }
       ]
     },
@@ -1491,11 +1501,13 @@ const content = {
       "example": [
         {
           "korean": "문 단디 잠가라.",
-          "bangla": "দরজাটা ভালো করে বন্ধ করিস।"
+          "bangla": "দরজাটা ভালো করে বন্ধ করিস।",
+          "english": "Make sure you lock the door properly."
         },
         {
           "korean": "걱정 마라.",
-          "bangla": "চিন্তা করিস না।"
+          "bangla": "চিন্তা করিস না।",
+          "english": "Don’t worry."
         }
       ]
     },
@@ -1507,11 +1519,13 @@ const content = {
       "example": [
         {
           "korean": "와 이라노, 괜찮나?",
-          "bangla": "এমন করছ কেন, ঠিক আছিস?"
+          "bangla": "এমন করছ কেন, ঠিক আছিস?",
+          "english": "Why are you like this? Are you okay?"
         },
         {
           "korean": "아무 일도 아이다.",
-          "bangla": "কিছু হয়নি।"
+          "bangla": "কিছু হয়নি।",
+          "english": "It’s nothing."
         }
       ]
     },
@@ -1523,11 +1537,13 @@ const content = {
       "example": [
         {
           "korean": "우리 친구 아이가.",
-          "bangla": "আমরা তো বন্ধু, তাই না?"
+          "bangla": "আমরা তো বন্ধু, তাই না?",
+          "english": "We’re friends, aren’t we?"
         },
         {
           "korean": "맞다, 친구지.",
-          "bangla": "ঠিক, বন্ধু তো।"
+          "bangla": "ঠিক, বন্ধু তো।",
+          "english": "That’s right, we’re friends."
         }
       ]
     }
