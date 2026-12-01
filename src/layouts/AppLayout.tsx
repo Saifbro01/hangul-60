@@ -89,7 +89,7 @@ export default function AppLayout() {
 
       <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 rounded-none border-x-0 border-b-0 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-2xl md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `flex flex-col items-center gap-1 rounded-lg py-1.5 text-[11px] font-medium transition-all duration-200 ${isActive ? 'text-white' : 'text-slate-500 hover:text-slate-200'}`}>
+          <NavLink key={to} to={to} className={({ isActive }) => `relative flex flex-col items-center gap-1 rounded-lg py-1.5 text-[11px] font-medium transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
             <Icon size={20} /> {label}
           </NavLink>
         ))}
