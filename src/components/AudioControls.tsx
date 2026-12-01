@@ -85,8 +85,8 @@ export function AudioPanel({ text }: { text: string }) {
 
       {audio.supported && !audio.hasKoreanVoice && (
         <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-          No Korean voice was found on this device, so the browser may read the Korean with the wrong accent. On
-          Windows or Android, install a Korean speech voice in the system settings.
+          No Korean voice is installed on this device, so the app plays online audio instead (needs internet). For
+          offline audio, install a Korean speech voice in your system settings.
         </p>
       )}
 
