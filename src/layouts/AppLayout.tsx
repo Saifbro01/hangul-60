@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Bookmark, Compass, Flame, Home, Languages, LogOut, RefreshCw, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, Languages, LogOut, RefreshCw, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useToast } from '../components/ui';
@@ -13,6 +13,7 @@ const NAV = [
   { to: '/translate', label: 'Translate', icon: Languages },
   { to: '/profile', label: 'Profile', icon: User },
 ];
+const DESKTOP_NAV = [...NAV.slice(0, 2), { to: '/reading', label: 'Reading', icon: BookOpenCheck }, { to: '/typing', label: 'Typing', icon: Keyboard }, ...NAV.slice(2)];
 
 function SyncBadge() {
   const { sync } = useProgress();
@@ -64,7 +65,7 @@ export default function AppLayout() {
           <span className="text-lg font-extrabold tracking-tight">HANGUL 60</span>
         </NavLink>
         <nav className="flex flex-col gap-1" aria-label="Main">
-          {NAV.map(({ to, label, icon: Icon }) => (
+          {DESKTOP_NAV.map(({ to, label, icon: Icon }) => (
             <NavLink key={to} to={to} className={({ isActive }) => `relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${isActive ? 'bg-accent/20 text-white shadow-inner shadow-accent/10 before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-full before:bg-violet-300' : 'text-slate-400 hover:translate-x-0.5 hover:bg-white/5 hover:text-slate-100'}`}>
               <Icon size={18} /> {label}
             </NavLink>

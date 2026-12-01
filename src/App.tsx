@@ -13,6 +13,8 @@ import FinalExamPage from './pages/FinalExamPage';
 import CertificatePage from './pages/CertificatePage';
 import TranslatorPage from './pages/TranslatorPage';
 import SurvivalPage from './pages/SurvivalPage';
+import ReadingLabPage from './pages/ReadingLabPage';
+import TypingPage from './pages/TypingPage';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -73,6 +75,8 @@ export default function App() {
           <Route path="/certificate" element={<CertificatePage />} />
           <Route path="/translate" element={<TranslatorPage />} />
           <Route path="/survival" element={<SurvivalPage />} />
+          <Route path="/reading" element={<ReadingLabPage />} />
+          <Route path="/typing" element={<TypingPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
