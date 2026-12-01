@@ -33,8 +33,8 @@ const content = {
           "note": "Formal; useful at a first meeting."
         },
         {
-          "korean": "저는 사프라고 합니다.",
-          "romanization": "jeoneun Sapeurago hamnida",
+          "korean": "저는 사이프라고 합니다.",
+          "romanization": "jeoneun saipeurago hamnida",
           "bangla": "আমার নাম সাইফ।",
           "english": "My name is Saif.",
           "note": "Replace 사프 with your own name."
@@ -194,7 +194,7 @@ const content = {
         },
         {
           "korean": "전자레인지에 데워 주세요.",
-          "romanization": "jeonjareinjie dew eo juseyo",
+          "romanization": "jeonjareinjie dewo juseyo",
           "bangla": "মাইক্রোওয়েভে গরম করে দিন।",
           "english": "Please heat this in the microwave.",
           "note": "Ask staff to heat food."
@@ -457,8 +457,8 @@ const content = {
           "note": "Polite request."
         },
         {
-          "korean": "미터기로 가 주세요.",
-          "romanization": "miteogiro ga juseyo",
+          "korean": "미터로 계산해 주세요.",
+          "romanization": "miteoro gyesanhae juseyo",
           "bangla": "দয়া করে মিটার অনুযায়ী যাবেন।",
           "english": "Please use the meter.",
           "note": "Clear, polite request."
@@ -763,8 +763,8 @@ const content = {
           "note": "Polite question."
         },
         {
-          "korean": "콘센트 자리 있어요?",
-          "romanization": "konsenteu jari isseoyo",
+          "korean": "콘센트가 있는 자리가 있어요?",
+          "romanization": "konsenteuga inneun jariga isseoyo",
           "bangla": "প্লাগ দেওয়ার মতো আসন আছে?",
           "english": "Is there a seat near an outlet?",
           "note": "Polite question."
@@ -881,8 +881,8 @@ const content = {
           "note": "Soft bargaining; not suitable everywhere."
         },
         {
-          "korean": "이거 몇 킬로예요?",
-          "romanization": "igeo myeot killoyeyo",
+          "korean": "이거 1킬로에 얼마예요?",
+          "romanization": "igeo il-killoe eolmayeyo",
           "bangla": "এটা কত কেজি?",
           "english": "How many kilograms is this?",
           "note": "Useful at a market."
@@ -1174,7 +1174,7 @@ const content = {
         },
         {
           "korean": "수리해 주실 수 있을까요?",
-          "romanization": "surih ae jusil su isseulkkayo",
+          "romanization": "surihae jusil su isseulkkayo",
           "bangla": "আপনি কি এটা মেরামত করে দিতে পারবেন?",
           "english": "Could you arrange a repair?",
           "note": "Soft, polite request."
