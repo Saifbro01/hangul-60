@@ -53,9 +53,10 @@ export function useToast(): ToastValue {
 }
 
 /* ---------- Primitives ---------- */
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Card({ children, className = '', hover = false }: { children: ReactNode; className?: string; hover?: boolean }) {
+  const interactive = hover || className.includes('interactive');
   return (
-    <div className={`rounded-2xl border border-white/10 bg-charcoal/80 p-5 shadow-lg shadow-black/30 ${className}`}>
+    <div className={`glass relative rounded-2xl p-5 ${interactive ? 'glass-hover' : ''} ${className}`}>
       {children}
     </div>
   );
