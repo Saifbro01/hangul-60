@@ -67,8 +67,24 @@ export function splitForTts(text: string, max = MAX_CHUNK): string[] {
   return out;
 }
 
-function onlineUrl(chunk: string): string {
-  return `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ko&q=${encodeURIComponent(chunk)}`;
+// Two client variants of the same public endpoint. If one is refused, the other is tried.
+const TTS_CLIENTS = ['tw-ob', 'gtx'] as const;
+let ttsAttempt = 0;
+let currentChunk: string | null = null;
+
+function onlineUrl(chunk: string, attempt: number): string {
+  const client = TTS_CLIENTS[attempt % TTS_CLIENTS.length];
+  return `https://translate.google.com/translate_tts?ie=UTF-8&client=${client}&tl=ko&q=${encodeURIComponent(chunk)}`;
+}
+
+function loadChunk(chunk: string): void {
+  if (!online) return;
+  currentChunk = chunk;
+  online.src = onlineUrl(chunk, ttsAttempt);
+  online.play().catch(() => {
+    onlineOpts?.onError?.('Playback was blocked. Tap Play again.');
+    finishOnline();
+  });
 }
 
 function playNextChunk(): void {
@@ -78,11 +94,20 @@ function playNextChunk(): void {
     finishOnline();
     return;
   }
-  online.src = onlineUrl(next);
-  online.play().catch(() => {
-    onlineOpts?.onError?.('Playback was blocked. Tap Play again.');
-    finishOnline();
-  });
+  ttsAttempt = 0;
+  loadChunk(next);
+}
+
+/** Called when the audio element fails to load a chunk. Retries with the other client once, then gives up. */
+function onChunkError(): void {
+  if (!online) return;
+  if (currentChunk !== null && ttsAttempt + 1 < TTS_CLIENTS.length) {
+    ttsAttempt += 1;
+    loadChunk(currentChunk);
+    return;
+  }
+  onlineOpts?.onError?.('Could not load the online Korean audio. Check your internet connection and try again.');
+  finishOnline();
 }
 
 function finishOnline(): void {
@@ -96,6 +121,8 @@ function finishOnline(): void {
   online = null;
   onlineQueue = [];
   onlineOpts = null;
+  currentChunk = null;
+  ttsAttempt = 0;
   opts?.onEnd?.();
 }
 
@@ -111,10 +138,7 @@ function speakOnline(text: string, opts: SpeakOptions): boolean {
   el.preload = 'auto';
   el.onplay = () => opts.onStart?.();
   el.onended = () => playNextChunk();
-  el.onerror = () => {
-    opts.onError?.('Could not load the online Korean audio. Check your internet connection.');
-    finishOnline();
-  };
+  el.onerror = () => onChunkError();
   online = el;
   onlineOpts = opts;
   onlineQueue = chunks;
