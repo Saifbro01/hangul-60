@@ -9,7 +9,7 @@ export function emptyLesson(): LessonProgress {
 }
 
 export function emptyState(): ProgressState {
-  return { version: 1, lessons: {}, attempts: [], bookmarks: [], daily: {}, lastLessonDay: null };
+  return { version: 1, lessons: {}, attempts: [], bookmarks: [], daily: {}, loginDays: [], lastLessonDay: null };
 }
 
 export function lessonOf(state: ProgressState, day: number): LessonProgress {
@@ -58,7 +58,7 @@ export function currentLessonDay(state: ProgressState): number {
   return next ? next.day : LESSONS[LESSONS.length - 1].day;
 }
 
-export function activeDaySet(state: ProgressState): Set<string> {
+export function loginStreak(state: ProgressState, today = localDateKey()): number {\n  return currentStreak(new Set(state.loginDays ?? []), today);\n}\n\nexport function activeDaySet(state: ProgressState): Set<string> {
   return new Set(Object.entries(state.daily).filter(([, d]) => d.minutes > 0).map(([k]) => k));
 }
 
@@ -220,5 +220,5 @@ export function validateImport(raw: unknown): ProgressState | string {
       ? r.lastLessonDay
       : null;
 
-  return { version: 1, lessons, attempts, bookmarks, daily, lastLessonDay };
+  const loginDays = Array.isArray(r.loginDays) ? [...new Set(r.loginDays.filter((d): d is string => typeof d === 'string' && /^\\d{4}-\\d{2}-\\d{2}$/.test(d)))].sort() : [];\n\n  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay };
 }
