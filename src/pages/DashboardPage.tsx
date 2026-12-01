@@ -4,6 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
+import { SURVIVAL_SCENARIOS } from '../data/survival';
 import { currentStreak, localDateKey, recentLocalDateKeys } from '../lib/localDate';
 import {
   activeDaySet,
@@ -53,6 +54,10 @@ export default function DashboardPage() {
     .sort((a, b) => b[1] - a[1])
     .slice(0, 5);
   const name = fullName || user?.email?.split('@')[0] || 'Learner';
+  const survivalPhrases = SURVIVAL_SCENARIOS.flatMap((scenario) => scenario.phrases);
+  const todayPhraseIndex = Number(todayKey.replace(/-/g, '')) % survivalPhrases.length;
+  const todaySurvivalPhrase = survivalPhrases[todayPhraseIndex];
+  const survivalPreview = survivalPhrases.slice(0, 3);
 
   return (
     <div className="space-y-6">
@@ -124,6 +129,25 @@ export default function DashboardPage() {
           </div>
         </div>
       </Card>
+
+      {/* Survival Korean */}
+      <Link to="/survival" className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <Card hover className="glass-strong overflow-hidden border-violet-300/15 transition-colors group-hover:border-violet-300/30">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">Seoul · Busan · Everyday life</p><h2 className="mt-1 text-xl font-extrabold text-gradient">Survival Korean</h2><p className="mt-1 text-sm text-slate-400">বাস্তব জীবনের ৮০টি দরকারি বাক্য অনুশীলন করুন।</p></div>
+            <span className="rounded-xl bg-violet-400/10 px-3 py-2 text-sm font-semibold text-violet-200">Explore <ArrowRight size={15} className="ml-1 inline" /></span>
+          </div>
+          <div className="mt-4 rounded-xl border border-orange-300/15 bg-orange-400/5 p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-200">Today’s phrase</p>
+            <p className="korean mt-1 text-lg font-bold">{todaySurvivalPhrase.korean}</p>
+            <p className="text-sm text-slate-200">{todaySurvivalPhrase.bangla}</p>
+            <p className="text-xs text-slate-500">{todaySurvivalPhrase.english}</p>
+          </div>
+          <div className="mt-3 grid gap-2 sm:grid-cols-3">
+            {survivalPreview.map((phrase) => <div key={phrase.korean} className="rounded-xl bg-white/[.035] px-3 py-2"><p className="korean text-sm font-semibold">{phrase.korean}</p><p className="mt-1 line-clamp-1 text-xs text-slate-400">{phrase.bangla}</p></div>)}
+          </div>
+        </Card>
+      </Link>
 
       {/* Daily 60-minute routine */}
       <Card>
