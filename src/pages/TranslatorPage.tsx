@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowLeftRight, Check, Copy } from 'lucide-react';
 import { Button, Card, useToast } from '../components/ui';
 import { KoreanPlayer } from '../components/AudioControls';
+import { supabase } from '../lib/supabase';
 
 type Lang = 'ko' | 'bn' | 'en';
 
@@ -14,7 +15,6 @@ const PAIRS: Array<[Lang, Lang]> = [
   ['en', 'ko'],
 ];
 const MAX_BYTES = 500;
-const ENDPOINT = 'https://api.mymemory.translated.net/get';
 
 export default function TranslatorPage() {
   const { show } = useToast();
@@ -41,22 +41,18 @@ export default function TranslatorPage() {
     setOutput('');
     setCopied(false);
     try {
-      const url = `${ENDPOINT}?q=${encodeURIComponent(q)}&langpair=${from}|${to}`;
-      const res = await fetch(url);
-      if (!res.ok) throw new Error(`server returned ${res.status}`);
-      const data = (await res.json()) as {
-        responseData?: { translatedText?: string };
-        responseStatus?: number | string;
-        responseDetails?: string;
-      };
-      const translated = data.responseData?.translatedText ?? '';
-      if (String(data.responseStatus) !== '200' || !translated) {
-        throw new Error(data.responseDetails || 'no translation was returned');
-      }
-      setOutput(translated);
+      if (!supabase) throw new Error('the translator needs the cloud connection, which is not set up on this site');
+      const { data, error: fnError } = await supabase.functions.invoke<{ translated?: string; error?: string }>(
+        'translate',
+        { body: { text: q, from, to } },
+      );
+      if (fnError) throw new Error(fnError.message);
+      if (data?.error) throw new Error(data.error);
+      if (!data?.translated) throw new Error('no translation was returned');
+      setOutput(data.translated);
     } catch (e) {
       const reason = e instanceof Error ? e.message : 'unknown error';
-      setError(`Translation failed: ${reason}. Check your connection. The free service has a daily limit, so try again later if you hit it.`);
+      setError(`Translation failed: ${reason}. Check your internet connection and try again.`);
     } finally {
       setBusy(false);
     }
