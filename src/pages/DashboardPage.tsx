@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
-import { addDays, currentStreak, localDateKey } from '../lib/localDate';
+import { currentStreak, localDateKey, recentLocalDateKeys } from '../lib/localDate';
 import {
   activeDaySet,
   badgesFor,
@@ -38,7 +38,7 @@ export default function DashboardPage() {
   const loginDays = new Set(state.loginDays ?? []);
   const loginCount = loginStreak(state);
   const todayKey = localDateKey();
-  const calendarDays = Array.from({ length: 14 }, (_, index) => addDays(todayKey, index - 13));
+  const calendarDays = recentLocalDateKeys(14, todayKey);
   const nextMilestone = [3, 7, 30].find((milestone) => milestone > loginCount) ?? 30;
   const daysToMilestone = Math.max(0, nextMilestone - loginCount);
   const xp = totalXp(state);
