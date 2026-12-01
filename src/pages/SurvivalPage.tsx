@@ -216,7 +216,7 @@ export default function SurvivalPage() {
                       const chosen = answers[questionIndex] === optionIndex;
                       const isCorrect = question.answer === optionIndex;
                       return <button key={optionIndex} type="button" disabled={answers[questionIndex] !== undefined} onClick={() => answerQuiz(questionIndex, optionIndex)}
-                        className={'rounded-xl border px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default ' + (chosen ? (isCorrect ? 'border-emerald-300/40 bg-emerald-400/10 text-emerald-100' : 'border-rose-300/40 bg-rose-400/10 text-rose-100') : answers[questionIndex] !== undefined && isCorrect ? 'border-emerald-300/30 bg-emerald-400/5 text-emerald-100' : 'border-white/10 bg-white/[.025] text-slate-300 hover:bg-white/[.06]')}>
+                        className={'min-h-12 rounded-xl border px-3 py-2.5 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-default ' + (chosen ? (isCorrect ? 'border-emerald-300/40 bg-emerald-400/10 text-emerald-100' : 'border-rose-300/40 bg-rose-400/10 text-rose-100') : answers[questionIndex] !== undefined && isCorrect ? 'border-emerald-300/30 bg-emerald-400/5 text-emerald-100' : 'border-white/10 bg-white/[.025] text-slate-300 hover:bg-white/[.06]')}>
                         {option}
                       </button>;
                     })}
