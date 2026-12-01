@@ -83,14 +83,25 @@ function releaseObjectUrl(): void {
 
 /** Asks our Edge Function for one chunk of Korean audio. Returns a blob URL, or null when it is unavailable. */
 async function serverAudioUrl(chunk: string): Promise<string | null> {
-  if (!supabase) return null;
+  const base = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+  const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined;
+  if (!supabase || !base || !anonKey) return null;
   try {
-    const { data, error } = await supabase.functions.invoke('tts', {
-      body: { text: chunk },
-      responseType: 'blob',
+    const { data: sessionData } = await supabase.auth.getSession();
+    const token = sessionData.session?.access_token ?? anonKey;
+    const res = await fetch(`${base}/functions/v1/tts`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: anonKey,
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ text: chunk }),
     });
-    if (error || !(data instanceof Blob) || data.size === 0) return null;
-    return URL.createObjectURL(data);
+    if (!res.ok) return null;
+    const blob = await res.blob();
+    if (blob.size === 0 || !blob.type.startsWith('audio')) return null;
+    return URL.createObjectURL(blob);
   } catch {
     return null;
   }
