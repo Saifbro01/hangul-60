@@ -38,8 +38,8 @@ export const MODULE1: LessonData[] = [
       { korean: 'ㅠ', romanization: 'yu', bangla: 'ইউ', english: 'sound "yu" (as in you)' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '아, 어, 오, 우, 으, 이', english: 'a, eo, o, u, eu, i — listen and repeat' },
-      { speaker: 'You', korean: '야, 여, 요, 유', english: 'ya, yeo, yo, yu — repeat aloud' },
+      { speaker: 'Teacher', korean: '아, 어, 오, 우, 으, 이', english: 'a, eo, o, u, eu, i — listen and repeat' , bangla: 'আ, ইও, ও, উ, ইউ, ই — শুনে পুনরাবৃত্তি করুন' },
+      { speaker: 'You', korean: '야, 여, 요, 유', english: 'ya, yeo, yo, yu — repeat aloud' , bangla: 'ইয়া, ইয়ও, ইয়ো, ইউ — জোরে বলুন' },
     ],
     roleplay: {
       scenario: 'Sound practice with a teacher',
@@ -79,8 +79,8 @@ export const MODULE1: LessonData[] = [
       { korean: 'ㅎ', romanization: 'h', bangla: 'হ', english: 'consonant h (name: hieut)' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '가, 나, 다, 라, 마', english: 'ga, na, da, ra, ma — listen and repeat' },
-      { speaker: 'You', korean: '바, 사, 아, 자, 하', english: 'ba, sa, a, ja, ha — repeat aloud' },
+      { speaker: 'Teacher', korean: '가, 나, 다, 라, 마', english: 'ga, na, da, ra, ma — listen and repeat' , bangla: 'গা, না, দা, রা, মা — শুনে পুনরাবৃত্তি করুন' },
+      { speaker: 'You', korean: '바, 사, 아, 자, 하', english: 'ba, sa, a, ja, ha — repeat aloud' , bangla: 'বা, সা, আ, জা, হা — জোরে বলুন' },
     ],
     roleplay: {
       scenario: 'Naming letters with a classmate',
@@ -120,8 +120,8 @@ export const MODULE1: LessonData[] = [
       { korean: '라디오', romanization: 'radio', bangla: 'রাদিও', english: 'radio' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '저기 나무가 있어요.', english: 'There is a tree over there.' },
-      { speaker: 'You', korean: '네, 나무가 있어요.', english: 'Yes, there is a tree.' },
+      { speaker: 'Teacher', korean: '저기 나무가 있어요.', english: 'There is a tree over there.' , bangla: 'ওখানে একটি গাছ আছে।' },
+      { speaker: 'You', korean: '네, 나무가 있어요.', english: 'Yes, there is a tree.' , bangla: 'হ্যাঁ, একটি গাছ আছে।' },
     ],
     roleplay: {
       scenario: 'Pointing at things with a friend',
@@ -152,7 +152,7 @@ export const MODULE1: LessonData[] = [
       { korean: '개', romanization: 'gae', bangla: 'গে', english: 'dog' },
       { korean: '네', romanization: 'ne', bangla: 'নে', english: 'yes (casual / polite)' },
       { korean: '예', romanization: 'ye', bangla: 'ইয়ে', english: 'yes (formal)' },
-      { korean: '와', romanization: 'wa', bangla: 'ওয়া', english: 'come' },
+      { korean: '와', romanization: 'wa', bangla: 'ওয়া (এবং)', english: 'and (used with nouns)' },
       { korean: '의자', romanization: 'uija', bangla: 'উইজা', english: 'chair' },
       { korean: '귀', romanization: 'gwi', bangla: 'গুই', english: 'ear' },
       { korean: '시계', romanization: 'sigye', bangla: 'শিগে', english: 'clock / watch' },
@@ -161,8 +161,8 @@ export const MODULE1: LessonData[] = [
       { korean: '외국', romanization: 'oeguk', bangla: 'ওয়েগুক', english: 'foreign country' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '의자가 있어요?', english: 'Is there a chair?' },
-      { speaker: 'You', korean: '네, 의자가 있어요.', english: 'Yes, there is a chair.' },
+      { speaker: 'Teacher', korean: '의자가 있어요?', english: 'Is there a chair?' , bangla: 'একটি চেয়ার আছে কি?' },
+      { speaker: 'You', korean: '네, 의자가 있어요.', english: 'Yes, there is a chair.' , bangla: 'হ্যাঁ, একটি চেয়ার আছে।' },
     ],
     roleplay: {
       scenario: 'Asking about a room',
@@ -202,8 +202,8 @@ export const MODULE1: LessonData[] = [
       { korean: '콩', romanization: 'kong', bangla: 'কং', english: 'bean' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '빵 주세요.', english: 'Please give me bread.' },
-      { speaker: 'You', korean: '짜요!', english: 'It is salty!' },
+      { speaker: 'Teacher', korean: '빵 주세요.', english: 'Please give me bread.' , bangla: 'আমাকে একটা রুটি দিন।' },
+      { speaker: 'You', korean: '짜요!', english: 'It is salty!' , bangla: 'এটা লবণাক্ত!' },
     ],
     roleplay: {
       scenario: 'Ordering at a bakery',
@@ -243,8 +243,8 @@ export const MODULE1: LessonData[] = [
       { korean: '선생님', romanization: 'seonsaengnim', bangla: 'সনসেংনিম', english: 'teacher (respectful)' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '물 주세요.', english: 'Please give me water.' },
-      { speaker: 'You', korean: '네, 여기 물이 있어요.', english: 'Yes, here is water.' },
+      { speaker: 'Teacher', korean: '물 주세요.', english: 'Please give me water.' , bangla: 'আমাকে একটু পানি দিন।' },
+      { speaker: 'You', korean: '네, 여기 물이 있어요.', english: 'Yes, here is water.' , bangla: 'হ্যাঁ, এখানে পানি আছে।' },
     ],
     roleplay: {
       scenario: 'Asking for water at a café',
@@ -281,11 +281,11 @@ export const MODULE1: LessonData[] = [
       { korean: '가방', romanization: 'gabang', bangla: 'গাবাং', english: 'bag' },
       { korean: '병원', romanization: 'byeongwon', bangla: 'ব্যংওয়ন', english: 'hospital' },
       { korean: '서울', romanization: 'seoul', bangla: 'সিওল', english: 'Seoul' },
-      { korean: '방글라데시', romanization: 'bang-geul-la-de-si', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
+      { korean: '방글라데시', romanization: 'banggeulladesi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '사과 주세요.', english: 'Please give me an apple.' },
-      { speaker: 'You', korean: '커피도 주세요.', english: 'Coffee too, please.' },
+      { speaker: 'Teacher', korean: '사과 주세요.', english: 'Please give me an apple.' , bangla: 'আমাকে একটা আপেল দিন।' },
+      { speaker: 'You', korean: '커피도 주세요.', english: 'Coffee too, please.' , bangla: 'কফিও দিন।' },
     ],
     roleplay: {
       scenario: 'Ordering a snack',
@@ -325,8 +325,8 @@ export const MODULE1: LessonData[] = [
       { korean: '처음 뵙겠습니다', romanization: 'cheoeum boepgesseumnida', bangla: 'চেওয়ম বোয়েপগেসসিউমনিদা', english: 'nice to meet you (first time, formal)' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '안녕하세요!', english: 'Hello!' },
-      { speaker: 'You', korean: '안녕하세요. 감사합니다.', english: 'Hello. Thank you.' },
+      { speaker: 'Teacher', korean: '안녕하세요!', english: 'Hello!' , bangla: 'হ্যালো!' },
+      { speaker: 'You', korean: '안녕하세요. 감사합니다.', english: 'Hello. Thank you.' , bangla: 'হ্যালো। ধন্যবাদ।' },
     ],
     roleplay: {
       scenario: 'Meeting someone for the first time',
@@ -366,8 +366,8 @@ export const MODULE1: LessonData[] = [
       { korean: '열', romanization: 'yeol', bangla: 'ইয়োল', english: 'ten' },
     ],
     dialogue: [
-      { speaker: 'Teacher', korean: '하나, 둘, 셋.', english: 'One, two, three.' },
-      { speaker: 'You', korean: '넷, 다섯.', english: 'Four, five.' },
+      { speaker: 'Teacher', korean: '하나, 둘, 셋.', english: 'One, two, three.' , bangla: 'এক, দুই, তিন।' },
+      { speaker: 'You', korean: '넷, 다섯.', english: 'Four, five.' , bangla: 'চার, পাঁচ।' },
     ],
     roleplay: {
       scenario: 'Counting apples at a market',
@@ -407,9 +407,9 @@ export const MODULE1: LessonData[] = [
       { korean: '나라', romanization: 'nara', bangla: 'নারা', english: 'country' },
     ],
     dialogue: [
-      { speaker: 'A', korean: '안녕하세요. 저는 사이프입니다.', english: 'Hello. I am Saif.' },
-      { speaker: 'B', korean: '안녕하세요. 저는 민수입니다. 반갑습니다.', english: 'Hello. I am Minsu. Nice to meet you.' },
-      { speaker: 'A', korean: '이름이 뭐예요?', english: 'What is your name?' },
+      { speaker: 'A', korean: '안녕하세요. 저는 사이프입니다.', english: 'Hello. I am Saif.' , bangla: 'হ্যালো। আমি সাইফ।' },
+      { speaker: 'B', korean: '안녕하세요. 저는 민수입니다. 반갑습니다.', english: 'Hello. I am Minsu. Nice to meet you.' , bangla: 'হ্যালো। আমি মিনসু। আপনার সাথে পরিচিত হয়ে ভালো লাগলো।' },
+      { speaker: 'A', korean: '이름이 뭐예요?', english: 'What is your name?' , bangla: 'আপনার নাম কী?' },
     ],
     roleplay: {
       scenario: 'Introducing yourself to a new classmate',

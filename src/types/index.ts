@@ -9,6 +9,8 @@ export interface DialogueLine {
   speaker: string;
   korean: string;
   english: string;
+  /** Optional Bangla translation of the line. Shown when present. */
+  bangla?: string;
 }
 
 export interface ExampleSentence {

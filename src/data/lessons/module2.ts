@@ -170,7 +170,7 @@ export const MODULE2: LessonData[] = [
     vocabulary: [
       { korean: '나라', romanization: 'nara', bangla: 'নারা', english: 'country' },
       { korean: '한국', romanization: 'hanguk', bangla: 'হানগুক', english: 'Korea' },
-      { korean: '방글라데시', romanization: 'bangeulladeshi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
+      { korean: '방글라데시', romanization: 'banggeulladesi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
       { korean: '미국', romanization: 'miguk', bangla: 'মিগুক', english: 'United States' },
       { korean: '일본', romanization: 'ilbon', bangla: 'ইলবন', english: 'Japan' },
       { korean: '중국', romanization: 'jungguk', bangla: 'জুংগুক', english: 'China' },
@@ -182,8 +182,8 @@ export const MODULE2: LessonData[] = [
     examples: [
       { korean: '저는 방글라데시 사람이에요.', bangla: 'আমি বাংলাদেশি।', english: 'I am Bangladeshi.' },
       { korean: '한국 사람이에요?', bangla: 'আপনি কি কোরিয়ান?', english: 'Are you Korean?' },
-      { korean: '저는 벵골어와 영어를 해요.', bangla: 'আমি বাংলা ও ইংরেজি বলি।', english: 'I speak Bengali and English.' },
-      { korean: '일본 사람이 아니에요.', bangla: 'তিনি জাপানি নন।', english: 'I am not Japanese.' },
+      { korean: '저는 벵골어와 영어를 말해요.', bangla: 'আমি বাংলা ও ইংরেজি বলি।', english: 'I speak Bengali and English.' },
+      { korean: '일본 사람이 아니에요.', bangla: 'আমি জাপানি নই।', english: 'I am not Japanese.' },
     ],
     realLife: [
       'Introducing yourself at university: 저는 방글라데시 사람이에요. (I am from Bangladesh.)',
@@ -246,7 +246,7 @@ export const MODULE2: LessonData[] = [
       { korean: '가족', romanization: 'gajok', bangla: 'গাজোক', english: 'family' },
       { korean: '어머니', romanization: 'eomeoni', bangla: 'ওমমোনি', english: 'mother' },
       { korean: '누나', romanization: 'nuna', bangla: 'নুনা', english: 'older sister (said by a man)' },
-      { korean: '방글라데시', romanization: 'bangeulladeshi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
+      { korean: '방글라데시', romanization: 'banggeulladesi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
       { korean: '영어', romanization: 'yeongeo', bangla: 'ইয়ংগো', english: 'English language' },
       { korean: '열', romanization: 'yeol', bangla: 'ইয়োল', english: 'ten' },
     ],

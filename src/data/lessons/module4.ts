@@ -88,9 +88,9 @@ export const MODULE4: LessonData[] = [
       'Give a short introduction of about five sentences',
     ],
     explainEn:
-      'For a self-introduction, use 제 (my) before the noun: 제 이름은 ... 입니다/이에요. Ages in Korean use native numbers with 살: 스물두 살 (22 years old). For a job or study, 대학생 means university student. 고향 means hometown, so 제 고향은 방글라데시예요 means “My hometown is Bangladesh.” Remember 은/는 after the topic and 이에요/예요 after the noun, as learned on Days 16 and 19.',
+      'For a self-introduction, use 제 (my) before the noun: 제 이름은 ... 입니다/이에요. Ages in Korean use native numbers with 살: 스물두 살 (22 years old). For a job or study, 대학생 means university student. 고향 means hometown, so 제 고향은 다카예요 means “My hometown is Dhaka.” Remember 은/는 after the topic and 이에요/예요 after the noun, as learned on Days 16 and 19.',
     explainBn:
-      'নিজের পরিচয় দিতে 제 (আমার) দিয়ে শুরু করুন: 제 이름은 ... 이에요। বয়স বলতে স্থানীয় সংখ্যা ও 살 লাগে: 스물두 살 (২২ বছর)। 대학생 মানে বিশ্ববিদ্যালয়ের ছাত্র। 고향 মানে নিজের জন্মভূমি বা বাড়ির এলাকা, তাই 제 고향은 방글라데시예요 মানে "আমার বাড়ি বাংলাদেশ"। Day 16 ও 19-এর 은/는 এবং 이에요/예요 এখানেও ব্যবহার হয়।',
+      'নিজের পরিচয় দিতে 제 (আমার) দিয়ে শুরু করুন: 제 이름은 ... 이에요। বয়স বলতে স্থানীয় সংখ্যা ও 살 লাগে: 스물두 살 (২২ বছর)। 대학생 মানে বিশ্ববিদ্যালয়ের ছাত্র। 고향 মানে নিজের জন্মভূমি বা বাড়ির এলাকা, তাই 제 고향은 다카예요 মানে "আমার বাড়ি ঢাকায়"। Day 16 ও 19-এর 은/는 এবং 이에요/예요 এখানেও ব্যবহার হয়।',
     vocabulary: [
       { korean: '이름', romanization: 'ireum', bangla: 'ইরুম', english: 'name' },
       { korean: '나이', romanization: 'nai', bangla: 'নাই', english: 'age' },
@@ -107,7 +107,7 @@ export const MODULE4: LessonData[] = [
       { korean: '제 이름은 사이프예요.', bangla: 'আমার নাম সাইফ।', english: 'My name is Saif.' },
       { korean: '스물두 살이에요.', bangla: 'আমার বয়স ২২।', english: 'I am 22 years old.' },
       { korean: '저는 대학생이에요.', bangla: 'আমি একজন বিশ্ববিদ্যালয়ের ছাত্র।', english: 'I am a university student.' },
-      { korean: '제 고향은 방글라데시예요.', bangla: 'আমার বাড়ি বাংলাদেশে।', english: 'My hometown is Bangladesh.' },
+      { korean: '제 고향은 다카예요.', bangla: 'আমার বাড়ি ঢাকায়।', english: 'My hometown is Dhaka.' },
       { korean: '전공은 경제학이에요.', bangla: 'আমার বিষয় অর্থনীতি।', english: 'My major is economics.' },
     ],
     realLife: [
@@ -138,7 +138,7 @@ export const MODULE4: LessonData[] = [
       scenario: 'First day at a Korean university',
       prompt: 'Introduce yourself: name, age, major and hometown. Then ask your partner the same.',
     },
-    challenge: { prompt: 'Say “My hometown is Bangladesh.”', target: '제 고향은 방글라데시예요' },
+    challenge: { prompt: 'Say “My hometown is Dhaka.”', target: '제 고향은 다카예요' },
     writing: {
       prompt: 'Write “I am a university student.” in Korean.',
       answers: ['저는 대학생이에요'],
@@ -178,7 +178,7 @@ export const MODULE4: LessonData[] = [
       { korean: '같이', romanization: 'gachi', bangla: 'গাচি', english: 'together' },
     ],
     examples: [
-      { korean: '부모님은 두 분이에요.', bangla: 'বাবা-মা দুজন।', english: 'My parents are two people.' },
+      { korean: '부모님은 두 분이세요.', bangla: 'বাবা-মা দুজন আছেন।', english: 'I have two parents.' },
       { korean: '저는 막내예요.', bangla: 'আমি সবার ছোট।', english: 'I am the youngest.' },
       { korean: '사촌이 세 명 있어요.', bangla: 'আমার তিনজন চাচাতো/মামাতো ভাই-বোন আছে।', english: 'I have three cousins.' },
       { korean: '우리 식구는 여섯 명이에요.', bangla: 'আমাদের বাড়িতে ছয়জন।', english: 'There are six people in our household.' },
@@ -472,13 +472,13 @@ export const MODULE4: LessonData[] = [
       { korean: '오른쪽', romanization: 'oreunjjok', bangla: 'ওরুনচ্চক', english: 'right side' },
     ],
     examples: [
-      { korean: '제 고향은 방글라데시예요.', bangla: 'আমার বাড়ি বাংলাদেশে।', english: 'My hometown is Bangladesh.' },
+      { korean: '제 고향은 다카예요.', bangla: 'আমার বাড়ি ঢাকায়।', english: 'My hometown is Dhaka.' },
       { korean: '물 주세요.', bangla: 'পানি দিন।', english: 'Water, please.' },
       { korean: '얼마예요?', bangla: 'দাম কত?', english: 'How much is it?' },
     ],
     dialogue: [
       { speaker: 'A', korean: '안녕하세요. 이름이 뭐예요?', english: 'Hello. What is your name?' },
-      { speaker: 'B', korean: '제 이름은 사이프예요. 고향은 방글라데시예요.', english: 'My name is Saif. My hometown is Bangladesh.' },
+      { speaker: 'B', korean: '제 이름은 사이프예요. 고향은 다카예요.', english: 'My name is Saif. My hometown is Dhaka.' },
       { speaker: 'A', korean: '식당이 어디예요?', english: 'Where is the restaurant?' },
       { speaker: 'B', korean: '저기 오른쪽에 있어요.', english: 'It is over there on the right.' },
     ],
@@ -494,7 +494,7 @@ export const MODULE4: LessonData[] = [
       scenario: 'A full everyday conversation with a Korean friend',
       prompt: 'Greet, introduce yourself, ask where the toilet is, order water, and ask the price of a snack.',
     },
-    challenge: { prompt: 'Say “My hometown is Bangladesh.”', target: '제 고향은 방글라데시예요' },
+    challenge: { prompt: 'Say “My hometown is Dhaka.”', target: '제 고향은 다카예요' },
     writing: {
       prompt: 'Write “Where is the toilet?” in Korean.',
       answers: ['화장실이 어디예요'],

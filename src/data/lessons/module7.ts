@@ -69,7 +69,7 @@ export const MODULE7: LessonData[] = [
     challenge: { prompt: 'Say “Please say it once more.”', target: '다시 한 번 말해 주세요' },
     writing: {
       prompt: 'Write “I did not hear well.” in Korean.',
-      answers: ['잘 못 들었어요', '잘 못 들었어요'],
+      answers: ['잘 못 들었어요'],
       hint: '잘 + 못 + 들었어요',
     },
     homework: {
@@ -110,7 +110,7 @@ export const MODULE7: LessonData[] = [
       { korean: '아니요, 괜찮아요.', bangla: 'না, ঠিক আছে।', english: 'No, it is okay.' },
       { korean: '좋아요! 같이 가요.', bangla: 'ঠিক আছে! চলুন একসাথে যাই।', english: 'Okay! Let’s go together.' },
       { korean: '맞아요. 그래요?', bangla: 'ঠিক বলেছেন। তাই নাকি?', english: 'That is right. Really?' },
-      { korean: '아니에요. 천만에요.', bangla: 'না না, কিছু না। (আপনাকে স্বাগত)', english: 'Not at all. You are welcome.' },
+      { korean: '아니에요. 괜찮아요.', bangla: 'না, ঠিক আছে।', english: 'No, it is okay.' },
     ],
     realLife: [
       'Agreeing with a friend: 네, 좋아요! (Yes, good!)',
@@ -143,7 +143,7 @@ export const MODULE7: LessonData[] = [
     challenge: { prompt: 'Say “Yes, I understand.”', target: '네, 알겠어요' },
     writing: {
       prompt: 'Write “That is right.” in Korean.',
-      answers: ['맞아요', '맞아요'],
+      answers: ['맞아요'],
       hint: '맞다 → 맞아요',
     },
     homework: {
@@ -255,7 +255,7 @@ export const MODULE7: LessonData[] = [
     ],
     examples: [
       { korean: '어떻게 지내요?', bangla: 'কেমন আছেন?', english: 'How are you?' },
-      { korean: '잘 지내요. 덕분에요.', bangla: 'ভালো আছি। আপনার দয়ায়।', english: 'I am doing well, thanks to you.' },
+      { korean: '덕분에 잘 지내요.', bangla: 'আপনার দয়ায় ভালো আছি।', english: 'I am doing well, thanks to you.' },
       { korean: '날씨가 좋아요.', bangla: 'আবহাওয়া ভালো।', english: 'The weather is nice.' },
       { korean: '주말 잘 보냈어요?', bangla: 'সপ্তাহান্ত ভালো কেটেছে?', english: 'Did you have a good weekend?' },
       { korean: '오랜만이에요!', bangla: 'অনেকদিন পর দেখা!', english: 'Long time no see!' },
@@ -291,7 +291,7 @@ export const MODULE7: LessonData[] = [
     challenge: { prompt: 'Ask “How are you?”', target: '어떻게 지내요' },
     writing: {
       prompt: 'Write “The weather is nice.” in Korean.',
-      answers: ['날씨가 좋아요', '날씨가 좋아요'],
+      answers: ['날씨가 좋아요'],
       hint: '날씨 + 가 + 좋아요',
     },
     homework: {
@@ -317,7 +317,7 @@ export const MODULE7: LessonData[] = [
       'ভদ্র নির্দেশ শেষ হয় -세요 দিয়ে (অনুগ্রহ করে করুন)। স্বরে শেষ হলে 세요: 가다 → 가세요 (যান), 기다리다 → 기다리세요 (অপেক্ষা করুন), 오다 → 오세요 (আসুন)। ব্যঞ্জনে শেষ হলে 으세요: 앉다 → 앉으세요 (বসুন), 읽다 → 읽으세요 (পড়ুন)। উত্তরে বলুন 네 বা 알겠어요। মনে রাখবেন, 어떻게 지내세요?-এর 세요-ও সম্মান দেখায়।',
     vocabulary: [
       { korean: '들어오다', romanization: 'deureoda', bangla: 'দিউরোদা', english: 'to come in' },
-      { korean: '앉다', romanization: 'antda', bangla: 'আনতদা', english: 'to sit' },
+      { korean: '앉다', romanization: 'anjda', bangla: 'আনজ্দা', english: 'to sit' },
       { korean: '기다리다', romanization: 'gidarida', bangla: 'গিদারিদা', english: 'to wait' },
       { korean: '오다', romanization: 'oda', bangla: 'ওদা', english: 'to come' },
       { korean: '가다', romanization: 'gada', bangla: 'গাদা', english: 'to go' },
@@ -365,7 +365,7 @@ export const MODULE7: LessonData[] = [
     challenge: { prompt: 'Say “Please sit here.”', target: '여기에 앉으세요' },
     writing: {
       prompt: 'Write “Please wait.” in Korean.',
-      answers: ['기다리세요', '기다리세요'],
+      answers: ['기다리세요'],
       hint: '기다리다 → 기다리세요',
     },
     homework: {
@@ -383,18 +383,18 @@ export const MODULE7: LessonData[] = [
     objectives: [
       'Say you like or dislike with 좋아요 and 싫어요',
       'Describe something with 재미있어요 (fun) and 맛없어요 (not tasty)',
-      'Give an opinion with 같아요 (I think / it seems)',
+      'Give an opinion with 것 같아요 (I think / it seems)',
     ],
     explainEn:
-      'To say what you like, use 좋아요 (I like it / it is good). To say you dislike something, use 싫어요 (I dislike it). To describe something, use adjectives like 재미있어요 (it is fun) and 맛없어요 (it is not tasty). To give your opinion, use 같아요 (I think / it seems): 좋은 것 같아요 (I think it is good). For a question, ask 어때요? (How is it?).',
+      'To say what you like, use 좋아요 (I like it / it is good). To say you dislike something, use 싫어요 (I dislike it). To describe something, use adjectives like 재미있어요 (it is fun) and 맛없어요 (it is not tasty). To give your opinion, use 것 같아요 (I think / it seems), with the verb or adjective before 것: 좋은 것 같아요 (I think it is good), 재미있는 것 같아요 (I think it is fun). For a question, ask 어때요? (How is it?).',
     explainBn:
-      'কোনো কিছু পছন্দ হলে বলুন 좋아요 (ভালো লাগে)। পছন্দ না হলে 싫어요 (ভালো লাগে না)। কোনো কিছু বর্ণনা করতে বিশেষণ: 재미있어요 (মজার), 맛없어요 (স্বাদ নেই)। মতামত দিতে 같아요 (মনে হয়): 좋은 것 같아요 (মনে হয় ভালো)। প্রশ্ন করতে বলুন 어때요? (কেমন?)।',
+      'কোনো কিছু পছন্দ হলে বলুন 좋아요 (ভালো লাগে)। পছন্দ না হলে 싫어요 (ভালো লাগে না)। কোনো কিছু বর্ণনা করতে বিশেষণ: 재미있어요 (মজার), 맛없어요 (স্বাদ নেই)। মতামত দিতে 것 같아요 (মনে হয়): 좋은 것 같아요 (মনে হয় ভালো), 재미있는 것 같아요 (মনে হয় মজার)। প্রশ্ন করতে বলুন 어때요? (কেমন?)।',
     vocabulary: [
       { korean: '좋아요', romanization: 'joayo', bangla: 'জোআইও', english: 'I like it' },
       { korean: '싫어요', romanization: 'sireoyo', bangla: 'শিরোইও', english: 'I dislike it' },
       { korean: '재미있어요', romanization: 'jaemiisseoyo', bangla: 'জেমিইসসোইও', english: 'it is fun / interesting' },
       { korean: '어때요', romanization: 'eottaeyo', bangla: 'ওত্তেইও', english: 'how is it?' },
-      { korean: '같아요', romanization: 'gatayo', bangla: 'গাতাইও', english: 'I think / it seems' },
+      { korean: '것 같아요', romanization: 'geot gatayo', bangla: 'মনে হয়', english: 'it seems / I think' },
       { korean: '영화', romanization: 'yeonghwa', bangla: 'ইয়ংহোয়া', english: 'movie' },
       { korean: '음악', romanization: 'eumak', bangla: 'উমাক', english: 'music' },
       { korean: '음식', romanization: 'eumsik', bangla: 'উমশিক', english: 'food' },
@@ -439,7 +439,7 @@ export const MODULE7: LessonData[] = [
     challenge: { prompt: 'Say “I like music.”', target: '음악을 좋아해요' },
     writing: {
       prompt: 'Write “This movie is fun.” in Korean.',
-      answers: ['이 영화는 재미있어요', '이 영화는 재미있어요'],
+      answers: ['이 영화는 재미있어요'],
       hint: '이 영화 + 는 + 재미있어요',
     },
     homework: {

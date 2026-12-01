@@ -70,7 +70,7 @@ export const MODULE8: LessonData[] = [
     challenge: { prompt: 'Say “I am preparing for the exam.”', target: '시험 준비를 해요' },
     writing: {
       prompt: 'Write “Read the question first.” in Korean.',
-      answers: ['문제를 먼저 읽으세요', '문제를 먼저 읽으세요'],
+      answers: ['문제를 먼저 읽으세요'],
       hint: '문제 + 를 + 먼저 + 읽으세요',
     },
     homework: {
@@ -440,7 +440,7 @@ export const MODULE8: LessonData[] = [
     challenge: { prompt: 'Say “I go to the market.”', target: '시장에 가요' },
     writing: {
       prompt: 'Write “I went to school yesterday.” in Korean.',
-      answers: ['어제 학교에 갔어요', '어제 학교에 갔어요'],
+      answers: ['어제 학교에 갔어요'],
       hint: '어제 + 학교에 + 갔어요',
     },
     homework: {
@@ -514,7 +514,7 @@ export const MODULE8: LessonData[] = [
     challenge: { prompt: 'Say “I study at the library.”', target: '도서관에서 공부해요' },
     writing: {
       prompt: 'Write “I ate rice yesterday.” in Korean.',
-      answers: ['어제 밥을 먹었어요', '어제 밥을 먹었어요'],
+      answers: ['어제 밥을 먹었어요'],
       hint: '어제 + 밥을 + 먹었어요',
     },
     homework: {
@@ -588,7 +588,7 @@ export const MODULE8: LessonData[] = [
     challenge: { prompt: 'Say “The next station is Seoul Station.”', target: '다음 역은 서울역입니다' },
     writing: {
       prompt: 'Write “Please wait a moment.” in Korean.',
-      answers: ['잠시만 기다려 주세요', '잠시만 기다려 주세요'],
+      answers: ['잠시만 기다려 주세요'],
       hint: '잠시만 + 기다려 주세요',
     },
     homework: {
@@ -689,28 +689,28 @@ export const MODULE8: LessonData[] = [
       { korean: '직업', romanization: 'jigeop', bangla: 'জিগোপ', english: 'job' },
       { korean: '취미', romanization: 'chwimi', bangla: 'চুইমি', english: 'hobby' },
       { korean: '좋아하다', romanization: 'joahada', bangla: 'জোআহাদা', english: 'to like' },
-      { korean: '방글라데시', romanization: 'bangeuradesi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
+      { korean: '방글라데시', romanization: 'banggeulladesi', bangla: 'বাংলাদেশ', english: 'Bangladesh' },
       { korean: '한국어', romanization: 'hangugeo', bangla: 'হানগুগো', english: 'Korean language' },
       { korean: '반갑습니다', romanization: 'bangapseumnida', bangla: 'বানগাপসুমনিদা', english: 'nice to meet you' },
-      { korean: '잘 부탁합니다', romanization: 'jal butakhamnida', bangla: 'জাল বুতাকামনিদা', english: 'please treat me well' },
+      { korean: '잘 부탁합니다', romanization: 'jal butakhamnida', bangla: 'জাল বুতাকামনিদা', english: 'pleased to meet you (polite set phrase)' },
     ],
     examples: [
       { korean: '저는 사미예요.', bangla: 'আমি সামি।', english: 'I am Sami.' },
       { korean: '저는 방글라데시에서 왔어요.', bangla: 'আমি বাংলাদেশ থেকে এসেছি।', english: 'I came from Bangladesh.' },
       { korean: '저는 학생이에요.', bangla: 'আমি ছাত্র।', english: 'I am a student.' },
       { korean: '저는 한국어를 좋아해요.', bangla: 'আমি কোরিয়ান ভাষা পছন্দ করি।', english: 'I like the Korean language.' },
-      { korean: '반갑습니다. 잘 부탁합니다.', bangla: 'আপনার সঙ্গে দেখা হয়ে ভালো লাগলো। আপনার সাহায্য চাই।', english: 'Nice to meet you. Please treat me well.' },
+      { korean: '반갑습니다. 잘 부탁합니다.', bangla: 'আপনার সঙ্গে ভালোভাবে কাজ করতে চাই।', english: 'Nice to meet you. I look forward to working with you.' },
     ],
     realLife: [
       'Introducing yourself in a class: 안녕하세요. 저는 사미예요. (Hello. I am Sami.)',
-      'Ending an introduction: 잘 부탁합니다. (Please treat me well.)',
+      'Ending an introduction: 잘 부탁합니다. (Pleased to meet you.)',
     ],
     dialogue: [
       { speaker: 'A', korean: '안녕하세요. 저는 사미예요.', english: 'Hello. I am Sami.' },
       { speaker: 'B', korean: '반갑습니다. 어디에서 왔어요?', english: 'Nice to meet you. Where are you from?' },
       { speaker: 'A', korean: '방글라데시에서 왔어요. 저는 학생이에요.', english: 'I came from Bangladesh. I am a student.' },
       { speaker: 'B', korean: '취미가 뭐예요?', english: 'What is your hobby?' },
-      { speaker: 'A', korean: '저는 한국어를 좋아해요. 잘 부탁합니다.', english: 'I like the Korean language. Please treat me well.' },
+      { speaker: 'A', korean: '저는 한국어를 좋아해요. 잘 부탁합니다.', english: 'I like the Korean language. I look forward to working with you.' },
     ],
     listeningQuestions: [
       {
@@ -807,7 +807,7 @@ export const MODULE8: LessonData[] = [
     challenge: { prompt: 'Say “I completed the 60-day course.”', target: '60일 과정을 완료했어요' },
     writing: {
       prompt: 'Write “I will keep studying.” in Korean.',
-      answers: ['계속 공부할 거예요', '계속 공부할 거예요'],
+      answers: ['계속 공부할 거예요'],
       hint: '계속 + 공부할 거예요',
     },
     homework: {
