@@ -70,7 +70,7 @@ export const PASSAGES: ReadingPassage[] = [
     banglaSummary: 'সাইফ বাংলাদেশ থেকে এসেছে এবং কোরিয়ান ভাষা শিখছে। সে প্রতিদিন নতুন শব্দ পড়ে, প্রশ্ন করে এবং বন্ধুদের সঙ্গে কথা বলার অনুশীলন করে।',
     vocab: [
       { korean: '방글라데시', romanization: 'banggeulladesi', bangla: 'বাংলাদেশ' }, { korean: '가족', romanization: 'gajok', bangla: 'পরিবার' },
-      { korean: '형제자매', romanization: 'hyeongjejeamae', bangla: 'ভাইবোন' }, { korean: '도서관', romanization: 'doseogwan', bangla: 'লাইব্রেরি' },
+      { korean: '형제자매', romanization: 'hyeongjejamae', bangla: 'ভাইবোন' }, { korean: '도서관', romanization: 'doseogwan', bangla: 'লাইব্রেরি' },
       { korean: '질문하다', romanization: 'jilmunhada', bangla: 'প্রশ্ন করা' }, { korean: '연습하다', romanization: 'yeonseuphada', bangla: 'অনুশীলন করা' },
     ],
     questions: [
@@ -130,11 +130,11 @@ export const PASSAGES: ReadingPassage[] = [
     banglaSummary: 'বন্ধুর সঙ্গে সপ্তাহান্তে পার্কে যাওয়ার পরিকল্পনা করেছে তারা। বৃষ্টি হলে বাইরে না গিয়ে কাছের ক্যাফেতে বসবে।',
     vocab: [
       { korean: '주말', romanization: 'jumal', bangla: 'সপ্তাহান্ত' }, { korean: '공원', romanization: 'gongwon', bangla: 'পার্ক' },
-      { korean: '맑다', romanization: 'maktta', bangla: 'পরিষ্কার / রৌদ্রোজ্জ্বল' }, { korean: '흐리다', romanization: 'heurida', bangla: 'মেঘলা' },
-      { korean: '산책하다', romanization: 'sanchaekhada', bangla: 'হাঁটতে বের হওয়া' }, { korean: '기대되다', romanization: 'gidaedoeda', bangla: 'অপেক্ষায় আনন্দ লাগা' },
+      { korean: '맑다', romanization: 'makda', bangla: 'পরিষ্কার / রৌদ্রোজ্জ্বল' }, { korean: '흐리다', romanization: 'heurida', bangla: 'মেঘলা' },
+      { korean: '산책하다', romanization: 'sanchaekhada', bangla: 'হাঁটতে বের হওয়া' }, { korean: '일기예보', romanization: 'ilgibeyo', bangla: 'আবহাওয়ার পূর্বাভাস' },
     ],
     questions: [
-      { question: 'তারা কখন পার্কে যাওয়ার সিদ্ধান্ত নিয়েছে?', options: ['রবিবার রাতে', 'সোমবার সকালে', 'শনিবার সকালে', 'শুক্রবার দুপুরে'], answer: 2, explanation: '토요일 오전에 만나기로 했습니다।' },
+      { question: 'তারা কখন দেখা করবে?', options: ['রবিবার রাতে', 'সোমবার সকালে', 'শনিবার সকালে', 'শুক্রবার দুপুরে'], answer: 2, explanation: '토요일 오전에 만나기로 했습니다।' },
       { question: 'বৃষ্টি হলে তারা কী করবে?', options: ['ক্যাফেতে যাবে', 'সমুদ্রে যাবে', 'বাড়ি বদলাবে', 'বাসে ঘুরবে'], answer: 0, explanation: '비가 오면 가까운 카페에서 이야기한다고 বলা হয়েছে।' },
       { question: 'বন্ধু কী সঙ্গে আনবে?', options: ['ফুটবল', 'ছাতা', 'বই', 'ক্যামেরা'], answer: 3, explanation: '친구는 사진기를 가져온다고 বলা হয়েছে।' },
     ],
