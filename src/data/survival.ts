@@ -9,7 +9,7 @@ export interface BusanExpression {
   expression: string; standard: string; bangla: string; english: string;
   example: { korean: string; bangla: string; english: string }[];
 }
-const content = {
+const content ={
   "scenarios": [
     {
       "id": "greetings",
@@ -80,33 +80,29 @@ const content = {
           "speaker": "Visitor",
           "korean": "안녕하세요.",
           "romanization": "annyeonghaseyo",
-          "bangla": "নমস্কার। / আসসালামু আলাইকুম।",
-          "english": "Hello.",
-          "note": "Polite greeting; suitable in most situations."
+          "bangla": "নমস্কার।",
+          "english": "Hello."
         },
         {
           "speaker": "Local",
-          "korean": "처음 뵙겠습니다.",
-          "romanization": "cheoeum boepgetseumnida",
-          "bangla": "আপনার সঙ্গে প্রথম দেখা হয়ে ভালো লাগছে।",
-          "english": "Nice to meet you.",
-          "note": "Formal; useful at a first meeting."
+          "korean": "안녕하세요. 처음 뵙겠습니다.",
+          "romanization": "annyeonghaseyo. cheoeum boepgetseumnida",
+          "bangla": "নমস্কার। আপনার সঙ্গে প্রথম দেখা হয়ে ভালো লাগছে।",
+          "english": "Hello. Nice to meet you."
         },
         {
           "speaker": "Visitor",
-          "korean": "저는 사프라고 합니다.",
-          "romanization": "jeoneun Sapeurago hamnida",
+          "korean": "저는 사이프라고 합니다.",
+          "romanization": "jeoneun saipeurago hamnida",
           "bangla": "আমার নাম সাইফ।",
-          "english": "My name is Saif.",
-          "note": "Replace 사프 with your own name."
+          "english": "My name is Saif."
         },
         {
           "speaker": "Local",
-          "korean": "방글라데시에서 왔어요.",
-          "romanization": "banggeulladesieseo wasseoyo",
-          "bangla": "আমি বাংলাদেশ থেকে এসেছি।",
-          "english": "I’m from Bangladesh.",
-          "note": "Polite conversational style."
+          "korean": "만나서 반가워요.",
+          "romanization": "mannaseo bangawoyo",
+          "bangla": "আপনার সঙ্গে দেখা হয়ে ভালো লাগল।",
+          "english": "Nice to meet you."
         }
       ],
       "tips": [
@@ -216,36 +212,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "이거 얼마예요?",
-          "romanization": "igeo eolmayeyo",
-          "bangla": "এটার দাম কত?",
-          "english": "How much is this?",
-          "note": "Polite shopping question."
+          "speaker": "Staff",
+          "korean": "어서 오세요.",
+          "romanization": "eoseo oseyo",
+          "bangla": "স্বাগতম।",
+          "english": "Welcome."
         },
         {
-          "speaker": "Local",
-          "korean": "봉투 하나 주세요.",
-          "romanization": "bongtu hana juseyo",
-          "bangla": "একটা ব্যাগ দিন, দয়া করে।",
-          "english": "A bag, please.",
-          "note": "봉투 may cost extra in Korea."
+          "speaker": "Customer",
+          "korean": "삼각김밥 하나 주세요.",
+          "romanization": "samgakgimbap hana juseyo",
+          "bangla": "একটা ত্রিভুজ আকৃতির কিমবাপ দিন, দয়া করে।",
+          "english": "One triangle kimbap, please."
         },
         {
-          "speaker": "Visitor",
-          "korean": "카드로 결제할게요.",
-          "romanization": "kadeuro gyeoljehalgeyo",
-          "bangla": "কার্ডে পেমেন্ট করব।",
-          "english": "I’ll pay by card.",
-          "note": "Natural at checkout."
+          "speaker": "Staff",
+          "korean": "데워 드릴까요?",
+          "romanization": "dewo deurilkkayo",
+          "bangla": "গরম করে দেব?",
+          "english": "Would you like me to heat it?"
         },
         {
-          "speaker": "Local",
-          "korean": "현금으로 할게요.",
-          "romanization": "hyeongeumeuro halgeyo",
-          "bangla": "নগদে দেব।",
-          "english": "I’ll pay in cash.",
-          "note": "Natural at checkout."
+          "speaker": "Customer",
+          "korean": "네, 부탁드려요.",
+          "romanization": "ne, butakdeuryeoyo",
+          "bangla": "জি, দয়া করে গরম করে দিন।",
+          "english": "Yes, please."
         }
       ],
       "tips": [
@@ -355,36 +347,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "이 역은 몇 호선이에요?",
-          "romanization": "i yeogeun myeot hoseonieyo",
-          "bangla": "এই স্টেশনটি কোন লাইনে?",
-          "english": "Which subway line is this station on?",
-          "note": "Polite question."
+          "speaker": "Passenger",
+          "korean": "부산역에 가려면 어디로 가야 해요?",
+          "romanization": "busanyeoge garyeomyeon eodiro gaya haeyo",
+          "bangla": "বুসান স্টেশনে যেতে কোন দিকে যেতে হবে?",
+          "english": "Which way should I go to Busan Station?"
         },
         {
           "speaker": "Local",
-          "korean": "시청역에 가려면 어디에서 갈아타요?",
-          "romanization": "sicheongyeoge garyeomyeon eodieseo garatayo",
-          "bangla": "সিটি হল স্টেশনে যেতে কোথায় লাইন বদলাব?",
-          "english": "Where should I transfer to get to City Hall Station?",
-          "note": "Replace the destination as needed."
+          "korean": "1호선을 타시면 돼요.",
+          "romanization": "il-hoseoneul tasimyeon dwaeyo",
+          "bangla": "১ নম্বর লাইন ধরলেই হবে।",
+          "english": "Take Line 1."
         },
         {
-          "speaker": "Visitor",
-          "korean": "이 버스는 부산역에 가요?",
-          "romanization": "i beoseuneun busanyeoge gayo",
-          "bangla": "এই বাস কি বুসান স্টেশনে যায়?",
-          "english": "Does this bus go to Busan Station?",
-          "note": "Polite question."
+          "speaker": "Passenger",
+          "korean": "몇 번 출구로 나가야 해요?",
+          "romanization": "myeot beon chulguro nagaya haeyo",
+          "bangla": "কোন নম্বর এক্সিট দিয়ে বের হব?",
+          "english": "Which exit should I use?"
         },
         {
           "speaker": "Local",
-          "korean": "교통카드 충전하고 싶어요.",
-          "romanization": "gyotongkadeu chungjeonhago sipeoyo",
-          "bangla": "আমি ট্রান্সপোর্ট কার্ডে টাকা ভরতে চাই।",
-          "english": "I’d like to top up my transit card.",
-          "note": "Useful at a station kiosk."
+          "korean": "3번 출구로 나가세요.",
+          "romanization": "sam-beon chulguro nagaseyo",
+          "bangla": "৩ নম্বর এক্সিট দিয়ে বের হন।",
+          "english": "Use Exit 3."
         }
       ],
       "tips": [
@@ -494,36 +482,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
+          "speaker": "Passenger",
           "korean": "부산역까지 가 주세요.",
           "romanization": "busanyeokkkaji ga juseyo",
           "bangla": "দয়া করে বুসান স্টেশন পর্যন্ত যাবেন।",
-          "english": "Please take me to Busan Station.",
-          "note": "Polite instruction to the driver."
+          "english": "Please take me to Busan Station."
         },
         {
-          "speaker": "Local",
-          "korean": "여기 주소로 가 주세요.",
-          "romanization": "yeogi jusoro ga juseyo",
-          "bangla": "দয়া করে এই ঠিকানায় যাবেন।",
-          "english": "Please go to this address.",
-          "note": "Show the address on your phone."
+          "speaker": "Driver",
+          "korean": "네, 알겠습니다.",
+          "romanization": "ne, algesseumnida",
+          "bangla": "জি, ঠিক আছে।",
+          "english": "Yes, understood."
         },
         {
-          "speaker": "Visitor",
-          "korean": "여기에서 세워 주세요.",
-          "romanization": "yeogieseo sewo juseyo",
-          "bangla": "দয়া করে এখানে থামাবেন।",
-          "english": "Please stop here.",
-          "note": "Polite request."
+          "speaker": "Passenger",
+          "korean": "큰길로 가 주세요.",
+          "romanization": "keun-gillo ga juseyo",
+          "bangla": "দয়া করে বড় রাস্তা দিয়ে যাবেন।",
+          "english": "Please take the main road."
         },
         {
-          "speaker": "Local",
-          "korean": "미터기로 가 주세요.",
-          "romanization": "miteogiro ga juseyo",
-          "bangla": "দয়া করে মিটার অনুযায়ী যাবেন।",
-          "english": "Please use the meter.",
-          "note": "Clear, polite request."
+          "speaker": "Driver",
+          "korean": "네. 안전벨트 매 주세요.",
+          "romanization": "ne. anjeonbelteu mae juseyo",
+          "bangla": "জি। দয়া করে সিটবেল্ট বাঁধুন।",
+          "english": "Sure. Please fasten your seat belt."
         }
       ],
       "tips": [
@@ -633,36 +617,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "메뉴판 주세요.",
-          "romanization": "menyupan juseyo",
-          "bangla": "মেনুটা দিন, দয়া করে।",
-          "english": "The menu, please.",
-          "note": "Polite request."
+          "speaker": "Staff",
+          "korean": "어서 오세요. 몇 분이세요?",
+          "romanization": "eoseo oseyo. myeot bun-iseyo",
+          "bangla": "স্বাগতম। আপনারা কয়জন?",
+          "english": "Welcome. How many people?"
         },
         {
-          "speaker": "Local",
-          "korean": "이거 하나 주세요.",
-          "romanization": "igeo hana juseyo",
-          "bangla": "এটা একটা দিন, দয়া করে।",
-          "english": "One of these, please.",
-          "note": "Point to the dish if needed."
+          "speaker": "Customer",
+          "korean": "두 명이에요.",
+          "romanization": "du myeong-ieyo",
+          "bangla": "আমরা দুজন।",
+          "english": "There are two of us."
         },
         {
-          "speaker": "Visitor",
-          "korean": "추천 메뉴가 뭐예요?",
-          "romanization": "chucheon menyuga mwoyeyo",
-          "bangla": "আপনাদের জনপ্রিয় খাবার কোনটা?",
-          "english": "What do you recommend?",
-          "note": "Polite question."
+          "speaker": "Staff",
+          "korean": "이쪽으로 앉으세요.",
+          "romanization": "ijjogeuro anjeuseyo",
+          "bangla": "এদিকে বসুন।",
+          "english": "Please sit over here."
         },
         {
-          "speaker": "Local",
-          "korean": "맵지 않게 해 주세요.",
-          "romanization": "maepji anke hae juseyo",
-          "bangla": "দয়া করে ঝাল কম দিয়ে বানাবেন।",
-          "english": "Please make it not spicy.",
-          "note": "A request; kitchens may not always be able to adjust."
+          "speaker": "Customer",
+          "korean": "불고기 2인분 주세요.",
+          "romanization": "bulgogi i-inbun juseyo",
+          "bangla": "দুইজনের জন্য বুলগোগি দিন, দয়া করে।",
+          "english": "Two servings of bulgogi, please."
         }
       ],
       "tips": [
@@ -772,36 +752,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
+          "speaker": "Customer",
           "korean": "아이스 아메리카노 한 잔 주세요.",
           "romanization": "aiseu amerikano han jan juseyo",
           "bangla": "এক কাপ আইস আমেরিকানো দিন।",
-          "english": "One iced Americano, please.",
-          "note": "잔 is the counter for a cup/glass."
+          "english": "One iced Americano, please."
         },
         {
-          "speaker": "Local",
-          "korean": "따뜻한 라테로 주세요.",
-          "romanization": "ttatteuthan latero juseyo",
-          "bangla": "গরম লাতে দিন, দয়া করে।",
-          "english": "A hot latte, please.",
-          "note": "Polite request."
+          "speaker": "Staff",
+          "korean": "드시고 가세요?",
+          "romanization": "deusigo gaseyo",
+          "bangla": "এখানে খাবেন, নাকি নিয়ে যাবেন?",
+          "english": "For here or to go?"
         },
         {
-          "speaker": "Visitor",
-          "korean": "디카페인으로 가능해요?",
-          "romanization": "dikapeineuro ganeunghaeyo",
-          "bangla": "ডিক্যাফ কফি পাওয়া যাবে?",
-          "english": "Is decaf available?",
-          "note": "Polite question."
+          "speaker": "Customer",
+          "korean": "테이크아웃할게요.",
+          "romanization": "teikeuaut halgeyo",
+          "bangla": "প্যাক করে নিয়ে যাব।",
+          "english": "I’ll take it to go."
         },
         {
-          "speaker": "Local",
-          "korean": "여기서 마실게요.",
-          "romanization": "yeogiseo masilgeyo",
-          "bangla": "এখানেই খাব।",
-          "english": "I’ll have it here.",
-          "note": "At cafés, contrast with takeout."
+          "speaker": "Staff",
+          "korean": "네, 잠시만 기다려 주세요.",
+          "romanization": "ne, jamsiman gidaryeo juseyo",
+          "bangla": "জি, একটু অপেক্ষা করুন।",
+          "english": "Okay, please wait a moment."
         }
       ],
       "tips": [
@@ -911,36 +887,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "이거 입어 봐도 돼요?",
-          "romanization": "igeo ibeobwado dwaeyo",
-          "bangla": "এটা পরে দেখতে পারি?",
-          "english": "Can I try this on?",
-          "note": "Polite permission question."
+          "speaker": "Customer",
+          "korean": "이거 얼마예요?",
+          "romanization": "igeo eolmayeyo",
+          "bangla": "এটার দাম কত?",
+          "english": "How much is this?"
         },
         {
-          "speaker": "Local",
-          "korean": "다른 색상 있어요?",
-          "romanization": "dareun saeksang isseoyo",
-          "bangla": "অন্য রং আছে?",
-          "english": "Do you have another colour?",
-          "note": "Polite question."
+          "speaker": "Seller",
+          "korean": "한 개에 만 원이에요.",
+          "romanization": "han gaee man won-ieyo",
+          "bangla": "একটার দাম ১০,০০০ ওন।",
+          "english": "It’s 10,000 won each."
         },
         {
-          "speaker": "Visitor",
-          "korean": "더 작은 사이즈 있어요?",
-          "romanization": "deo jageun saijeu isseoyo",
-          "bangla": "আরও ছোট সাইজ আছে?",
-          "english": "Do you have a smaller size?",
-          "note": "Polite question."
-        },
-        {
-          "speaker": "Local",
+          "speaker": "Customer",
           "korean": "조금 깎아 주실 수 있어요?",
           "romanization": "jogeum kkakka jusil su isseoyo",
           "bangla": "একটু দাম কমাতে পারবেন?",
-          "english": "Could you lower the price a little?",
-          "note": "Soft bargaining; not suitable everywhere."
+          "english": "Could you lower the price a little?"
+        },
+        {
+          "speaker": "Seller",
+          "korean": "네, 구천 원에 드릴게요.",
+          "romanization": "ne, gucheon wone deurilgeyo",
+          "bangla": "জি, ৯,০০০ ওনে দিয়ে দেব।",
+          "english": "Sure, I can do 9,000 won."
         }
       ],
       "tips": [
@@ -1050,36 +1022,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "감기약이 필요해요.",
-          "romanization": "gamgiyak-i piryohaeyo",
-          "bangla": "আমার সর্দি-কাশির ওষুধ দরকার।",
-          "english": "I need cold medicine.",
-          "note": "Tell the pharmacist your symptoms and allergies."
+          "speaker": "Pharmacist",
+          "korean": "어디가 아프세요?",
+          "romanization": "eodiga apeuseyo",
+          "bangla": "কোথায় ব্যথা করছে?",
+          "english": "Where does it hurt?"
         },
         {
-          "speaker": "Local",
-          "korean": "두통이 있어요.",
-          "romanization": "dutongi isseoyo",
-          "bangla": "আমার মাথাব্যথা করছে।",
-          "english": "I have a headache.",
-          "note": "Polite symptom statement."
-        },
-        {
-          "speaker": "Visitor",
+          "speaker": "Customer",
           "korean": "목이 아파요.",
           "romanization": "mogi apayo",
           "bangla": "আমার গলা ব্যথা করছে।",
-          "english": "I have a sore throat.",
-          "note": "Polite symptom statement."
+          "english": "I have a sore throat."
         },
         {
-          "speaker": "Local",
-          "korean": "열이 나는 것 같아요.",
-          "romanization": "yeori naneun geot gatayo",
-          "bangla": "মনে হচ্ছে আমার জ্বর এসেছে।",
-          "english": "I think I have a fever.",
-          "note": "Polite symptom statement."
+          "speaker": "Pharmacist",
+          "korean": "약을 드릴게요.",
+          "romanization": "yageul deurilgeyo",
+          "bangla": "আমি আপনাকে ওষুধ দিচ্ছি।",
+          "english": "I’ll give you some medicine."
+        },
+        {
+          "speaker": "Customer",
+          "korean": "하루에 몇 번 먹어요?",
+          "romanization": "harue myeot beon meogeoyo",
+          "bangla": "দিনে কয়বার খেতে হবে?",
+          "english": "How many times a day should I take it?"
         }
       ],
       "tips": [
@@ -1189,36 +1157,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
-          "korean": "택배가 어디에 있어요?",
-          "romanization": "taekbaega eodie isseoyo",
-          "bangla": "আমার পার্সেল কোথায় আছে?",
-          "english": "Where is my package?",
-          "note": "Polite question."
+          "speaker": "Delivery worker",
+          "korean": "택배가 왔어요.",
+          "romanization": "taekbaega wasseoyo",
+          "bangla": "আপনার পার্সেল এসেছে।",
+          "english": "Your package has arrived."
         },
         {
-          "speaker": "Local",
+          "speaker": "Resident",
           "korean": "문 앞에 놓아 주세요.",
           "romanization": "mun ape noa juseyo",
           "bangla": "দরজার সামনে রেখে দিন, দয়া করে।",
-          "english": "Please leave it in front of the door.",
-          "note": "Common delivery instruction."
+          "english": "Please leave it in front of the door."
         },
         {
-          "speaker": "Visitor",
-          "korean": "지금 집에 없어요.",
-          "romanization": "jigeum jibe eopseoyo",
-          "bangla": "আমি এখন বাসায় নেই।",
-          "english": "I’m not home right now.",
-          "note": "Polite statement."
+          "speaker": "Delivery worker",
+          "korean": "네, 알겠습니다.",
+          "romanization": "ne, algesseumnida",
+          "bangla": "জি, ঠিক আছে।",
+          "english": "Okay, understood."
         },
         {
-          "speaker": "Local",
-          "korean": "몇 시에 오실 수 있어요?",
-          "romanization": "myeot sie osil su isseoyo",
-          "bangla": "আপনি কয়টায় আসতে পারবেন?",
-          "english": "What time can you come?",
-          "note": "Honorific 오실 for the visitor."
+          "speaker": "Resident",
+          "korean": "감사합니다.",
+          "romanization": "gamsahamnida",
+          "bangla": "ধন্যবাদ।",
+          "english": "Thank you."
         }
       ],
       "tips": [
@@ -1328,36 +1292,32 @@ const content = {
       ],
       "dialogue": [
         {
-          "speaker": "Visitor",
+          "speaker": "Person",
           "korean": "도와주세요!",
           "romanization": "dowajuseyo",
           "bangla": "দয়া করে সাহায্য করুন!",
-          "english": "Please help me!",
-          "note": "Polite urgent request."
+          "english": "Please help me!"
         },
         {
           "speaker": "Local",
-          "korean": "경찰을 불러 주세요.",
-          "romanization": "gyeongchareul bulleo juseyo",
-          "bangla": "দয়া করে পুলিশ ডাকুন।",
-          "english": "Please call the police.",
-          "note": "Polite urgent request."
+          "korean": "무슨 일이에요?",
+          "romanization": "museun ir-ieyo",
+          "bangla": "কী হয়েছে?",
+          "english": "What happened?"
         },
         {
-          "speaker": "Visitor",
-          "korean": "구급차를 불러 주세요.",
-          "romanization": "gugeupchareul bulleo juseyo",
-          "bangla": "দয়া করে অ্যাম্বুলেন্স ডাকুন।",
-          "english": "Please call an ambulance.",
-          "note": "Polite urgent request."
-        },
-        {
-          "speaker": "Local",
+          "speaker": "Person",
           "korean": "길을 잃어버렸어요.",
           "romanization": "gireul ireobeoryeosseoyo",
           "bangla": "আমি পথ হারিয়ে ফেলেছি।",
-          "english": "I’m lost.",
-          "note": "Polite statement."
+          "english": "I’m lost."
+        },
+        {
+          "speaker": "Local",
+          "korean": "경찰서까지 안내해 드릴게요.",
+          "romanization": "gyeongchalseokkaji annaehae deurilgeyo",
+          "bangla": "আমি আপনাকে থানায় যাওয়ার পথ দেখিয়ে দিচ্ছি।",
+          "english": "I’ll guide you to the police station."
         }
       ],
       "tips": [
