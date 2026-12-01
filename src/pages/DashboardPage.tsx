@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Flame, Star, Trophy } from 'lucide-react';
+import { ArrowRight, Award, BookOpenCheck, Flame, Keyboard, Star, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
@@ -148,6 +148,17 @@ export default function DashboardPage() {
           </div>
         </Card>
       </Link>
+
+      {/* Practice Lab */}
+      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-electric/10 blur-3xl" />
+        <div className="relative"><p className="text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">Read · Type · Improve</p><h2 className="mt-1 text-2xl font-extrabold text-gradient">Practice Lab</h2><p className="mt-1 text-sm text-slate-400">দুইটি focused lab-এ Korean reading ও keyboard typing দক্ষতা বাড়ান।</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link to="/reading" className="group rounded-2xl border border-violet-300/20 bg-violet-400/[.08] p-4 transition hover:bg-violet-400/[.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><BookOpenCheck size={25} className="text-violet-200"/><ArrowRight size={17} className="text-violet-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Reading Lab</h3><p className="mt-1 text-xs text-slate-400">Syllable sprint, vocabulary and six reading passages.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-violet-400/20 px-4 py-3 text-sm font-bold text-violet-100">Open Reading Lab</span></Link>
+            <Link to="/typing" className="group rounded-2xl border border-blue-300/20 bg-blue-400/[.07] p-4 transition hover:bg-blue-400/[.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><Keyboard size={25} className="text-blue-200"/><ArrowRight size={17} className="text-blue-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Typing Trainer</h3><p className="mt-1 text-xs text-slate-400">Learn the Korean 2-set keyboard and practise key sequences.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-blue-400/20 px-4 py-3 text-sm font-bold text-blue-100">Open Typing Trainer</span></Link>
+          </div>
+        </div>
+      </Card>
 
       {/* Daily 60-minute routine */}
       <Card>
