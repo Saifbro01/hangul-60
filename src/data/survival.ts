@@ -1491,7 +1491,7 @@ const content ={
     },
     {
       "expression": "아이가",
-      "standard": "그렇잖아 / 맞잖아",
+      "standard": "우리 친구잖아 / 그렇잖아",
       "bangla": "তাই তো / ঠিক তাই না",
       "english": "Right? / You know that, don’t you?",
       "example": [
