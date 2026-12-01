@@ -3,7 +3,7 @@ import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types
 import { useAuth } from './AuthContext';
 import { useToast } from '../components/ui';
 import { supabase } from '../lib/supabase';
-import { localDateKey } from '../lib/localDate';
+import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
 
@@ -20,7 +20,8 @@ interface ProgressValue {
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
   replaceState: (next: ProgressState) => void;
-  resetState: () => void;\n  recordLogin: () => void;
+  resetState: () => void;
+  recordLogin: () => void;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -74,7 +75,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const [sync, setSync] = useState<SyncStatus>('local');
 
   // Snapshot of what the server is known to hold, used to compute minimal pushes.
-  const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);\n  const loginRecorded = useRef<string | null>(null);
+  const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);
+  const loginRecorded = useRef<string | null>(null);
 
   const recordLogin = useCallback(() => {
     const today = localDateKey();
@@ -101,6 +103,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     if (!user || !supabase) {
       setSync('local');
+      recordLogin();
       return;
     }
 
@@ -114,6 +117,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const merged = mergeStates(mergeStates(local, guest), remote);
         setState(merged);
         saveLocal(scope, merged);
+        recordLogin();
         await pushChanges(user.id, remote, merged);
         // Guest copy is no longer needed once it is in the account. Removing it stops a later reset from being undone.
         try {
@@ -171,6 +175,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: ProgressValue = {
     state,
     sync,
+    recordLogin,
     lesson: (day) => lessonOf(state, day),
 
     setFlag(day, flag) {
