@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Bookmark, Home, LogOut, Sparkles, User, Wifi, WifiOff, RefreshCw } from 'lucide-react';
+import { BookOpen, Bookmark, Home, Languages, LogOut, Sparkles, User, Wifi, WifiOff, RefreshCw } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useToast } from '../components/ui';
@@ -8,6 +8,7 @@ const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: Home },
   { to: '/lessons', label: 'Lessons', icon: BookOpen },
   { to: '/revision', label: 'Revision', icon: Bookmark },
+  { to: '/translate', label: 'Translate', icon: Languages },
   { to: '/profile', label: 'Profile', icon: User },
 ];
 

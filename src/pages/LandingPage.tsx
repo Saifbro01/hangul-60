@@ -3,6 +3,7 @@ import { ArrowRight, BookOpen, Headphones, Mic, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Button, Tag } from '../components/ui';
+import { ShareButtons } from '../components/ShareButtons';
 import { LESSONS, MODULES } from '../data/lessons';
 
 export default function LandingPage() {
@@ -33,18 +34,23 @@ export default function LandingPage() {
       </header>
 
       <section className="relative mx-auto max-w-4xl px-5 pb-16 pt-12 text-center md:pt-20">
-        <Tag>60 days · 60 minutes a day · Bangla + English + Korean</Tag>
-        <h1 className="mt-6 text-4xl font-black leading-tight md:text-6xl">
-          Zero to Korean <span className="bg-gradient-to-r from-accent to-electric bg-clip-text text-transparent">Conversation.</span>
+        <div className="fade-up">
+          <Tag>60 days · 60 minutes a day · Bangla + English + Korean</Tag>
+        </div>
+        <h1 className="fade-up delay-1 mt-6 text-4xl font-black leading-tight md:text-6xl">
+          Zero to Korean{' '}
+          <span className="gradient-text bg-gradient-to-r from-accent via-electric to-accent bg-clip-text text-transparent">
+            Conversation.
+          </span>
         </h1>
-        <p className="korean mt-5 text-lg text-slate-300">한글부터 대화까지, 60일 완성</p>
-        <p className="mx-auto mt-4 max-w-2xl text-slate-400">
+        <p className="korean fade-up delay-2 mt-5 text-lg text-slate-300">한글부터 대화까지, 60일 완성</p>
+        <p className="fade-up delay-2 mx-auto mt-4 max-w-2xl text-slate-400">
           Start with Hangul, the Korean alphabet. Every day you read, listen and speak for 20 minutes each, then take a
           short test. No Korean knowledge is needed.
         </p>
-        <div className="mt-8 flex justify-center gap-3">
+        <div className="fade-up delay-3 mt-8 flex justify-center gap-3">
           <Link to={startHref}>
-            <Button className="px-6 py-3">
+            <Button className="glow px-6 py-3">
               Begin Day 1 <ArrowRight size={16} />
             </Button>
           </Link>
@@ -61,8 +67,11 @@ export default function LandingPage() {
           { icon: BookOpen, title: 'Reading', text: 'Hangul first, then romanization, Bangla pronunciation and English meaning.' },
           { icon: Headphones, title: 'Listening', text: 'Korean audio with normal and slow speed, plus listening questions.' },
           { icon: Mic, title: 'Speaking', text: 'Repeat, practise dialogues and try speaking challenges with instant text feedback.' },
-        ].map(({ icon: Icon, title, text }) => (
-          <div key={title} className="rounded-2xl border border-white/10 bg-charcoal/70 p-6 transition hover:-translate-y-0.5 hover:border-accent/40">
+        ].map(({ icon: Icon, title, text }, i) => (
+          <div
+            key={title}
+            className={`fade-up delay-${i + 2} rounded-2xl border border-white/10 bg-charcoal/70 p-6 transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_10px_40px_-10px_rgba(139,92,246,0.5)]`}
+          >
             <Icon className="text-electric" size={24} />
             <h3 className="mt-4 text-lg font-bold">{title}</h3>
             <p className="mt-2 text-sm text-slate-400">{text}</p>
@@ -85,6 +94,16 @@ export default function LandingPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      <section className="relative mx-auto max-w-5xl px-5 pb-16">
+        <div className="rounded-2xl border border-white/10 bg-charcoal/60 p-6 text-center md:p-8">
+          <h2 className="text-xl font-bold">Learn Korean with a friend</h2>
+          <p className="mt-2 text-sm text-slate-400">Share the course with someone who wants to start from zero.</p>
+          <div className="mt-5 flex justify-center">
+            <ShareButtons text="I am learning Korean with HANGUL 60: 60 days, from Hangul to conversation. Join me!" />
+          </div>
         </div>
       </section>
 

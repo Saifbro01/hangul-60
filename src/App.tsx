@@ -1,4 +1,5 @@
-import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
 import AppLayout from './layouts/AppLayout';
 import LandingPage from './pages/LandingPage';
@@ -10,6 +11,7 @@ import RevisionPage from './pages/RevisionPage';
 import ProfilePage from './pages/ProfilePage';
 import FinalExamPage from './pages/FinalExamPage';
 import CertificatePage from './pages/CertificatePage';
+import TranslatorPage from './pages/TranslatorPage';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -29,9 +31,24 @@ function Protected({ children }: { children: JSX.Element }) {
   return children;
 }
 
+/**
+ * After a password-reset link, the app may open on a public page (the link's hash route falls through to "/").
+ * Whenever a recovery session is active, send the student to /reset, wherever they landed.
+ */
+function RecoveryRedirect() {
+  const { recovering } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (recovering && location.pathname !== '/reset') navigate('/reset', { replace: true });
+  }, [recovering, location.pathname, navigate]);
+  return null;
+}
+
 export default function App() {
   return (
     <HashRouter>
+      <RecoveryRedirect />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
@@ -53,6 +70,7 @@ export default function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
+          <Route path="/translate" element={<TranslatorPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
