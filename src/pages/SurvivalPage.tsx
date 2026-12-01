@@ -239,7 +239,7 @@ export default function SurvivalPage() {
             <div key={item.expression} className="glass-hover rounded-2xl border border-white/10 bg-white/[.025] p-4">
               <div className="flex items-start justify-between gap-3"><div><p className="korean text-xl font-bold">{item.expression}</p><p className="mt-1 text-xs text-violet-200">Standard: {item.standard}</p></div><button type="button" onClick={() => speak(item.expression)} aria-label={'Play Busan dialect ' + item.expression} className="rounded-xl border border-white/10 bg-white/5 p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Volume2 size={17} /></button></div>
               <p className="mt-2 text-sm text-slate-200">{item.bangla}</p><p className="text-xs text-slate-400">{item.english}</p>
-              <div className="mt-3 space-y-2 border-t border-white/5 pt-3">{item.example.map((example, index) => <div key={index}><p className="korean text-sm">{example.korean}</p><p className="text-xs text-slate-400">{example.bangla}</p></div>)}</div>
+              <div className="mt-3 space-y-2 border-t border-white/5 pt-3">{item.example.map((example, index) => <div key={index}><p className="korean text-sm">{example.korean}</p><p className="text-xs text-slate-400">{example.bangla}</p><p className="text-[11px] text-slate-500">{example.english}</p></div>)}</div>
             </div>
           ))}
         </div>
