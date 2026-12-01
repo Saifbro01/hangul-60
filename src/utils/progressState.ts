@@ -9,7 +9,7 @@ export function emptyLesson(): LessonProgress {
 }
 
 export function emptyState(): ProgressState {
-  return { version: 1, lessons: {}, attempts: [], bookmarks: [], daily: {}, lastLessonDay: null };
+  return { version: 1, lessons: {}, attempts: [], bookmarks: [], daily: {}, loginDays: [], lastLessonDay: null };
 }
 
 export function lessonOf(state: ProgressState, day: number): LessonProgress {
@@ -56,6 +56,10 @@ export function currentLessonDay(state: ProgressState): number {
   const done = new Set(completedDays(state));
   const next = LESSONS.find((l) => !done.has(l.day));
   return next ? next.day : LESSONS[LESSONS.length - 1].day;
+}
+
+export function loginStreak(state: ProgressState, today = localDateKey()): number {
+  return currentStreak(new Set(state.loginDays ?? []), today);
 }
 
 export function activeDaySet(state: ProgressState): Set<string> {
@@ -147,6 +151,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     attempts,
     bookmarks: [...bookmarkMap.values()],
     daily,
+    loginDays: [...new Set([...(a.loginDays ?? []), ...(b.loginDays ?? [])])].sort(),
     lastLessonDay: a.lastLessonDay ?? b.lastLessonDay,
   };
 }
@@ -220,5 +225,7 @@ export function validateImport(raw: unknown): ProgressState | string {
       ? r.lastLessonDay
       : null;
 
-  return { version: 1, lessons, attempts, bookmarks, daily, lastLessonDay };
+  const loginDays = Array.isArray(r.loginDays) ? [...new Set(r.loginDays.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort() : [];
+
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay };
 }

@@ -33,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         {items.map((t) => (
           <div
             key={t.id}
-            className="toast-in flex items-start gap-3 rounded-xl border border-white/10 bg-charcoal/95 px-4 py-3 text-sm text-slate-100 shadow-2xl backdrop-blur"
+            className="toast-in glass-strong flex items-start gap-3 rounded-2xl px-4 py-3 text-sm text-slate-100 shadow-2xl"
           >
             {t.kind === 'success' && <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-success" />}
             {t.kind === 'error' && <AlertTriangle size={18} className="mt-0.5 shrink-0 text-red-400" />}
@@ -53,9 +53,10 @@ export function useToast(): ToastValue {
 }
 
 /* ---------- Primitives ---------- */
-export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
+export function Card({ children, className = '', hover = false }: { children: ReactNode; className?: string; hover?: boolean }) {
+  const interactive = hover || className.includes('interactive');
   return (
-    <div className={`rounded-2xl border border-white/10 bg-charcoal/80 p-5 shadow-lg shadow-black/30 ${className}`}>
+    <div className={`glass relative rounded-2xl p-5 ${interactive ? 'glass-hover' : ''} ${className}`}>
       {children}
     </div>
   );
@@ -68,15 +69,15 @@ export function Button({
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: ButtonVariant }) {
   const styles: Record<ButtonVariant, string> = {
-    primary: 'bg-gradient-to-r from-accent to-electric text-white hover:brightness-110',
-    secondary: 'border border-white/15 bg-white/5 text-slate-100 hover:bg-white/10',
-    ghost: 'text-slate-300 hover:bg-white/5',
+    primary: 'bg-gradient-to-r from-accent to-electric text-white shadow-lg shadow-accent/20 hover:brightness-110 hover:shadow-accent/30',
+    secondary: 'glass text-slate-100 hover:bg-white/10',
+    ghost: 'text-slate-300 hover:bg-white/10',
     danger: 'bg-red-500/90 text-white hover:bg-red-500',
   };
   return (
     <button
       {...props}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${styles[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${styles[variant]} ${className}`}
     />
   );
 }
@@ -93,7 +94,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
       )}
       <div className="h-2.5 w-full overflow-hidden rounded-full bg-white/10">
         <div
-          className="h-full rounded-full bg-gradient-to-r from-accent to-electric transition-all duration-700"
+          className="progress-shine h-full rounded-full bg-gradient-to-r from-accent to-electric transition-[width] duration-700 ease-out"
           style={{ width: `${clamped}%` }}
         />
       </div>
@@ -107,7 +108,7 @@ export function Skeleton({ className = '' }: { className?: string }) {
 
 export function EmptyState({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-white/15 p-8 text-center">
+    <div className="glass-subtle rounded-2xl border-dashed p-8 text-center">
       <p className="font-semibold text-slate-200">{title}</p>
       <p className="mt-1 text-sm text-slate-400">{text}</p>
     </div>
@@ -120,5 +121,5 @@ export function Tag({ children, tone = 'accent' }: { children: ReactNode; tone?:
     success: 'bg-success/15 text-green-300 border-success/30',
     muted: 'bg-white/5 text-slate-400 border-white/10',
   };
-  return <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
+  return <span className={`badge-pop inline-block rounded-full border px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
 }

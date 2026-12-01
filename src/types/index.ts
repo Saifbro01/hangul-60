@@ -90,5 +90,6 @@ export interface ProgressState {
   attempts: QuizAttempt[];
   bookmarks: Vocab[];
   daily: Record<string, DailyActivity>; // keys are local dates YYYY-MM-DD
+  loginDays?: string[]; // local dates on which the learner opened the app
   lastLessonDay: number | null;
 }

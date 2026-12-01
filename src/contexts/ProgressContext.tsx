@@ -3,7 +3,7 @@ import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types
 import { useAuth } from './AuthContext';
 import { useToast } from '../components/ui';
 import { supabase } from '../lib/supabase';
-import { localDateKey } from '../lib/localDate';
+import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
 
@@ -21,6 +21,7 @@ interface ProgressValue {
   setLastLesson: (day: number) => void;
   replaceState: (next: ProgressState) => void;
   resetState: () => void;
+  recordLogin: () => void;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -75,6 +76,27 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   // Snapshot of what the server is known to hold, used to compute minimal pushes.
   const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);
+  const loginRecorded = useRef<string | null>(null);
+  const loginToastShown = useRef<string | null>(null);
+
+  const recordLogin = useCallback(() => {
+    const today = localDateKey();
+    const token = `${scopeRef.current}:${today}`;
+    if (loginRecorded.current === token) return;
+    loginRecorded.current = token;
+    setState((prev) => {
+      const days = prev.loginDays ?? [];
+      if (days.includes(today)) return prev;
+      const next = bumpDaily({ ...prev, loginDays: [...days, today].sort() }, { xp: 2 });
+      saveLocal(scopeRef.current, next);
+      const streak = currentStreak(new Set(next.loginDays), today);
+      if (loginToastShown.current !== token) {
+        loginToastShown.current = token;
+        show(`Day ${streak} login streak 🔥`, 'success');
+      }
+      return next;
+    });
+  }, [show]);
 
   // Load progress whenever the logged-in user changes.
   useEffect(() => {
@@ -85,6 +107,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     if (!user || !supabase) {
       setSync('local');
+      recordLogin();
       return;
     }
 
@@ -108,9 +131,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         snapshot.current = { scope, state: merged };
         setSync('synced');
+        recordLogin();
       })
       .catch((err: unknown) => {
         if (cancelled) return;
+        recordLogin();
         const offline = typeof navigator !== 'undefined' && !navigator.onLine;
         setSync(offline ? 'offline' : 'error');
         show(
@@ -125,7 +150,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [scope, authLoading, user?.id]);
+  }, [scope, authLoading, user?.id, recordLogin]);
 
   // Push local changes to the server after every state change (only for the signed-in student).
   useEffect(() => {
@@ -155,6 +180,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: ProgressValue = {
     state,
     sync,
+    recordLogin,
     lesson: (day) => lessonOf(state, day),
 
     setFlag(day, flag) {

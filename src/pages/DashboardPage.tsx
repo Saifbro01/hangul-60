@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
-import { currentStreak } from '../lib/localDate';
+import { currentStreak, localDateKey, recentLocalDateKeys } from '../lib/localDate';
 import {
   activeDaySet,
   badgesFor,
@@ -12,6 +12,7 @@ import {
   currentLessonDay,
   incorrectCounts,
   totalXp,
+  loginStreak,
   TOTAL_LESSONS,
   weeklyMinutes,
 } from '../utils/progressState';
@@ -34,6 +35,12 @@ export default function DashboardPage() {
   const doneCount = done.length;
   const percent = (doneCount / TOTAL_LESSONS) * 100;
   const streak = currentStreak(activeDaySet(state));
+  const loginDays = new Set(state.loginDays ?? []);
+  const loginCount = loginStreak(state);
+  const todayKey = localDateKey();
+  const calendarDays = recentLocalDateKeys(14, todayKey);
+  const nextMilestone = [3, 7, 30].find((milestone) => milestone > loginCount) ?? 30;
+  const daysToMilestone = Math.max(0, nextMilestone - loginCount);
   const xp = totalXp(state);
   const week = weeklyMinutes(state);
   const maxMinutes = Math.max(60, ...week.map((w) => w.minutes));
@@ -82,6 +89,42 @@ export default function DashboardPage() {
         </div>
       </Card>
 
+      {/* Daily login streak */}
+      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-56 w-56 rounded-full bg-orange-500/15 blur-3xl" />
+        <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <div className="flex items-center gap-4">
+            <div className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl border border-orange-300/20 bg-gradient-to-br from-orange-400/20 to-rose-500/10 shadow-lg shadow-orange-500/10">
+              <Flame size={42} className="text-orange-300" fill="rgba(251,146,60,.18)" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[.2em] text-orange-200/80">Daily login streak</p>
+              <div className="mt-1 flex items-baseline gap-2">
+                <span className="text-5xl font-black tracking-tight text-gradient tabular-nums">{loginCount}</span>
+                <span className="text-lg font-semibold text-slate-200">days</span>
+              </div>
+              <p className="mt-1 text-sm text-slate-400">
+                {loginCount === 0 ? 'Start your streak today. A little progress every day adds up.' : 'Showing up is a win. Keep your learning momentum alive!'}
+              </p>
+            </div>
+          </div>
+          <div className="min-w-0 md:w-64">
+            <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
+              <span>Last 14 days</span>
+              <span>{loginDays.size} active days total</span>
+            </div>
+            <div className="grid grid-cols-7 gap-2" aria-label="Last 14 days login calendar">
+              {calendarDays.map((day) => (
+                <div key={day} title={day} className={"aspect-square rounded-lg border transition-colors " + (loginDays.has(day) ? "border-orange-300/40 bg-gradient-to-br from-orange-400 to-rose-500 shadow-md shadow-orange-500/20" : "border-white/10 bg-white/[.045]")} />
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-slate-400">
+              {daysToMilestone === 0 ? 'All milestones reached — amazing!' : daysToMilestone + ' more day' + (daysToMilestone === 1 ? '' : 's') + ' to your ' + nextMilestone + '-day milestone.'}
+            </p>
+          </div>
+        </div>
+      </Card>
+
       {/* Daily 60-minute routine */}
       <Card>
         <h2 className="font-bold">Daily 60-minute routine</h2>
@@ -105,7 +148,7 @@ export default function DashboardPage() {
       {/* Stats */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat icon={Trophy} label="Lessons done" value={`${doneCount} / ${TOTAL_LESSONS}`} />
-        <Stat icon={Flame} label="Day streak" value={String(streak)} />
+        <Stat icon={Flame} label="Study streak" value={String(streak)} />
         <Stat icon={Star} label="Total XP" value={String(xp)} />
         <Stat icon={Award} label="Badges" value={`${badges.filter((b) => b.unlocked).length} / ${badges.length}`} />
       </div>
@@ -234,7 +277,7 @@ export default function DashboardPage() {
 
 function Stat({ icon: Icon, label, value }: { icon: typeof Trophy; label: string; value: string }) {
   return (
-    <Card className="p-4">
+    <Card hover className="p-4">
       <Icon size={18} className="text-electric" />
       <p className="mt-3 text-2xl font-extrabold">{value}</p>
       <p className="text-xs text-slate-400">{label}</p>
