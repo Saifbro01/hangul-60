@@ -56,7 +56,9 @@ export async function pullRemote(userId: string): Promise<ProgressState> {
   }));
 
   for (const row of (activity.data ?? []) as any[]) {
-    state.daily[String(row.activity_date)] = {
+    const activityDate = String(row.activity_date);
+    state.loginDays = [...(state.loginDays ?? []), activityDate];
+    state.daily[activityDate] = {
       minutes: row.minutes_studied ?? 0,
       xp: row.xp_earned ?? 0,
     };
