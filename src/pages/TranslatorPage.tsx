@@ -7,12 +7,14 @@ import { supabase } from '../lib/supabase';
 type Lang = 'ko' | 'bn' | 'en';
 
 const LANG_NAME: Record<Lang, string> = { ko: 'Korean', bn: 'Bangla', en: 'English' };
-// Pairs are listed so that index ^ 1 is the reverse direction.
+// Six directions. Pairs are listed so that index ^ 1 is the reverse direction.
 const PAIRS: Array<[Lang, Lang]> = [
   ['ko', 'bn'],
   ['bn', 'ko'],
   ['ko', 'en'],
   ['en', 'ko'],
+  ['bn', 'en'],
+  ['en', 'bn'],
 ];
 const MAX_BYTES = 500;
 

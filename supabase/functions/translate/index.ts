@@ -1,8 +1,9 @@
 // Supabase Edge Function: translate text between Korean (ko), Bangla (bn) and English (en).
 //
-// Uses Google Cloud Translation (official API) when the secret GOOGLE_TRANSLATE_API_KEY is set.
-// Without the key it uses Google's public web endpoint, which needs no key but is not an official API
-// and may be rate-limited or change. Set the key for a reliable service.
+// Providers, tried in order:
+//   1. Google Cloud Translation, only when the secret GOOGLE_TRANSLATE_API_KEY is set (official, reliable).
+//   2. Google's public web endpoint (no key; not an official API, may change or be rate-limited).
+//   3. MyMemory (no key; free daily limit; lower quality).
 // The key stays on the server; the browser never sees it.
 
 const CORS = {
@@ -25,16 +26,36 @@ async function viaGoogleCloud(text: string, from: string, to: string, key: strin
     body: JSON.stringify({ q: text, source: from, target: to, format: 'text' }),
   });
   const data = await res.json();
-  if (!res.ok) throw new Error(data?.error?.message ?? `Google Cloud returned ${res.status}`);
+  if (!res.ok) throw new Error(data?.error?.message ?? `status ${res.status}`);
   return data.data.translations[0].translatedText as string;
 }
 
 async function viaPublicEndpoint(text: string, from: string, to: string): Promise<string> {
   const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(text)}`;
   const res = await fetch(url);
-  if (!res.ok) throw new Error(`public endpoint returned ${res.status}`);
-  const data = (await res.json()) as Array<Array<[string, ...unknown[]]>>;
-  return data[0].map((seg) => seg[0]).join('');
+  if (!res.ok) throw new Error(`status ${res.status}`);
+  const data = (await res.json()) as Array<Array<[string | null, ...unknown[]] | null> | null>;
+  const segments = data?.[0] ?? [];
+  const out = segments.map((seg) => (seg && seg[0]) || '').join('');
+  if (!out) throw new Error('empty response');
+  return out;
+}
+
+async function viaMyMemory(text: string, from: string, to: string): Promise<string> {
+  const res = await fetch(
+    `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${from}|${to}`,
+  );
+  if (!res.ok) throw new Error(`status ${res.status}`);
+  const data = (await res.json()) as {
+    responseData?: { translatedText?: string };
+    responseStatus?: number | string;
+    responseDetails?: string;
+  };
+  const translated = data.responseData?.translatedText ?? '';
+  if (String(data.responseStatus) !== '200' || !translated) {
+    throw new Error(data.responseDetails || 'no translation returned');
+  }
+  return translated;
 }
 
 Deno.serve(async (req: Request) => {
@@ -57,14 +78,20 @@ Deno.serve(async (req: Request) => {
     return json({ error: 'Choose two different languages: ko, bn or en.' }, 400);
   }
 
-  try {
-    const key = Deno.env.get('GOOGLE_TRANSLATE_API_KEY');
-    const translated = key
-      ? await viaGoogleCloud(text, from, to, key)
-      : await viaPublicEndpoint(text, from, to);
-    return json({ translated, provider: key ? 'google-cloud' : 'public-endpoint' });
-  } catch (e) {
-    const reason = e instanceof Error ? e.message : 'unknown error';
-    return json({ error: `Translation failed: ${reason}` }, 502);
+  const key = Deno.env.get('GOOGLE_TRANSLATE_API_KEY');
+  const providers: Array<[string, () => Promise<string>]> = [];
+  if (key) providers.push(['google-cloud', () => viaGoogleCloud(text, from, to, key)]);
+  providers.push(['google-public', () => viaPublicEndpoint(text, from, to)]);
+  providers.push(['mymemory', () => viaMyMemory(text, from, to)]);
+
+  const failures: string[] = [];
+  for (const [name, run] of providers) {
+    try {
+      const translated = await run();
+      return json({ translated, provider: name });
+    } catch (e) {
+      failures.push(`${name}: ${e instanceof Error ? e.message : 'unknown error'}`);
+    }
   }
+  return json({ error: `Translation failed (${failures.join('; ')})` }, 502);
 });
