@@ -39,11 +39,11 @@ export const KEYBOARD_ROWS: KeyboardKey[][] = [
 ];
 
 export const SHIFT_KEYS = [
-  { key: 'Q', jamo: 'ㅃ', base: 'ㅂ', finger: 'left pinky' },
-  { key: 'W', jamo: 'ㅉ', base: 'ㅈ', finger: 'left ring' },
-  { key: 'E', jamo: 'ㄸ', base: 'ㄷ', finger: 'left middle' },
-  { key: 'R', jamo: 'ㄲ', base: 'ㄱ', finger: 'left index' },
-  { key: 'T', jamo: 'ㅆ', base: 'ㅅ', finger: 'left index' },
+  { key: 'Q', jamo: 'ㅃ', base: 'ㅂ', finger: 'left pinky', row: 1, column: 1 },
+  { key: 'W', jamo: 'ㅉ', base: 'ㅈ', finger: 'left ring', row: 1, column: 2 },
+  { key: 'E', jamo: 'ㄸ', base: 'ㄷ', finger: 'left middle', row: 1, column: 3 },
+  { key: 'R', jamo: 'ㄲ', base: 'ㄱ', finger: 'left index', row: 1, column: 4 },
+  { key: 'T', jamo: 'ㅆ', base: 'ㅅ', finger: 'left index', row: 1, column: 5 },
 ];
 
 export const LESSONS: TypingLesson[] = [
