@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Bookmark, Flame, Home, Languages, LogOut, RefreshCw, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
+import { BookOpen, Bookmark, Compass, Flame, Home, Languages, LogOut, RefreshCw, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useToast } from '../components/ui';
@@ -8,6 +8,7 @@ import { loginStreak } from '../utils/progressState';
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: Home },
   { to: '/lessons', label: 'Lessons', icon: BookOpen },
+  { to: '/survival', label: 'Survival', icon: Compass },
   { to: '/revision', label: 'Revision', icon: Bookmark },
   { to: '/translate', label: 'Translate', icon: Languages },
   { to: '/profile', label: 'Profile', icon: User },
@@ -87,10 +88,10 @@ export default function AppLayout() {
         </div>
       </main>
 
-      <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-5 rounded-none border-x-0 border-b-0 px-2 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-2xl md:hidden">
+      <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 rounded-none border-x-0 border-b-0 px-1.5 pb-[env(safe-area-inset-bottom)] pt-2 backdrop-blur-2xl md:hidden">
         {NAV.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `relative flex flex-col items-center gap-1 rounded-lg py-1.5 text-[11px] font-medium transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
-            <Icon size={20} /> {label}
+          <NavLink key={to} to={to} className={({ isActive }) => `relative flex min-w-0 flex-col items-center gap-1 rounded-lg px-0.5 py-1.5 text-[10px] font-medium leading-tight transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
+            <Icon size={18} /> <span className="truncate">{label}</span>
           </NavLink>
         ))}
       </nav>
