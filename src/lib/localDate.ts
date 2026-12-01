@@ -24,3 +24,8 @@ export function currentStreak(activeDays: Set<string>, today: string = localDate
   }
   return count;
 }
+
+/** Returns consecutive calendar keys ending today, oldest first. */
+export function recentLocalDateKeys(count: number, today: string = localDateKey()): string[] {
+  return Array.from({ length: Math.max(0, count) }, (_, index) => addDays(today, index - Math.max(0, count) + 1));
+}
