@@ -277,7 +277,7 @@ export default function DashboardPage() {
 
 function Stat({ icon: Icon, label, value }: { icon: typeof Trophy; label: string; value: string }) {
   return (
-    <Card className="p-4">
+    <Card hover className="p-4">
       <Icon size={18} className="text-electric" />
       <p className="mt-3 text-2xl font-extrabold">{value}</p>
       <p className="text-xs text-slate-400">{label}</p>
