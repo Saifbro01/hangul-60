@@ -119,7 +119,8 @@ const content ={
             "আমি অল্প একটু কোরিয়ান বলতে পারি।",
             "দয়া করে একটু ধীরে কথা বলবেন?"
           ],
-          "answer": 04207 "“안녕하세요.” means “Hello.” — নমস্কার। / আসসালামু আলাইকুম।"
+          "answer": 0,
+          "explanation": "“안녕하세요.” means “Hello.” — নমস্কার। / আসসালামু আলাইকুম।"
         },
         {
           "question": "“처음 뵙겠습니다.” — এর সঠিক অর্থ কোনটি?",
@@ -129,7 +130,8 @@ const content ={
             "দয়া করে একটু ধীরে কথা বলবেন?",
             "দয়া করে আরেকবার বলবেন?"
           ],
-          "answer": 14600 "“처음 뵙겠습니다.” means “Nice to meet you.” — আপনার সঙ্গে প্রথম দেখা হয়ে ভালো লাগছে।"
+          "answer": 1,
+          "explanation": "“처음 뵙겠습니다.” means “Nice to meet you.” — আপনার সঙ্গে প্রথম দেখা হয়ে ভালো লাগছে।"
         },
         {
           "question": "“저는 사이프라고 합니다.” — এর সঠিক অর্থ কোনটি?",
@@ -139,7 +141,8 @@ const content ={
             "আমার নাম সাইফ।",
             "আপনার সঙ্গে দেখা হয়ে ভালো লাগল।"
           ],
-          "answer": 25028 "“저는 사이프라고 합니다.” means “My name is Saif.” — আমার নাম সাইফ।"
+          "answer": 2,
+          "explanation": "“저는 사이프라고 합니다.” means “My name is Saif.” — আমার নাম সাইফ।"
         }
       ]
     },
@@ -251,7 +254,8 @@ const content ={
             "রসিদ দিন, দয়া করে।",
             "মাইক্রোওয়েভে গরম করে দিন।"
           ],
-          "answer": 18662 "“이거 얼마예요?” means “How much is this?” — এটার দাম কত?"
+          "answer": 1,
+          "explanation": "“이거 얼마예요?” means “How much is this?” — এটার দাম কত?"
         },
         {
           "question": "“봉투 하나 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -261,7 +265,8 @@ const content ={
             "একটা ব্যাগ দিন, দয়া করে।",
             "চপস্টিক আছে?"
           ],
-          "answer": 29006 "“봉투 하나 주세요.” means “A bag, please.” — একটা ব্যাগ দিন, দয়া করে।"
+          "answer": 2,
+          "explanation": "“봉투 하나 주세요.” means “A bag, please.” — একটা ব্যাগ দিন, দয়া করে।"
         },
         {
           "question": "“카드로 결제할게요.” — এর সঠিক অর্থ কোনটি?",
@@ -271,7 +276,8 @@ const content ={
             "এটাও একসঙ্গে হিসাব করে দিন।",
             "কার্ডে পেমেন্ট করব।"
           ],
-          "answer": 39378 "“카드로 결제할게요.” means “I’ll pay by card.” — কার্ডে পেমেন্ট করব।"
+          "answer": 3,
+          "explanation": "“카드로 결제할게요.” means “I’ll pay by card.” — কার্ডে পেমেন্ট করব।"
         }
       ]
     },
@@ -383,7 +389,8 @@ const content ={
             "এই স্টেশনটি কোন লাইনে?",
             "কোন নম্বর এক্সিট?"
           ],
-          "answer": 213369 "“이 역은 몇 호선이에요?” means “Which subway line is this station on?” — এই স্টেশনটি কোন লাইনে?"
+          "answer": 2,
+          "explanation": "“이 역은 몇 호선이에요?” means “Which subway line is this station on?” — এই স্টেশনটি কোন লাইনে?"
         },
         {
           "question": "“시청역에 가려면 어디에서 갈아타요?” — এর সঠিক অর্থ কোনটি?",
@@ -393,7 +400,8 @@ const content ={
             "দয়া করে আমাকে এখানে নামিয়ে দিন।",
             "সিটি হল স্টেশনে যেতে কোথায় লাইন বদলাব?"
           ],
-          "answer": 313794 "“시청역에 가려면 어디에서 갈아타요?” means “Where should I transfer to get to City Hall Station?” — সিটি হল স্টেশনে যেতে কোথায় লাইন বদলাব?"
+          "answer": 3,
+          "explanation": "“시청역에 가려면 어디에서 갈아타요?” means “Where should I transfer to get to City Hall Station?” — সিটি হল স্টেশনে যেতে কোথায় লাইন বদলাব?"
         },
         {
           "question": "“이 버스는 부산역에 가요?” — এর সঠিক অর্থ কোনটি?",
@@ -403,7 +411,8 @@ const content ={
             "দয়া করে আমাকে এখানে নামিয়ে দিন।",
             "এটাই কি সঠিক দিক?"
           ],
-          "answer": 014271 "“이 버스는 부산역에 가요?” means “Does this bus go to Busan Station?” — এই বাস কি বুসান স্টেশনে যায়?"
+          "answer": 0,
+          "explanation": "“이 버스는 부산역에 가요?” means “Does this bus go to Busan Station?” — এই বাস কি বুসান স্টেশনে যায়?"
         }
       ]
     },
@@ -515,7 +524,8 @@ const content ={
             "রাস্তায় বেশ যানজট।",
             "দয়া করে বুসান স্টেশন পর্যন্ত যাবেন।"
           ],
-          "answer": 318199 "“부산역까지 가 주세요.” means “Please take me to Busan Station.” — দয়া করে বুসান স্টেশন পর্যন্ত যাবেন।"
+          "answer": 3,
+          "explanation": "“부산역까지 가 주세요.” means “Please take me to Busan Station.” — দয়া করে বুসান স্টেশন পর্যন্ত যাবেন।"
         },
         {
           "question": "“여기 주소로 가 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -525,7 +535,8 @@ const content ={
             "রাস্তায় বেশ যানজট।",
             "গন্তব্যে পৌঁছাতে কতক্ষণ লাগবে?"
           ],
-          "answer": 018625 "“여기 주소로 가 주세요.” means “Please go to this address.” — দয়া করে এই ঠিকানায় যাবেন।"
+          "answer": 0,
+          "explanation": "“여기 주소로 가 주세요.” means “Please go to this address.” — দয়া করে এই ঠিকানায় যাবেন।"
         },
         {
           "question": "“여기에서 세워 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -535,7 +546,8 @@ const content ={
             "গন্তব্যে পৌঁছাতে কতক্ষণ লাগবে?",
             "আমি কি রসিদ পেতে পারি?"
           ],
-          "answer": 119029 "“여기에서 세워 주세요.” means “Please stop here.” — দয়া করে এখানে থামাবেন।"
+          "answer": 1,
+          "explanation": "“여기에서 세워 주세요.” means “Please stop here.” — দয়া করে এখানে থামাবেন।"
         }
       ]
     },
@@ -647,7 +659,8 @@ const content ={
             "একটু পানি দিন, দয়া করে।",
             "মাংস ছাড়া কোনো খাবার আছে?"
           ],
-          "answer": 022779 "“메뉴판 주세요.” means “The menu, please.” — মেনুটা দিন, দয়া করে।"
+          "answer": 0,
+          "explanation": "“메뉴판 주세요.” means “The menu, please.” — মেনুটা দিন, দয়া করে।"
         },
         {
           "question": "“이거 하나 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -657,7 +670,8 @@ const content ={
             "মাংস ছাড়া কোনো খাবার আছে?",
             "বিলটা করে দিন, দয়া করে।"
           ],
-          "answer": 123163 "“이거 하나 주세요.” means “One of these, please.” — এটা একটা দিন, দয়া করে।"
+          "answer": 1,
+          "explanation": "“이거 하나 주세요.” means “One of these, please.” — এটা একটা দিন, দয়া করে।"
         },
         {
           "question": "“추천 메뉴가 뭐예요?” — এর সঠিক অর্থ কোনটি?",
@@ -667,7 +681,8 @@ const content ={
             "আপনাদের জনপ্রিয় খাবার কোনটা?",
             "প্যাক করে দিন, দয়া করে।"
           ],
-          "answer": 223554 "“추천 메뉴가 뭐예요?” means “What do you recommend?” — আপনাদের জনপ্রিয় খাবার কোনটা?"
+          "answer": 2,
+          "explanation": "“추천 메뉴가 뭐예요?” means “What do you recommend?” — আপনাদের জনপ্রিয় খাবার কোনটা?"
         }
       ]
     },
@@ -779,7 +794,8 @@ const content ={
             "প্যাক করে নিয়ে যাব।",
             "বরফ একটু কম দেবেন, দয়া করে।"
           ],
-          "answer": 127377 "“아이스 아메리카노 한 잔 주세요.” means “One iced Americano, please.” — এক কাপ আইস আমেরিকানো দিন।"
+          "answer": 1,
+          "explanation": "“아이스 아메리카노 한 잔 주세요.” means “One iced Americano, please.” — এক কাপ আইস আমেরিকানো দিন।"
         },
         {
           "question": "“따뜻한 라테로 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -789,7 +805,8 @@ const content ={
             "গরম লাতে দিন, দয়া করে।",
             "ওয়াই-ফাই পাসওয়ার্ড কী?"
           ],
-          "answer": 227782 "“따뜻한 라테로 주세요.” means “A hot latte, please.” — গরম লাতে দিন, দয়া করে।"
+          "answer": 2,
+          "explanation": "“따뜻한 라테로 주세요.” means “A hot latte, please.” — গরম লাতে দিন, দয়া করে।"
         },
         {
           "question": "“디카페인으로 가능해요?” — এর সঠিক অর্থ কোনটি?",
@@ -799,7 +816,8 @@ const content ={
             "প্লাগ দেওয়ার মতো আসন আছে?",
             "ডিক্যাফ কফি পাওয়া যাবে?"
           ],
-          "answer": 328173 "“디카페인으로 가능해요?” means “Is decaf available?” — ডিক্যাফ কফি পাওয়া যাবে?"
+          "answer": 3,
+          "explanation": "“디카페인으로 가능해요?” means “Is decaf available?” — ডিক্যাফ কফি পাওয়া যাবে?"
         }
       ]
     },
@@ -911,7 +929,8 @@ const content ={
             "এটা পরে দেখতে পারি?",
             "এটা পরিষ্কার/কেটে দিতে পারবেন?"
           ],
-          "answer": 232027 "“이거 입어 봐도 돼요?” means “Can I try this on?” — এটা পরে দেখতে পারি?"
+          "answer": 2,
+          "explanation": "“이거 입어 봐도 돼요?” means “Can I try this on?” — এটা পরে দেখতে পারি?"
         },
         {
           "question": "“다른 색상 있어요?” — এর সঠিক অর্থ কোনটি?",
@@ -921,7 +940,8 @@ const content ={
             "কার্ডে পেমেন্ট করা যাবে?",
             "অন্য রং আছে?"
           ],
-          "answer": 332406 "“다른 색상 있어요?” means “Do you have another colour?” — অন্য রং আছে?"
+          "answer": 3,
+          "explanation": "“다른 색상 있어요?” means “Do you have another colour?” — অন্য রং আছে?"
         },
         {
           "question": "“더 작은 사이즈 있어요?” — এর সঠিক অর্থ কোনটি?",
@@ -931,7 +951,8 @@ const content ={
             "কার্ডে পেমেন্ট করা যাবে?",
             "প্যাক করে দিন, দয়া করে।"
           ],
-          "answer": 032778 "“더 작은 사이즈 있어요?” means “Do you have a smaller size?” — আরও ছোট সাইজ আছে?"
+          "answer": 0,
+          "explanation": "“더 작은 사이즈 있어요?” means “Do you have a smaller size?” — আরও ছোট সাইজ আছে?"
         }
       ]
     },
@@ -1043,7 +1064,8 @@ const content ={
             "খাবারের আগে খাব, নাকি পরে?",
             "আমার সর্দি-কাশির ওষুধ দরকার।"
           ],
-          "answer": 336635 "“감기약이 필요해요.” means “I need cold medicine.” — আমার সর্দি-কাশির ওষুধ দরকার।"
+          "answer": 3,
+          "explanation": "“감기약이 필요해요.” means “I need cold medicine.” — আমার সর্দি-কাশির ওষুধ দরকার।"
         },
         {
           "question": "“두통이 있어요.” — এর সঠিক অর্থ কোনটি?",
@@ -1053,7 +1075,8 @@ const content ={
             "খাবারের আগে খাব, নাকি পরে?",
             "আমার অ্যালার্জি আছে।"
           ],
-          "answer": 037039 "“두통이 있어요.” means “I have a headache.” — আমার মাথাব্যথা করছে।"
+          "answer": 0,
+          "explanation": "“두통이 있어요.” means “I have a headache.” — আমার মাথাব্যথা করছে।"
         },
         {
           "question": "“목이 아파요.” — এর সঠিক অর্থ কোনটি?",
@@ -1063,7 +1086,8 @@ const content ={
             "আমার অ্যালার্জি আছে।",
             "জরুরি বিভাগ কোথায়?"
           ],
-          "answer": 137414 "“목이 아파요.” means “I have a sore throat.” — আমার গলা ব্যথা করছে।"
+          "answer": 1,
+          "explanation": "“목이 아파요.” means “I have a sore throat.” — আমার গলা ব্যথা করছে।"
         }
       ]
     },
@@ -1175,7 +1199,8 @@ const content ={
             "পানির লাইনে সমস্যা হয়েছে।",
             "হিটিং কাজ করছে না।"
           ],
-          "answer": 041313 "“택배가 어디에 있어요?” means “Where is my package?” — আমার পার্সেল কোথায় আছে?"
+          "answer": 0,
+          "explanation": "“택배가 어디에 있어요?” means “Where is my package?” — আমার পার্সেল কোথায় আছে?"
         },
         {
           "question": "“문 앞에 놓아 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -1185,7 +1210,8 @@ const content ={
             "হিটিং কাজ করছে না।",
             "আপনি কি এটা মেরামত করে দিতে পারবেন?"
           ],
-          "answer": 141704 "“문 앞에 놓아 주세요.” means “Please leave it in front of the door.” — দরজার সামনে রেখে দিন, দয়া করে।"
+          "answer": 1,
+          "explanation": "“문 앞에 놓아 주세요.” means “Please leave it in front of the door.” — দরজার সামনে রেখে দিন, দয়া করে।"
         },
         {
           "question": "“지금 집에 없어요.” — এর সঠিক অর্থ কোনটি?",
@@ -1195,7 +1221,8 @@ const content ={
             "আমি এখন বাসায় নেই।",
             "বাড়ির ম্যানেজমেন্ট ফি-তে কী কী অন্তর্ভুক্ত?"
           ],
-          "answer": 242138 "“지금 집에 없어요.” means “I’m not home right now.” — আমি এখন বাসায় নেই।"
+          "answer": 2,
+          "explanation": "“지금 집에 없어요.” means “I’m not home right now.” — আমি এখন বাসায় নেই।"
         }
       ]
     },
@@ -1307,7 +1334,8 @@ const content ={
             "আমার মোবাইল ফোন হারিয়ে গেছে।",
             "আমার পাসপোর্ট চুরি হয়েছে।"
           ],
-          "answer": 146011 "“도와주세요!” means “Please help me!” — দয়া করে সাহায্য করুন!"
+          "answer": 1,
+          "explanation": "“도와주세요!” means “Please help me!” — দয়া করে সাহায্য করুন!"
         },
         {
           "question": "“경찰을 불러 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -1317,7 +1345,8 @@ const content ={
             "দয়া করে পুলিশ ডাকুন।",
             "এখানে কি কেউ ইংরেজি বলতে পারেন?"
           ],
-          "answer": 246389 "“경찰을 불러 주세요.” means “Please call the police.” — দয়া করে পুলিশ ডাকুন।"
+          "answer": 2,
+          "explanation": "“경찰을 불러 주세요.” means “Please call the police.” — দয়া করে পুলিশ ডাকুন।"
         },
         {
           "question": "“구급차를 불러 주세요.” — এর সঠিক অর্থ কোনটি?",
@@ -1327,7 +1356,8 @@ const content ={
             "দয়া করে ১১৯ নম্বরে ফোন করুন।",
             "দয়া করে অ্যাম্বুলেন্স ডাকুন।"
           ],
-          "answer": 346793 "“구급차를 불러 주세요.” means “Please call an ambulance.” — দয়া করে অ্যাম্বুলেন্স ডাকুন।"
+          "answer": 3,
+          "explanation": "“구급차를 불러 주세요.” means “Please call an ambulance.” — দয়া করে অ্যাম্বুলেন্স ডাকুন।"
         }
       ]
     }
