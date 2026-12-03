@@ -1,0 +1,90 @@
+/* Floating glassmorphism dock for the five primary mobile tabs. */
+.mobile-dock {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  pointer-events: none;
+}
+
+.mobile-dock__inner {
+  pointer-events: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  width: 100%;
+  max-width: 424px;
+  padding: 6px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(24, 22, 42, 0.84), rgba(9, 9, 18, 0.92));
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    0 18px 50px -14px rgba(0, 0, 0, 0.9),
+    0 0 44px -12px rgba(139, 92, 246, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+.mobile-dock__pill {
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 6px;
+  width: calc((100% - 12px) / 5);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.34), rgba(59, 130, 246, 0.16));
+  box-shadow:
+    0 0 22px rgba(139, 92, 246, 0.38),
+    inset 0 0 0 1px rgba(196, 181, 253, 0.22);
+  opacity: var(--dock-opacity, 1);
+  transform: translateX(calc(var(--dock-index, 0) * 100%));
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mobile-dock__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 8px 2px 6px;
+  border-radius: 999px;
+  color: #8b93a7;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-decoration: none;
+  transition: color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-dock__link:hover { color: #cbd5e1; }
+.mobile-dock__link[aria-current="page"] { color: #ffffff; }
+.mobile-dock__link:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 2px;
+}
+.mobile-dock__link svg {
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), filter 220ms ease;
+}
+.mobile-dock__link[aria-current="page"] svg {
+  transform: translateY(-1px) scale(1.08);
+  filter: drop-shadow(0 0 7px rgba(167, 139, 250, 0.75));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-dock__pill,
+  .mobile-dock__link,
+  .mobile-dock__link svg {
+    transition: none;
+  }
+}
