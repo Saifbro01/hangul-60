@@ -10,6 +10,10 @@
   pointer-events: none;
 }
 
+@media (min-width: 768px) {
+  .mobile-dock { display: none; }
+}
+
 .mobile-dock__inner {
   pointer-events: auto;
   position: relative;
