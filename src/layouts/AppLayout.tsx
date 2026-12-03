@@ -1,5 +1,5 @@
 import { type CSSProperties } from 'react';
-import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, Languages, LogOut, RefreshCw, Sparkles, Target, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
@@ -110,11 +110,17 @@ export default function AppLayout() {
       <nav className="mobile-dock md:hidden" aria-label="Primary">
         <div className="mobile-dock__inner">
           <span className="mobile-dock__pill" style={dockStyle} aria-hidden="true" />
-          {MOBILE_NAV.map(({ to, label, icon: Icon }) => (
-            <NavLink key={to} to={to} className="mobile-dock__link" aria-label={label}>
+          {MOBILE_NAV.map(({ to, label, icon: Icon }, i) => (
+            <Link
+              key={to}
+              to={to}
+              className="mobile-dock__link"
+              aria-label={label}
+              aria-current={mobileActive === i ? 'page' : undefined}
+            >
               <Icon size={21} strokeWidth={2} aria-hidden="true" />
               <span className="truncate">{label}</span>
-            </NavLink>
+            </Link>
           ))}
         </div>
       </nav>
