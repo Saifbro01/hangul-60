@@ -1,8 +1,9 @@
-import { useState, type FormEvent } from 'react';
+import { useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import { Eye, EyeOff, Loader2, MailCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
-import { Button, Card, useToast } from '../components/ui';
+import { useToast } from '../components/ui';
+import '../styles/auth.css';
 
 // login: email + password.
 // signup: email + password. With email confirmation off, the student is signed in at once.
@@ -10,12 +11,54 @@ import { Button, Card, useToast } from '../components/ui';
 // reset: the new-password form, opened from the link in the reset email.
 type Mode = 'login' | 'signup' | 'forgot' | 'reset';
 
-const COPY: Record<Mode, { title: string; submit: string }> = {
-  login: { title: 'Welcome back', submit: 'Log in' },
-  signup: { title: 'Create your account', submit: 'Sign up' },
-  forgot: { title: 'Reset your password', submit: 'Send reset link' },
-  reset: { title: 'Choose a new password', submit: 'Save password' },
+const COPY: Record<Mode, { title: string; korean: string; sub: string; submit: string }> = {
+  login: {
+    title: 'Welcome back',
+    korean: '환영합니다',
+    sub: 'Log in to continue your 60-day Korean journey.',
+    submit: 'Log in',
+  },
+  signup: {
+    title: 'Create your account',
+    korean: '회원가입',
+    sub: 'Create a free account to keep your progress safe across devices.',
+    submit: 'Sign up',
+  },
+  forgot: {
+    title: 'Reset your password',
+    korean: '비밀번호 찾기',
+    sub: 'Enter your email and we will send you a link to choose a new password.',
+    submit: 'Send reset link',
+  },
+  reset: {
+    title: 'Choose a new password',
+    korean: '새 비밀번호',
+    sub: 'Pick a new password with at least 8 characters.',
+    submit: 'Save password',
+  },
 };
+
+// Decorative Hangul characters that float behind the card. Purely visual, hidden from screen readers.
+const GLYPHS = [
+  { ch: '한', x: '6%', y: '12%', size: '4.5rem', dur: '17s', delay: '-2s', rot: '-10deg' },
+  { ch: '글', x: '82%', y: '8%', size: '3.5rem', dur: '21s', delay: '-9s', rot: '8deg' },
+  { ch: '안', x: '14%', y: '70%', size: '3rem', dur: '19s', delay: '-5s', rot: '6deg' },
+  { ch: '녕', x: '86%', y: '64%', size: '5rem', dur: '23s', delay: '-12s', rot: '-6deg' },
+  { ch: '사', x: '50%', y: '86%', size: '2.75rem', dur: '18s', delay: '-7s', rot: '4deg' },
+  { ch: '랑', x: '72%', y: '34%', size: '2.5rem', dur: '20s', delay: '-14s', rot: '-12deg' },
+] as const;
+
+// Turns the common Supabase error messages into plain sentences. Anything else is shown as it is.
+function friendlyError(message: string): string {
+  const m = message.toLowerCase();
+  if (m.includes('invalid login credentials')) return 'Email or password is not right. Please check and try again.';
+  if (m.includes('email not confirmed')) return 'Please open the verification link sent to your email first, then log in.';
+  if (m.includes('already registered') || m.includes('already been registered')) {
+    return 'An account with this email already exists. Try logging in instead.';
+  }
+  if (m.includes('rate limit') || m.includes('too many')) return 'Too many attempts. Please wait a minute and try again.';
+  return message;
+}
 
 export default function AuthPage({ mode }: { mode: Mode }) {
   const auth = useAuth();
@@ -24,11 +67,14 @@ export default function AuthPage({ mode }: { mode: Mode }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [name, setName] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sentTo, setSentTo] = useState<string | null>(null);
 
   if (auth.user && mode !== 'reset' && !sentTo) return <Navigate to="/dashboard" replace />;
+
+  const fail = (message: string) => setError(friendlyError(message));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -40,7 +86,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       const err = await auth.signIn(mail, password);
       setBusy(false);
       if (err) {
-        setError(err);
+        fail(err);
         return;
       }
       show('Welcome back!', 'success');
@@ -57,7 +103,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       const res = await auth.signUp(mail, password, name.trim());
       setBusy(false);
       if (res.error) {
-        setError(res.error);
+        fail(res.error);
         return;
       }
       if (res.signedIn) {
@@ -75,7 +121,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       const err = await auth.sendReset(mail);
       setBusy(false);
       if (err) {
-        setError(err);
+        fail(err);
         return;
       }
       setSentTo(mail);
@@ -91,126 +137,225 @@ export default function AuthPage({ mode }: { mode: Mode }) {
     const err = await auth.setNewPassword(password);
     setBusy(false);
     if (err) {
-      setError(err);
+      fail(err);
       return;
     }
     show('Your password has been updated.', 'success');
     navigate('/dashboard', { replace: true });
   };
 
+  const copy = COPY[mode];
+
   return (
-    <div className="grid min-h-dvh place-items-center bg-ink px-4 py-10">
-      <div className="page-in w-full max-w-md">
-        <Link to="/" className="mb-8 flex items-center justify-center gap-2 font-extrabold">
-          <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-accent to-electric">
-            <Sparkles size={18} />
+    <div className="auth-stage">
+      {/* Background: glows, particles and floating Hangul. All decorative. */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="auth-blob auth-blob-a" />
+        <div className="auth-blob auth-blob-b" />
+        <div className="auth-blob auth-blob-c" />
+        <div className="auth-particles" />
+        {GLYPHS.map((g) => (
+          <span
+            key={g.ch}
+            className="auth-glyph"
+            style={
+              {
+                '--x': g.x,
+                '--y': g.y,
+                '--size': g.size,
+                '--dur': g.dur,
+                '--delay': g.delay,
+                '--rot': g.rot,
+              } as CSSProperties
+            }
+          >
+            {g.ch}
           </span>
-          HANGUL 60
-        </Link>
-
-        <Card>
-          {!auth.configured && (
-            <div className="mb-5 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
-              <p className="font-semibold">Cloud accounts are not connected yet.</p>
-              <p className="mt-1 text-amber-200/80">
-                Add your Supabase keys as described in the README. Until then you can study as a guest; progress is saved
-                on this device.
-              </p>
-              <Link to="/dashboard" className="mt-3 inline-block font-semibold text-white underline">
-                Continue as guest
-              </Link>
-            </div>
-          )}
-
-          {sentTo ? (
-            <div className="space-y-3 text-center">
-              <h1 className="text-xl font-bold">Check your email</h1>
-              <p className="text-sm text-slate-400">
-                {mode === 'forgot'
-                  ? `We sent a password reset link to ${sentTo}. Open it on this device to choose a new password.`
-                  : `We sent a verification link to ${sentTo}. Open it to activate your account, then log in.`}
-              </p>
-              <Link to="/login" className="inline-block text-sm text-electric hover:underline">
-                Back to log in
-              </Link>
-            </div>
-          ) : (
-            <form onSubmit={submit} className="space-y-4" noValidate>
-              <h1 className="text-xl font-bold">{COPY[mode].title}</h1>
-
-              {mode === 'signup' && <Field label="Full name" value={name} onChange={setName} autoComplete="name" />}
-              {(mode === 'login' || mode === 'signup' || mode === 'forgot') && (
-                <Field label="Email" type="email" value={email} onChange={setEmail} autoComplete="email" required />
-              )}
-              {(mode === 'login' || mode === 'signup' || mode === 'reset') && (
-                <Field
-                  label={mode === 'reset' ? 'New password' : 'Password'}
-                  type="password"
-                  value={password}
-                  onChange={setPassword}
-                  autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                  required
-                  hint={mode === 'signup' || mode === 'reset' ? 'At least 8 characters.' : undefined}
-                />
-              )}
-
-              {error && (
-                <p role="alert" className="rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-300">
-                  {error}
-                </p>
-              )}
-
-              <Button type="submit" className="w-full" disabled={busy || !auth.configured}>
-                {busy ? 'Please wait…' : COPY[mode].submit}
-              </Button>
-
-              <div className="flex flex-wrap justify-between gap-2 text-xs text-slate-400">
-                {mode === 'login' && (
-                  <>
-                    <Link to="/forgot" className="hover:text-white">Forgot password?</Link>
-                    <Link to="/signup" className="hover:text-white">Create account</Link>
-                  </>
-                )}
-                {mode === 'signup' && <Link to="/login" className="hover:text-white">I already have an account</Link>}
-                {mode === 'forgot' && <Link to="/login" className="hover:text-white">Back to log in</Link>}
-              </div>
-            </form>
-          )}
-        </Card>
+        ))}
       </div>
+
+      <main className="relative z-10 grid min-h-dvh place-items-center px-4 py-10 sm:py-14">
+        <div className="w-full max-w-md">
+          <Link to="/" className="mb-7 flex items-center justify-center gap-2.5 font-extrabold tracking-tight">
+            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-accent to-electric shadow-[0_8px_24px_rgba(124,58,237,0.45)]">
+              <Sparkles size={18} aria-hidden="true" />
+            </span>
+            <span className="text-xl text-gradient">HANGUL 60</span>
+          </Link>
+
+          <div className="auth-card auth-card-in rounded-3xl p-6 sm:p-8">
+            {!auth.configured && (
+              <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
+                <p className="font-semibold">Cloud accounts are not connected yet.</p>
+                <p className="mt-1 text-amber-200/80">
+                  Add your Supabase keys as described in the README. Until then you can study as a guest; progress is saved
+                  on this device.
+                </p>
+                <Link to="/dashboard" className="auth-link mt-3 inline-block font-semibold underline">
+                  Continue as guest
+                </Link>
+              </div>
+            )}
+
+            {sentTo ? (
+              <div className="auth-switch space-y-4 text-center">
+                <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-accent/30 to-electric/30 text-white">
+                  <MailCheck size={26} aria-hidden="true" />
+                </div>
+                <h1 className="text-2xl font-extrabold">Check your email</h1>
+                <p className="text-sm leading-relaxed text-slate-400">
+                  {mode === 'forgot'
+                    ? `We sent a password reset link to ${sentTo}. Open it on this device to choose a new password.`
+                    : `We sent a verification link to ${sentTo}. Open it to activate your account, then log in.`}
+                </p>
+                <Link to="/login" className="auth-link inline-block text-sm font-semibold hover:underline">
+                  Back to log in
+                </Link>
+              </div>
+            ) : (
+              <form key={mode} onSubmit={submit} className="auth-switch space-y-5" noValidate>
+                <header className="space-y-1.5">
+                  <p className="korean text-sm font-bold text-accent">{copy.korean}</p>
+                  <h1 className="text-2xl font-extrabold tracking-tight">{copy.title}</h1>
+                  <p className="text-sm leading-relaxed text-slate-400">{copy.sub}</p>
+                </header>
+
+                {mode === 'signup' && (
+                  <Field id="auth-name" label="Full name" value={name} onChange={setName} autoComplete="name" />
+                )}
+
+                {(mode === 'login' || mode === 'signup' || mode === 'forgot') && (
+                  <Field
+                    id="auth-email"
+                    label="Email"
+                    type="email"
+                    value={email}
+                    onChange={setEmail}
+                    autoComplete="email"
+                    inputMode="email"
+                    required
+                  />
+                )}
+
+                {(mode === 'login' || mode === 'signup' || mode === 'reset') && (
+                  <Field
+                    id="auth-password"
+                    label={mode === 'reset' ? 'New password' : 'Password'}
+                    type={showPassword ? 'text' : 'password'}
+                    value={password}
+                    onChange={setPassword}
+                    autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+                    required
+                    hint={mode === 'signup' || mode === 'reset' ? 'At least 8 characters.' : undefined}
+                    trailing={
+                      <button
+                        type="button"
+                        onClick={() => setShowPassword((s) => !s)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-pressed={showPassword}
+                        className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition hover:bg-white/5 hover:text-white"
+                      >
+                        {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
+                      </button>
+                    }
+                  />
+                )}
+
+                {mode === 'login' && (
+                  <div className="-mt-2 text-right text-xs">
+                    <Link to="/forgot" className="auth-link hover:underline">
+                      Forgot password?
+                    </Link>
+                  </div>
+                )}
+
+                {error && (
+                  <p
+                    role="alert"
+                    className="rounded-xl border border-red-500/25 bg-red-500/10 px-4 py-3 text-sm leading-relaxed text-red-200"
+                  >
+                    {error}
+                  </p>
+                )}
+
+                <button type="submit" className="auth-btn" disabled={busy || !auth.configured}>
+                  {busy && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
+                  {busy ? 'Please wait…' : copy.submit}
+                </button>
+
+                <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 pt-1 text-sm text-slate-400">
+                  {mode === 'login' && (
+                    <>
+                      <span>New here?</span>
+                      <Link to="/signup" className="auth-link font-semibold hover:underline">
+                        Create account
+                      </Link>
+                    </>
+                  )}
+                  {mode === 'signup' && (
+                    <Link to="/login" className="auth-link font-semibold hover:underline">
+                      I already have an account
+                    </Link>
+                  )}
+                  {mode === 'forgot' && (
+                    <Link to="/login" className="auth-link font-semibold hover:underline">
+                      Back to log in
+                    </Link>
+                  )}
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </main>
     </div>
   );
 }
 
 function Field({
+  id,
   label,
   value,
   onChange,
   type = 'text',
   autoComplete,
+  inputMode,
   required,
   hint,
+  trailing,
 }: {
+  id: string;
   label: string;
   value: string;
   onChange: (v: string) => void;
   type?: string;
   autoComplete?: string;
+  inputMode?: 'email' | 'text';
   required?: boolean;
   hint?: string;
+  trailing?: ReactNode;
 }) {
   return (
-    <label className="block text-sm">
-      <span className="text-slate-300">{label}</span>
-      <input
-        className="mt-1.5 w-full rounded-xl border border-white/10 bg-ink px-4 py-2.5 text-slate-100 outline-none focus:border-accent focus:ring-2 focus:ring-accent/40"
-        type={type}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        autoComplete={autoComplete}
-        required={required}
-      />
-      {hint && <span className="mt-1 block text-xs text-slate-500">{hint}</span>}
-    </label>
+    <div>
+      <label htmlFor={id} className="block text-sm font-medium text-slate-300">
+        {label}
+      </label>
+      <div className="relative mt-2">
+        <input
+          id={id}
+          className={`auth-input ${trailing ? 'pr-14' : ''}`}
+          type={type}
+          value={value}
+          onChange={(e) => onChange(e.target.value)}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
+          required={required}
+          spellCheck={false}
+          autoCapitalize="none"
+        />
+        {trailing}
+      </div>
+      {hint && <p className="mt-1.5 text-xs text-slate-500">{hint}</p>}
+    </div>
   );
 }
