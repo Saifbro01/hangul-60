@@ -15,6 +15,7 @@ import TranslatorPage from './pages/TranslatorPage';
 import SurvivalPage from './pages/SurvivalPage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
+import PracticePage from './pages/PracticePage';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -68,6 +69,7 @@ export default function App() {
         >
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/lessons" element={<LessonsPage />} />
+          <Route path="/practice" element={<PracticePage />} />
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/profile" element={<ProfilePage />} />
