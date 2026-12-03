@@ -1,9 +1,11 @@
+import { type CSSProperties } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, Languages, LogOut, RefreshCw, Sparkles, User, Wifi, WifiOff } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, Languages, LogOut, RefreshCw, Sparkles, Target, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
+import '../styles/mobile-nav.css';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: Home },
@@ -14,6 +16,15 @@ const NAV = [
   { to: '/profile', label: 'Profile', icon: User },
 ];
 const DESKTOP_NAV = [...NAV.slice(0, 2), { to: '/reading', label: 'Reading', icon: BookOpenCheck }, { to: '/typing', label: 'Typing', icon: Keyboard }, ...NAV.slice(2)];
+
+/** Five primary mobile tabs. Extra practice routes stay reachable through /practice and in-page links. */
+const MOBILE_NAV = [
+  { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
+  { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/revision'] },
+  { to: '/translate', label: 'Translate', icon: Languages, match: ['/translate'] },
+  { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
+];
 
 function SyncBadge() {
   const { sync } = useProgress();
@@ -56,6 +67,13 @@ export default function AppLayout() {
 
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
 
+  const path = location.pathname;
+  const mobileActive = MOBILE_NAV.findIndex(({ match }) => match.some((base) => path === base || path.startsWith(base + '/')));
+  const dockStyle = {
+    '--dock-index': mobileActive < 0 ? 0 : mobileActive,
+    '--dock-opacity': mobileActive < 0 ? 0 : 1,
+  } as CSSProperties;
+
   return (
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
@@ -79,7 +97,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main className="relative z-10 pb-24 md:ml-64 md:pb-10">
+      <main className="relative z-10 pb-[calc(env(safe-area-inset-bottom)+7.5rem)] md:ml-64 md:pb-10">
         <div className="mx-auto max-w-5xl px-4 py-6 md:px-8 md:py-10">
           <div className="mb-4 flex items-center justify-between md:hidden">
             <NavLink to="/" className="text-base font-extrabold">HANGUL 60</NavLink>
@@ -89,12 +107,16 @@ export default function AppLayout() {
         </div>
       </main>
 
-      <nav aria-label="Main" className="glass-strong fixed inset-x-0 bottom-0 z-50 grid grid-cols-6 rounded-none border-x-0 border-b-0 px-1.5 pb-[calc(env(safe-area-inset-bottom)+0.25rem)] pt-2 backdrop-blur-2xl md:hidden">
-        {NAV.map(({ to, label, icon: Icon }) => (
-          <NavLink key={to} to={to} className={({ isActive }) => `relative flex min-w-0 flex-col items-center gap-1 rounded-lg px-0.5 py-1.5 text-[9px] font-medium leading-tight transition-all duration-200 ${isActive ? 'text-white before:absolute before:-top-2 before:h-0.5 before:w-8 before:rounded-full before:bg-violet-300' : 'text-slate-500 hover:text-slate-200'}`}>
-            <Icon size={18} /> <span className="truncate">{label}</span>
-          </NavLink>
-        ))}
+      <nav className="mobile-dock md:hidden" aria-label="Primary">
+        <div className="mobile-dock__inner">
+          <span className="mobile-dock__pill" style={dockStyle} aria-hidden="true" />
+          {MOBILE_NAV.map(({ to, label, icon: Icon }) => (
+            <NavLink key={to} to={to} className="mobile-dock__link" aria-label={label}>
+              <Icon size={21} strokeWidth={2} aria-hidden="true" />
+              <span className="truncate">{label}</span>
+            </NavLink>
+          ))}
+        </div>
       </nav>
     </div>
   );
