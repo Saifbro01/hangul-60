@@ -128,7 +128,7 @@ export default function RevisionPage() {
               <h2 className="text-lg font-bold text-white">Today&apos;s plan</h2>
               <p className="mt-1 text-sm text-slate-400">
                 {due > 0
-                  ? `${due} card${due === 1 ? '' : 's'} are due. A short session keeps the schedule on track.`
+                  ? `${due} card${due === 1 ? ' is' : 's are'} due. A short session keeps the schedule on track.`
                   : 'Nothing is overdue. A quick mixed session still strengthens memory.'}
               </p>
             </div>
