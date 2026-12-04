@@ -212,7 +212,7 @@ export function ExercisePlayer({
         )}
 
         {(current.type === 'mcq' || current.type === 'translation' || current.type === 'listening') && (
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {current.options.map((option, optionIndex) => {
               const isSelected = selected === optionIndex;
               const isAnswer = checked && optionIndex === current.answer;
@@ -256,7 +256,7 @@ export function ExercisePlayer({
                 </span>
               ))}
             </p>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {current.options.map((option, optionIndex) => {
                 const isSelected = selected === optionIndex;
                 const isAnswer = checked && optionIndex === current.answer;
