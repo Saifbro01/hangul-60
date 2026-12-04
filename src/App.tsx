@@ -15,6 +15,8 @@ import SurvivalPage from './pages/SurvivalPage';
 import LearnPathPage from './pages/LearnPathPage';
 import LessonEnginePage from './pages/LessonEnginePage';
 import CheckpointPage from './pages/CheckpointPage';
+import MistakesPage from './pages/MistakesPage';
+import ChallengePage from './pages/ChallengePage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
@@ -77,6 +79,8 @@ export default function App() {
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
+          <Route path="/mistakes" element={<MistakesPage />} />
+          <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
