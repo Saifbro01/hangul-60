@@ -1,11 +1,12 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
-import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types';
+import type { LessonProgress, ProgressState, QuizAttempt, ReviewRating, Vocab } from '../types';
 import { useAuth } from './AuthContext';
 import { useToast } from '../components/ui';
 import { supabase } from '../lib/supabase';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
+import { emptyReviewCard, scheduleReview } from '../engine/revision';
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -16,6 +17,9 @@ interface ProgressValue {
   setFlag: (day: number, flag: 'reading' | 'listening' | 'speaking') => void;
   recordQuiz: (day: number, score: number, total: number, wrong: string[]) => void;
   recordFinal: (score: number, total: number, wrong: string[]) => void;
+  recordReview: (korean: string, rating: ReviewRating) => void;
+  recordSkills: (results: { type: string; correct: boolean }[]) => void;
+  recordChallenge: (score: number, total: number) => void;
   toggleBookmark: (vocab: Vocab) => void;
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
@@ -228,8 +232,52 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       });
     },
 
-    recordFinal(score, total, wrong) {
-      // Final exam attempts use the id prefix "final-" and are stored against day 60.
+    recordReview(korean, rating) {
+      update((s) => {
+        const card = s.reviews?.[korean] ?? emptyReviewCard(korean);
+        const next = scheduleReview(card, rating);
+        return bumpDaily(
+          { ...s, reviews: { ...(s.reviews ?? {}), [korean]: next } },
+          { xp: rating === 'again' ? 1 : 2 },
+        );
+      });
+    },
+
+    recordSkills(results) {
+      if (!results.length) return;
+      update((s) => {
+        const skills = { ...(s.skills ?? {}) };
+        for (const result of results) {
+          const current = skills[result.type] ?? { correct: 0, total: 0 };
+          skills[result.type] = {
+            correct: current.correct + (result.correct ? 1 : 0),
+            total: current.total + 1,
+          };
+        }
+        return { ...s, skills };
+      });
+    },
+
+    recordChallenge(score, total) {
+      update((s) => {
+        const date = localDateKey();
+        const previous = s.challenges?.[date];
+        if (previous && previous.score >= score) return s;
+        const xp = previous ? Math.max(0, score - previous.score) * 2 : score * 2 + 10;
+        return bumpDaily(
+          {
+            ...s,
+            challenges: {
+              ...(s.challenges ?? {}),
+              [date]: { date, score, total, completedAt: new Date().toISOString() },
+            },
+          },
+          { xp },
+        );
+      });
+    },
+
+    recordFinal(score, total, wrong) {      // Final exam attempts use the id prefix "final-" and are stored against day 60.
       // They do not change the Day 60 daily test score.
       update((s) => {
         const attempt: QuizAttempt = {
