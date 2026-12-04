@@ -1,6 +1,6 @@
 import { type CSSProperties } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, Languages, LogOut, RefreshCw, Sparkles, Target, User, Wifi, WifiOff } from 'lucide-react';
+import { BookOpen, BookOpenCheck, Bookmark, Compass, Flame, Home, Keyboard, LogOut, RefreshCw, Route, Sparkles, Target, User, Wifi, WifiOff } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useToast } from '../components/ui';
@@ -9,20 +9,20 @@ import '../styles/mobile-nav.css';
 
 const NAV = [
   { to: '/dashboard', label: 'Dashboard', icon: Home },
+  { to: '/path', label: 'Path', icon: Route },
   { to: '/lessons', label: 'Lessons', icon: BookOpen },
   { to: '/survival', label: 'Survival', icon: Compass },
   { to: '/revision', label: 'Revision', icon: Bookmark },
-  { to: '/translate', label: 'Translate', icon: Languages },
   { to: '/profile', label: 'Profile', icon: User },
 ];
-const DESKTOP_NAV = [...NAV.slice(0, 2), { to: '/reading', label: 'Reading', icon: BookOpenCheck }, { to: '/typing', label: 'Typing', icon: Keyboard }, ...NAV.slice(2)];
+const DESKTOP_NAV = [...NAV.slice(0, 3), { to: '/reading', label: 'Reading', icon: BookOpenCheck }, { to: '/typing', label: 'Typing', icon: Keyboard }, ...NAV.slice(3)];
 
 /** Five primary mobile tabs. Extra practice routes stay reachable through /practice and in-page links. */
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
-  { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/revision'] },
-  { to: '/translate', label: 'Translate', icon: Languages, match: ['/translate'] },
+  { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing'] },
+  { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];
 
