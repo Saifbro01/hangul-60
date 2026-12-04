@@ -185,7 +185,7 @@ export default function LessonEnginePage() {
 
           <Card className="space-y-3">
             <h2 className="text-lg font-bold text-white">Vocabulary</h2>
-            <div className="grid gap-2 sm:grid-cols-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {lesson.vocabulary.map((word) => (
                 <div key={word.korean} className="rounded-xl border border-white/10 bg-white/[.025] p-3">
                   <div className="flex items-start justify-between gap-2">
