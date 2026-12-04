@@ -1,8 +1,21 @@
 // Supabase sync for progress. Every query is filtered by the logged-in user's id,
 // and RLS on the server enforces the same rule.
 import { supabase } from '../lib/supabase';
-import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types';
+import type { ChallengeRecord, LessonProgress, ProgressState, QuizAttempt, ReviewCard, SkillStat, Vocab } from '../types';
 import { emptyState, withCompletion } from '../utils/progressState';
+
+/** Smart-revision tables are optional until migration 0010 is applied. */
+let smartSyncSupported: boolean | null = null;
+
+function isMissingTable(error: unknown): boolean {
+  if (!error || typeof error !== 'object') return false;
+  const candidate = error as { code?: string; message?: string; details?: string };
+  return (
+    candidate.code === '42P01' ||
+    candidate.code === 'PGRST205' ||
+    /does not exist|schema cache/i.test(`${candidate.message ?? ''} ${candidate.details ?? ''}`)
+  );
+}
 
 function db() {
   if (!supabase) throw new Error('Cloud sync is not configured.');
@@ -64,15 +77,72 @@ export async function pullRemote(userId: string): Promise<ProgressState> {
     };
   }
 
+  // Optional smart-revision data. Missing tables mean migration 0010 has not been applied yet.
+  if (smartSyncSupported !== false) {
+    try {
+      const [reviews, skills, challenges] = await Promise.all([
+        client.from('review_cards').select('*').eq('user_id', userId),
+        client.from('skill_stats').select('*').eq('user_id', userId),
+        client.from('daily_challenges').select('*').eq('user_id', userId),
+      ]);
+      const error = reviews.error ?? skills.error ?? challenges.error;
+      if (error) throw error;
+      smartSyncSupported = true;
+
+      const reviewMap: Record<string, ReviewCard> = { ...(state.reviews ?? {}) };
+      for (const row of (reviews.data ?? []) as any[]) {
+        reviewMap[row.korean_word] = {
+          korean: row.korean_word,
+          due: String(row.due_date).slice(0, 10),
+          interval: Number(row.interval_days) || 0,
+          ease: Number(row.ease) || 2.5,
+          reps: Number(row.reps) || 0,
+          lapses: Number(row.lapses) || 0,
+          lastReviewed: row.last_reviewed ?? null,
+        };
+      }
+      state.reviews = reviewMap;
+
+      const skillMap: Record<string, SkillStat> = { ...(state.skills ?? {}) };
+      for (const row of (skills.data ?? []) as any[]) {
+        skillMap[row.skill] = { correct: Number(row.correct) || 0, total: Number(row.total) || 0 };
+      }
+      state.skills = skillMap;
+
+      const challengeMap: Record<string, ChallengeRecord> = { ...(state.challenges ?? {}) };
+      for (const row of (challenges.data ?? []) as any[]) {
+        const date = String(row.challenge_date).slice(0, 10);
+        challengeMap[date] = {
+          date,
+          score: Number(row.score) || 0,
+          total: Number(row.total) || 0,
+          completedAt: row.completed_at ?? new Date().toISOString(),
+        };
+      }
+      state.challenges = challengeMap;
+    } catch (error) {
+      if (isMissingTable(error)) smartSyncSupported = false;
+    }
+  }
+
   return state;
 }
 
 /** Deletes all of this student's progress rows. RLS also restricts this to the caller's own rows. */
 export async function deleteRemoteProgress(userId: string): Promise<void> {
   const client = db();
-  for (const table of ['user_progress', 'quiz_attempts', 'vocabulary_bookmarks', 'speaking_attempts', 'daily_activity']) {
+  for (const table of [
+    'user_progress',
+    'quiz_attempts',
+    'vocabulary_bookmarks',
+    'speaking_attempts',
+    'daily_activity',
+    'review_cards',
+    'skill_stats',
+    'daily_challenges',
+  ]) {
     const { error } = await client.from(table).delete().eq('user_id', userId);
-    if (error) throw error;
+    if (error && !isMissingTable(error)) throw error;
   }
 }
 
@@ -148,5 +218,68 @@ export async function pushChanges(userId: string, prev: ProgressState, next: Pro
   if (dailyRows.length) {
     const { error } = await client.from('daily_activity').upsert(dailyRows, { onConflict: 'user_id,activity_date' });
     if (error) throw error;
+  }
+
+  // 5. Optional smart-revision rows (requires migration 0010).
+  if (smartSyncSupported !== false) {
+    try {
+      const prevReviews = prev.reviews ?? {};
+      const nextReviews = next.reviews ?? {};
+      const reviewRows = Object.entries(nextReviews)
+        .filter(([korean, card]) => JSON.stringify(prevReviews[korean] ?? null) !== JSON.stringify(card))
+        .map(([korean, card]: [string, ReviewCard]) => ({
+          user_id: userId,
+          korean_word: korean,
+          due_date: card.due,
+          interval_days: card.interval,
+          ease: card.ease,
+          reps: card.reps,
+          lapses: card.lapses,
+          last_reviewed: card.lastReviewed,
+          updated_at: now,
+        }));
+
+      const prevSkills = prev.skills ?? {};
+      const nextSkills = next.skills ?? {};
+      const skillRows = Object.entries(nextSkills)
+        .filter(([type, stat]) => JSON.stringify(prevSkills[type] ?? null) !== JSON.stringify(stat))
+        .map(([type, stat]: [string, SkillStat]) => ({
+          user_id: userId,
+          skill: type,
+          correct: stat.correct,
+          total: stat.total,
+          updated_at: now,
+        }));
+
+      const prevChallenges = prev.challenges ?? {};
+      const nextChallenges = next.challenges ?? {};
+      const challengeRows = Object.entries(nextChallenges)
+        .filter(([date, record]) => JSON.stringify(prevChallenges[date] ?? null) !== JSON.stringify(record))
+        .map(([date, record]: [string, ChallengeRecord]) => ({
+          user_id: userId,
+          challenge_date: date,
+          score: record.score,
+          total: record.total,
+          completed_at: record.completedAt,
+          updated_at: now,
+        }));
+
+      if (reviewRows.length) {
+        const { error } = await client.from('review_cards').upsert(reviewRows, { onConflict: 'user_id,korean_word' });
+        if (error) throw error;
+      }
+      if (skillRows.length) {
+        const { error } = await client.from('skill_stats').upsert(skillRows, { onConflict: 'user_id,skill' });
+        if (error) throw error;
+      }
+      if (challengeRows.length) {
+        const { error } = await client.from('daily_challenges').upsert(challengeRows, { onConflict: 'user_id,challenge_date' });
+        if (error) throw error;
+      }
+      if (reviewRows.length || skillRows.length || challengeRows.length) smartSyncSupported = true;
+    } catch (error) {
+      if (isMissingTable(error)) smartSyncSupported = false;
+      else throw error;
+    }
   }
 }
