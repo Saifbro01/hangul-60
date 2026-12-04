@@ -36,7 +36,7 @@ export default function LessonEnginePage() {
   const { day } = useParams();
   const dayNum = Number(day);
   const lesson = getEngineLesson(dayNum);
-  const { state, setFlag, recordQuiz } = useProgress();
+  const { state, setFlag, recordQuiz, recordSkills } = useProgress();
   const { show } = useToast();
   const [tab, setTab] = useState<Tab>('learn');
   const [result, setResult] = useState<SessionResult | null>(null);
@@ -68,6 +68,7 @@ export default function LessonEnginePage() {
   const finish = (session: SessionResult) => {
     setResult(session);
     recordQuiz(lesson.day, session.score, session.total, session.wrong);
+    recordSkills(session.results);
     const pct = session.total > 0 ? Math.round((session.score / session.total) * 100) : 0;
     show(pct >= PASS_PERCENT ? `Practice passed: ${pct}%` : `Score ${pct}%. Review and try again.`, pct >= PASS_PERCENT ? 'success' : 'info');
   };
