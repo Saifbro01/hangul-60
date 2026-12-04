@@ -1,4 +1,4 @@
-import type { LessonProgress, ProgressState, QuizAttempt, Vocab } from '../types';
+import type { LessonProgress, ProgressState, QuizAttempt, ReviewCard, Vocab } from '../types';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { LESSONS, PASS_PERCENT } from '../data/lessons';
 
@@ -9,7 +9,18 @@ export function emptyLesson(): LessonProgress {
 }
 
 export function emptyState(): ProgressState {
-  return { version: 1, lessons: {}, attempts: [], bookmarks: [], daily: {}, loginDays: [], lastLessonDay: null };
+  return {
+    version: 1,
+    lessons: {},
+    attempts: [],
+    bookmarks: [],
+    daily: {},
+    loginDays: [],
+    lastLessonDay: null,
+    reviews: {},
+    skills: {},
+    challenges: {},
+  };
 }
 
 export function lessonOf(state: ProgressState, day: number): LessonProgress {
@@ -153,7 +164,41 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     daily,
     loginDays: [...new Set([...(a.loginDays ?? []), ...(b.loginDays ?? [])])].sort(),
     lastLessonDay: a.lastLessonDay ?? b.lastLessonDay,
+    reviews: mergeReviews(a.reviews, b.reviews),
+    skills: mergeSkills(a.skills, b.skills),
+    challenges: mergeChallenges(a.challenges, b.challenges),
   };
+}
+
+function mergeReviews(a: ProgressState['reviews'], b: ProgressState['reviews']): NonNullable<ProgressState['reviews']> {
+  const out: NonNullable<ProgressState['reviews']> = { ...(a ?? {}) };
+  for (const [korean, card] of Object.entries(b ?? {})) {
+    const current = out[korean];
+    if (!current || (card.lastReviewed ?? '') > (current.lastReviewed ?? '')) out[korean] = card;
+  }
+  return out;
+}
+
+function mergeSkills(a: ProgressState['skills'], b: ProgressState['skills']): NonNullable<ProgressState['skills']> {
+  const out: NonNullable<ProgressState['skills']> = { ...(a ?? {}) };
+  for (const [type, stat] of Object.entries(b ?? {})) {
+    const current = out[type];
+    // Keep the more complete tally so accuracy is never inflated by a partial merge.
+    out[type] = !current || stat.total > current.total ? stat : current;
+  }
+  return out;
+}
+
+function mergeChallenges(
+  a: ProgressState['challenges'],
+  b: ProgressState['challenges'],
+): NonNullable<ProgressState['challenges']> {
+  const out: NonNullable<ProgressState['challenges']> = { ...(a ?? {}) };
+  for (const [date, record] of Object.entries(b ?? {})) {
+    const current = out[date];
+    if (!current || record.score > current.score) out[date] = record;
+  }
+  return out;
 }
 
 /** Validates an imported JSON file. Returns a clean state or an error message. */
@@ -227,5 +272,49 @@ export function validateImport(raw: unknown): ProgressState | string {
 
   const loginDays = Array.isArray(r.loginDays) ? [...new Set(r.loginDays.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort() : [];
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay };
+  const reviews: NonNullable<ProgressState['reviews']> = {};
+  if (r.reviews && typeof r.reviews === 'object') {
+    for (const [korean, value] of Object.entries(r.reviews as Record<string, unknown>)) {
+      if (!korean || korean.length > 200) continue;
+      const v = value as Partial<ReviewCard>;
+      if (typeof v.due !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v.due)) continue;
+      reviews[korean] = {
+        korean,
+        due: v.due,
+        interval: Math.max(0, Math.min(3650, Number(v.interval) || 0)),
+        ease: Math.max(1.3, Math.min(3, Number(v.ease) || 2.5)),
+        reps: Math.max(0, Math.min(10000, Number(v.reps) || 0)),
+        lapses: Math.max(0, Math.min(10000, Number(v.lapses) || 0)),
+        lastReviewed: typeof v.lastReviewed === 'string' ? v.lastReviewed : null,
+      };
+    }
+  }
+
+  const skills: NonNullable<ProgressState['skills']> = {};
+  if (r.skills && typeof r.skills === 'object') {
+    for (const [type, value] of Object.entries(r.skills as Record<string, unknown>)) {
+      if (!type || type.length > 40) continue;
+      const v = value as { correct?: unknown; total?: unknown };
+      const total = Math.max(0, Math.min(100000, Number(v.total) || 0));
+      const correct = Math.max(0, Math.min(total, Number(v.correct) || 0));
+      skills[type] = { correct, total };
+    }
+  }
+
+  const challenges: NonNullable<ProgressState['challenges']> = {};
+  if (r.challenges && typeof r.challenges === 'object') {
+    for (const [date, value] of Object.entries(r.challenges as Record<string, unknown>)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const v = value as { score?: unknown; total?: unknown; completedAt?: unknown };
+      const total = Math.max(0, Math.min(1000, Number(v.total) || 0));
+      challenges[date] = {
+        date,
+        score: Math.max(0, Math.min(total, Number(v.score) || 0)),
+        total,
+        completedAt: typeof v.completedAt === 'string' ? v.completedAt : new Date().toISOString(),
+      };
+    }
+  }
+
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges };
 }
