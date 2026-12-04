@@ -9,10 +9,10 @@ import { MODULE7 } from './module7';
 import { MODULE8 } from './module8';
 
 // The 60-day course has 8 modules. Only lessons that are fully written are listed in LESSONS.
-// Days without content are shown as "coming soon" in the app; nothing is faked.
+// Day ranges follow the `module` field on each lesson, which is the source of truth.
 export const MODULES = [
-  { number: 1, title: 'Hangul Mastery', days: [1, 10] as const },
-  { number: 2, title: 'Essential Vocabulary', days: [11, 14] as const },
+  { number: 1, title: 'Hangul Mastery', days: [1, 7] as const },
+  { number: 2, title: 'Essential Vocabulary', days: [8, 14] as const },
   { number: 3, title: 'Grammar Foundation', days: [15, 21] as const },
   { number: 4, title: 'Everyday Communication', days: [22, 28] as const },
   { number: 5, title: 'Verbs and Tenses', days: [29, 35] as const },
