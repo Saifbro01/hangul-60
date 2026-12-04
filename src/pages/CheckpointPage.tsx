@@ -18,7 +18,7 @@ export default function CheckpointPage() {
   const { module: moduleParam } = useParams();
   const moduleNum = Number(moduleParam);
   const unit = getUnit(moduleNum);
-  const { state } = useProgress();
+  const { state, recordSkills } = useProgress();
   const [result, setResult] = useState<SessionResult | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
   const [best, setBest] = useState(() => (unit ? readCheckpointScore(unit.module) : null));
@@ -42,6 +42,7 @@ export default function CheckpointPage() {
 
   const finish = (session: SessionResult) => {
     setResult(session);
+    recordSkills(session.results);
     setBest(saveCheckpointScore(unit.module, session.score, session.total));
   };
 
