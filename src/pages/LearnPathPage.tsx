@@ -47,7 +47,7 @@ function UnitCard({ unit }: { unit: EngineUnit }) {
 
       <ProgressBar value={progress.percent} label={`${progress.done} of ${progress.total} lessons complete`} />
 
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         {unit.lessons.map((lesson) => {
           const lp = state.lessons[String(lesson.day)];
           const done = lp?.completed ?? false;
