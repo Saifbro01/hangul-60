@@ -84,6 +84,33 @@ export interface DailyActivity {
   xp: number;
 }
 
+/** A spaced-repetition card. Dates use the learner's local calendar (YYYY-MM-DD). */
+export interface ReviewCard {
+  korean: string;
+  due: string;
+  interval: number;
+  ease: number;
+  reps: number;
+  lapses: number;
+  lastReviewed: string | null;
+}
+
+export type ReviewRating = 'again' | 'hard' | 'good' | 'easy';
+
+/** Accuracy per exercise type, used by weakness detection. */
+export interface SkillStat {
+  correct: number;
+  total: number;
+}
+
+/** Best result for one day's daily challenge. */
+export interface ChallengeRecord {
+  date: string;
+  score: number;
+  total: number;
+  completedAt: string;
+}
+
 export interface ProgressState {
   version: 1;
   lessons: Record<string, LessonProgress>;
@@ -92,4 +119,8 @@ export interface ProgressState {
   daily: Record<string, DailyActivity>; // keys are local dates YYYY-MM-DD
   loginDays?: string[]; // local dates on which the learner opened the app
   lastLessonDay: number | null;
+  /** Optional smart-revision data. Older saved states simply omit these keys. */
+  reviews?: Record<string, ReviewCard>;
+  skills?: Record<string, SkillStat>;
+  challenges?: Record<string, ChallengeRecord>;
 }
