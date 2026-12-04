@@ -173,7 +173,7 @@ export default function DashboardPage() {
           </p>
           <h2 className="mt-1 text-2xl font-extrabold text-gradient">Smart practice</h2>
           <p className="mt-1 text-sm text-slate-400">
-            {dueToday > 0 ? `${dueToday} review card${dueToday === 1 ? '' : 's'} are due today.` : 'No reviews are overdue — a short session still helps.'}
+            {dueToday > 0 ? `${dueToday} review card${dueToday === 1 ? ' is' : 's are'} due today.` : 'No reviews are overdue — a short session still helps.'}
           </p>
           <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             <Link to="/revision" className="group rounded-2xl border border-emerald-300/20 bg-emerald-400/[.07] p-4 transition hover:bg-emerald-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
