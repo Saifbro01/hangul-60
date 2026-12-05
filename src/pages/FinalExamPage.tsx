@@ -123,7 +123,7 @@ export default function FinalExamPage() {
                         type="button"
                         onClick={() => setPicked((p) => ({ ...p, [q.id]: oi }))}
                         className={`rounded-xl border px-4 py-2.5 text-left text-sm transition ${
-                          selected ? 'border-accent bg-accent/15 text-white' : 'border-white/10 text-slate-300 hover:bg-white/5'
+                          selected ? 'border-accent bg-accent/15 text-[#f3e3bd]' : 'border-white/10 text-slate-300 hover:bg-white/5'
                         }`}
                       >
                         {opt}
