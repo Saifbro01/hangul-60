@@ -1,5 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BookOpenCheck, Brain, Flame, Keyboard, Star, Target, Trophy } from 'lucide-react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpenCheck,
+  Brain,
+  Flame,
+  Keyboard,
+  Lock,
+  Medal,
+  Star,
+  Target,
+  Trophy,
+} from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
@@ -63,157 +76,211 @@ export default function DashboardPage() {
   const challenge = challengeRecord(state, todayKey);
   const weakestSkill = weakSkills(state, 3)[0];
 
+  const now = new Date();
+  const dateLabel = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+
   return (
     <div className="space-y-6">
-      <div>
-        <p className="text-sm text-slate-400">Welcome back</p>
-        <h1 className="text-3xl font-extrabold">{name} <span className="korean text-accent">님</span></h1>
-        <p className="mt-1 text-xs text-slate-500">
-          {sync === 'syncing' ? 'Syncing your progress…' : sync === 'error' ? 'Progress could not sync. It is saved on this device.' : ''}
-        </p>
+      {/* Editorial header */}
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="eyebrow">{dateLabel}</p>
+          <h1 className="mt-2 text-[2.1rem] font-semibold leading-tight text-ivory md:text-[2.6rem]">
+            {greeting}, {name}
+            <span className="korean-display text-accent">님</span>
+          </h1>
+          <p className="mt-2 text-sm text-[#a9a295]">
+            {sync === 'syncing'
+              ? 'Syncing your progress…'
+              : sync === 'error'
+                ? 'Progress could not sync. It is saved on this device.'
+                : 'One quiet hour today keeps the whole path moving.'}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Tag tone="accent">Day {currentDay} of {TOTAL_LESSONS}</Tag>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-300/20 bg-orange-400/[.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-orange-200">
+            <Flame size={12} /> {loginCount} day streak
+          </span>
+        </div>
+      </header>
+
+      {/* Hero: continue learning + course ring */}
+      <Card className="relative overflow-hidden p-0">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-accent/[.12] blur-3xl" aria-hidden="true" />
+        <div className="relative grid gap-8 p-6 md:grid-cols-[1.25fr_auto] md:items-center md:p-9">
+          <div>
+            <p className="eyebrow">
+              {currentModule ? `Module ${String(currentModule.number).padStart(2, '0')} · ${currentModule.title}` : 'The course'}
+            </p>
+            <h2 className="mt-3 text-3xl font-semibold leading-tight text-ivory md:text-[2.4rem]">
+              Day {currentDay}
+              {currentLesson ? <span className="block text-[#cdbfa4]"> {currentLesson.title}</span> : null}
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#a9a295]">
+              Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.
+            </p>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              {currentLesson ? (
+                <Link to={`/lesson/${currentDay}`}>
+                  <Button className="px-6 py-3">
+                    Continue learning <ArrowRight size={16} />
+                  </Button>
+                </Link>
+              ) : (
+                <Tag tone="success">Course complete</Tag>
+              )}
+              <Link to="/path">
+                <Button variant="secondary" className="px-5 py-3">
+                  View the path
+                </Button>
+              </Link>
+            </div>
+
+            <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[#8f897d]">
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-accent" /> Read</span>
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-jade" /> Listen</span>
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#c9a468]" /> Speak</span>
+            </div>
+          </div>
+
+          <ProgressRing percent={percent} done={doneCount} />
+        </div>
+      </Card>
+
+      {/* Stat row */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <Stat icon={Trophy} label="Lessons done" value={`${doneCount}`} suffix={`/ ${TOTAL_LESSONS}`} />
+        <Stat icon={Flame} label="Study streak" value={String(streak)} suffix="days" />
+        <Stat icon={Star} label="Total XP" value={String(xp)} suffix="xp" />
+        <Stat icon={Award} label="Badges" value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
       </div>
 
-      {/* Continue learning */}
-      <Card className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-accent/20 blur-3xl" />
-        <div className="relative flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      {/* Smart practice */}
+      <section>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-wider text-slate-400">
-              {currentModule ? `Module ${currentModule.number} · ${currentModule.title}` : 'Course'}
-            </p>
-            <h2 className="mt-1 text-2xl font-bold">
-              Day {currentDay}{currentLesson ? ` · ${currentLesson.title}` : ''}
-            </h2>
-            <p className="mt-1 text-sm text-slate-400">Reading 20 min · Listening 20 min · Speaking 20 min</p>
+            <p className="eyebrow flex items-center gap-2"><Brain size={12} /> Spaced repetition</p>
+            <h2 className="mt-2 text-2xl font-semibold text-ivory">Smart practice</h2>
           </div>
-          {currentLesson ? (
-            <Link to={`/lesson/${currentDay}`}>
-              <Button className="w-full md:w-auto">
-                Continue learning <ArrowRight size={16} />
-              </Button>
-            </Link>
-          ) : (
-            <Tag tone="success">Course complete</Tag>
-          )}
+          <p className="max-w-md text-xs leading-relaxed text-[#8f897d]">
+            {dueToday > 0
+              ? `${dueToday} review card${dueToday === 1 ? ' is' : 's are'} due today.`
+              : 'No reviews are overdue — a short session still strengthens memory.'}
+          </p>
         </div>
-      </Card>
+        <div className="grid gap-3 sm:grid-cols-3">
+          <PracticeTile
+            to="/revision"
+            icon={Brain}
+            value={String(dueToday)}
+            label="Cards due today"
+            detail="Rate again · hard · good · easy"
+          />
+          <PracticeTile
+            to="/mistakes"
+            icon={Target}
+            value={String(mistakeCount(state))}
+            label="Mistake words"
+            detail="Weak words and skill report"
+          />
+          <PracticeTile
+            to="/challenge"
+            icon={Flame}
+            value={challenge ? `${challenge.score}/${challenge.total}` : 'Open'}
+            label="Daily challenge"
+            detail="Eight mixed questions"
+          />
+        </div>
+        {weakestSkill && (
+          <p className="mt-3 text-xs text-[#8f897d]">
+            Weakest skill:{' '}
+            <span className="font-semibold text-[#e8cfa2]">{weakestSkill.type.replace('-', ' ')}</span> · {weakestSkill.accuracy}% accuracy.{' '}
+            <Link to="/mistakes" className="text-accent hover:underline">
+              See the report →
+            </Link>
+          </p>
+        )}
+      </section>
 
-      {/* Daily login streak */}
-      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-12 h-56 w-56 rounded-full bg-orange-500/15 blur-3xl" />
-        <div className="relative grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
-          <div className="flex items-center gap-4">
-            <div className="grid h-20 w-20 shrink-0 place-items-center rounded-3xl border border-orange-300/20 bg-gradient-to-br from-orange-400/20 to-rose-500/10 shadow-lg shadow-orange-500/10">
-              <Flame size={42} className="text-orange-300" fill="rgba(251,146,60,.18)" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[.2em] text-orange-200/80">Daily login streak</p>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="text-4xl font-black tracking-tight text-gradient tabular-nums md:text-5xl">{loginCount}</span>
-                <span className="text-lg font-semibold text-slate-200">{loginCount === 1 ? 'day' : 'days'}</span>
+      {/* Survival + Practice Lab */}
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Link to="/survival" className="group block rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          <Card hover className="h-full overflow-hidden">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="eyebrow text-orange-200/80">Seoul · Busan · Everyday life</p>
+                <h2 className="mt-2 text-2xl font-semibold text-ivory">Survival Korean</h2>
+                <p className="mt-1 text-sm text-[#a9a295]">বাস্তব জীবনের ৮০টি দরকারি বাক্য অনুশীলন করুন।</p>
               </div>
-              <p className="mt-1 text-sm text-slate-400">
-                {loginCount === 0 ? 'Start your streak today. A little progress every day adds up.' : 'Showing up is a win. Keep your learning momentum alive!'}
-              </p>
+              <span className="grid h-10 w-10 place-items-center rounded-full border border-orange-300/20 bg-orange-400/10 text-orange-200 transition group-hover:translate-x-0.5">
+                <ArrowUpRight size={17} />
+              </span>
             </div>
-          </div>
-          <div className="min-w-0 md:w-64">
-            <div className="mb-3 flex items-center justify-between text-xs text-slate-400">
-              <span>Last 14 days</span>
-              <span>{loginDays.size} active days total</span>
+
+            <div className="mt-5 rounded-2xl border border-orange-300/15 bg-orange-400/[.05] p-4">
+              <p className="text-[9px] font-bold uppercase tracking-[.22em] text-orange-200/80">Today&apos;s phrase</p>
+              <p className="korean-display mt-1.5 text-xl font-semibold text-ivory">{todaySurvivalPhrase.korean}</p>
+              <p className="mt-1 text-sm text-[#ddd6c8]">{todaySurvivalPhrase.bangla}</p>
+              <p className="mt-0.5 text-xs text-[#8f897d]">{todaySurvivalPhrase.english}</p>
             </div>
-            <div className="grid grid-cols-7 gap-2" aria-label="Last 14 days login calendar">
-              {calendarDays.map((day) => (
-                <div key={day} title={day} className={"aspect-square rounded-lg border transition-colors " + (loginDays.has(day) ? "border-orange-300/40 bg-gradient-to-br from-orange-400 to-rose-500 shadow-md shadow-orange-500/20" : "border-white/10 bg-white/[.045]")} />
+
+            <div className="mt-3 space-y-2">
+              {survivalPreview.map((phrase) => (
+                <div key={phrase.korean} className="flex items-center justify-between gap-3 rounded-xl bg-white/[.025] px-3 py-2">
+                  <p className="korean text-sm font-semibold text-[#e9e2d5]">{phrase.korean}</p>
+                  <p className="truncate text-[11px] text-[#8f897d]">{phrase.bangla}</p>
+                </div>
               ))}
             </div>
-            <p className="mt-3 text-xs text-slate-400">
-              {daysToMilestone === 0 ? 'All milestones reached — amazing!' : daysToMilestone + ' more day' + (daysToMilestone === 1 ? '' : 's') + ' to your ' + nextMilestone + '-day milestone.'}
-            </p>
-          </div>
-        </div>
-      </Card>
+          </Card>
+        </Link>
 
-      {/* Survival Korean */}
-      <Link to="/survival" className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-        <Card hover className="glass-strong overflow-hidden border-violet-300/15 transition-colors group-hover:border-violet-300/30">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><p className="text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">Seoul · Busan · Everyday life</p><h2 className="mt-1 text-xl font-extrabold text-gradient">Survival Korean</h2><p className="mt-1 text-sm text-slate-400">বাস্তব জীবনের ৮০টি দরকারি বাক্য অনুশীলন করুন।</p></div>
-            <span className="rounded-xl bg-violet-400/10 px-3 py-2 text-sm font-semibold text-violet-200">Explore <ArrowRight size={15} className="ml-1 inline" /></span>
+        <Card className="h-full overflow-hidden">
+          <div className="flex items-start justify-between gap-3">
+            <div>
+              <p className="eyebrow text-jade/80">Read · Type · Improve</p>
+              <h2 className="mt-2 text-2xl font-semibold text-ivory">Practice Lab</h2>
+              <p className="mt-1 text-sm text-[#a9a295]">দুইটি focused lab-এ Korean reading ও typing দক্ষতা বাড়ান।</p>
+            </div>
           </div>
-          <div className="mt-4 rounded-xl border border-orange-300/15 bg-orange-400/5 p-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-orange-200">Today’s phrase</p>
-            <p className="korean mt-1 text-lg font-bold">{todaySurvivalPhrase.korean}</p>
-            <p className="text-sm text-slate-200">{todaySurvivalPhrase.bangla}</p>
-            <p className="text-xs text-slate-500">{todaySurvivalPhrase.english}</p>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            <Link to="/reading" className="group rounded-2xl border border-jade/20 bg-jade/[.05] p-4 transition hover:bg-jade/[.1]">
+              <div className="flex items-center justify-between">
+                <BookOpenCheck size={23} className="text-jade" />
+                <ArrowRight size={16} className="text-jade transition group-hover:translate-x-1" />
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-ivory">Reading Lab</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#8f897d]">Syllable sprint, vocabulary and six passages.</p>
+            </Link>
+            <Link to="/typing" className="group rounded-2xl border border-accent/20 bg-accent/[.05] p-4 transition hover:bg-accent/[.1]">
+              <div className="flex items-center justify-between">
+                <Keyboard size={23} className="text-accent" />
+                <ArrowRight size={16} className="text-accent transition group-hover:translate-x-1" />
+              </div>
+              <h3 className="mt-3 text-base font-semibold text-ivory">Typing Trainer</h3>
+              <p className="mt-1 text-[11px] leading-relaxed text-[#8f897d]">Korean 2-set keyboard and key sequences.</p>
+            </Link>
           </div>
-          <div className="mt-3 grid gap-2 sm:grid-cols-3">
-            {survivalPreview.map((phrase) => <div key={phrase.korean} className="rounded-xl bg-white/[.035] px-3 py-2"><p className="korean text-sm font-semibold">{phrase.korean}</p><p className="mt-1 line-clamp-1 text-xs text-slate-400">{phrase.bangla}</p></div>)}
+          <div className="mt-4">
+            <ProgressBar value={percent} label="Course progress" />
           </div>
         </Card>
-      </Link>
+      </div>
 
-      {/* Practice Lab */}
-      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-electric/10 blur-3xl" />
-        <div className="relative"><p className="text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">Read · Type · Improve</p><h2 className="mt-1 text-2xl font-extrabold text-gradient">Practice Lab</h2><p className="mt-1 text-sm text-slate-400">দুইটি focused lab-এ Korean reading ও keyboard typing দক্ষতা বাড়ান।</p>
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            <Link to="/reading" className="group w-full rounded-2xl border border-violet-300/20 bg-violet-400/[.08] p-4 transition hover:bg-violet-400/[.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><BookOpenCheck size={25} className="text-violet-200"/><ArrowRight size={17} className="text-violet-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Reading Lab</h3><p className="mt-1 text-xs text-slate-400">Syllable sprint, vocabulary and six reading passages.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-violet-400/20 px-4 py-3 text-sm font-bold text-violet-100">Open Reading Lab</span></Link>
-            <Link to="/typing" className="group w-full rounded-2xl border border-blue-300/20 bg-blue-400/[.07] p-4 transition hover:bg-blue-400/[.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><Keyboard size={25} className="text-blue-200"/><ArrowRight size={17} className="text-blue-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Typing Trainer</h3><p className="mt-1 text-xs text-slate-400">Learn the Korean 2-set keyboard and practise key sequences.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-blue-400/20 px-4 py-3 text-sm font-bold text-blue-100">Open Typing Trainer</span></Link>
-          </div>
-        </div>
-      </Card>
-
-      {/* Smart practice */}
-      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
-        <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-accent/10 blur-3xl" />
-        <div className="relative">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">
-            <Brain size={14} /> Spaced repetition
-          </p>
-          <h2 className="mt-1 text-2xl font-extrabold text-gradient">Smart practice</h2>
-          <p className="mt-1 text-sm text-slate-400">
-            {dueToday > 0 ? `${dueToday} review card${dueToday === 1 ? ' is' : 's are'} due today.` : 'No reviews are overdue — a short session still helps.'}
-          </p>
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <Link to="/revision" className="group rounded-2xl border border-emerald-300/20 bg-emerald-400/[.07] p-4 transition hover:bg-emerald-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <div className="flex items-center justify-between">
-                <Brain size={22} className="text-emerald-200" />
-                <ArrowRight size={16} className="text-emerald-200 transition group-hover:translate-x-1" />
-              </div>
-              <p className="mt-3 text-2xl font-extrabold text-white">{dueToday}</p>
-              <p className="text-xs text-slate-400">Cards due today</p>
-            </Link>
-            <Link to="/mistakes" className="group rounded-2xl border border-amber-300/20 bg-amber-400/[.07] p-4 transition hover:bg-amber-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <div className="flex items-center justify-between">
-                <Target size={22} className="text-amber-200" />
-                <ArrowRight size={16} className="text-amber-200 transition group-hover:translate-x-1" />
-              </div>
-              <p className="mt-3 text-2xl font-extrabold text-white">{mistakeCount(state)}</p>
-              <p className="text-xs text-slate-400">Mistake words</p>
-            </Link>
-            <Link to="/challenge" className="group rounded-2xl border border-orange-300/20 bg-orange-400/[.07] p-4 transition hover:bg-orange-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-              <div className="flex items-center justify-between">
-                <Flame size={22} className="text-orange-200" />
-                <ArrowRight size={16} className="text-orange-200 transition group-hover:translate-x-1" />
-              </div>
-              <p className="mt-3 text-2xl font-extrabold text-white">{challenge ? `${challenge.score}/${challenge.total}` : 'Open'}</p>
-              <p className="text-xs text-slate-400">Daily challenge</p>
-            </Link>
-          </div>
-          {weakestSkill && (
-            <p className="mt-3 text-xs text-slate-400">
-              Weakest skill: <span className="font-semibold text-violet-200">{weakestSkill.type.replace('-', ' ')}</span> · {weakestSkill.accuracy}% accuracy.{' '}
-              <Link to="/mistakes" className="text-electric hover:underline">See the report →</Link>
-            </p>
-          )}
-        </div>
-      </Card>
-
-      {/* Daily 60-minute routine */}
+      {/* Daily routine */}
       <Card>
-        <h2 className="font-bold">Daily 60-minute routine</h2>
-        <div className="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow">The daily hour</p>
+            <h2 className="mt-2 text-xl font-semibold text-ivory">A balanced sixty minutes</h2>
+          </div>
+          <span className="text-[10px] uppercase tracking-[.2em] text-[#8f897d]">Vocabulary · Grammar · Listening · Speaking · Writing · Quiz</span>
+        </div>
+        <div className="mt-4 grid grid-cols-2 gap-2 text-sm md:grid-cols-3">
           {[
             ['Vocabulary', '10 min'],
             ['Grammar', '15 min'],
@@ -222,29 +289,25 @@ export default function DashboardPage() {
             ['Writing', '10 min'],
             ['Daily quiz', '5 min'],
           ].map(([label, mins]) => (
-            <div key={label} className="flex justify-between rounded-lg bg-white/5 px-3 py-2">
-              <span className="text-slate-300">{label}</span>
-              <span className="text-slate-500">{mins}</span>
+            <div key={label} className="flex items-center justify-between rounded-xl border border-white/[.05] bg-white/[.025] px-3.5 py-2.5">
+              <span className="text-[#c9c2b4]">{label}</span>
+              <span className="text-[11px] font-semibold tabular-nums text-[#8f897d]">{mins}</span>
             </div>
           ))}
         </div>
       </Card>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat icon={Trophy} label="Lessons done" value={`${doneCount} / ${TOTAL_LESSONS}`} />
-        <Stat icon={Flame} label="Study streak" value={String(streak)} />
-        <Stat icon={Star} label="Total XP" value={String(xp)} />
-        <Stat icon={Award} label="Badges" value={`${badges.filter((b) => b.unlocked).length} / ${badges.length}`} />
-      </div>
-
-      <Card>
-        <ProgressBar value={percent} label="Course progress" />
-      </Card>
-
       {/* Modules */}
       <section>
-        <h2 className="mb-3 text-lg font-bold">Modules</h2>
+        <div className="mb-3 flex items-end justify-between gap-3">
+          <div>
+            <p className="eyebrow">The arc</p>
+            <h2 className="mt-2 text-2xl font-semibold text-ivory">Modules</h2>
+          </div>
+          <Link to="/path" className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+            Open the path <ArrowUpRight size={14} />
+          </Link>
+        </div>
         <div className="grid gap-3 md:grid-cols-2">
           {MODULES.map((m) => {
             const lessonsInModule = LESSONS.filter((l) => l.module === m.number);
@@ -252,11 +315,13 @@ export default function DashboardPage() {
             const available = lessonsInModule.length > 0;
             return (
               <Card key={m.number} className={available ? '' : 'opacity-60'}>
-                <div className="flex items-center justify-between">
-                  <p className="text-xs text-slate-400">Module {m.number} · Days {m.days[0]}–{m.days[1]}</p>
-                  {available ? <Tag tone="success">Available</Tag> : <Tag tone="muted">Coming soon</Tag>}
+                <div className="flex items-center justify-between gap-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#8f897d]">
+                    Module {String(m.number).padStart(2, '0')} · Days {m.days[0]}–{m.days[1]}
+                  </p>
+                  {available ? <Tag tone="success">Available</Tag> : <Tag tone="muted">Soon</Tag>}
                 </div>
-                <p className="mt-1 font-semibold">{m.title}</p>
+                <p className="mt-1.5 font-display text-lg font-semibold text-[#e9e2d5]">{m.title}</p>
                 {available && (
                   <div className="mt-3">
                     <ProgressBar
@@ -274,37 +339,51 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {/* Weekly activity */}
         <Card>
-          <h2 className="font-bold">This week</h2>
-          <div className="mt-4 flex h-36 items-end gap-2">
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="eyebrow">This week</p>
+              <h2 className="mt-2 text-xl font-semibold text-ivory">Study rhythm</h2>
+            </div>
+            <span className="text-[10px] uppercase tracking-[.18em] text-[#8f897d]">Goal 60 min</span>
+          </div>
+          <div className="mt-5 flex h-36 items-end gap-2">
             {week.map((d) => (
               <div key={d.label} className="flex flex-1 flex-col items-center gap-2">
-                <div className="flex h-28 w-full items-end rounded-lg bg-white/5">
+                <div className="flex h-28 w-full items-end rounded-lg bg-white/[.035]">
                   <div
-                    className="w-full rounded-lg bg-gradient-to-t from-accent to-electric transition-all duration-700"
+                    className="w-full rounded-lg bg-[linear-gradient(180deg,#f6e8c8,#c9a468)] shadow-[0_0_18px_rgba(217,184,120,.18)] transition-all duration-700"
                     style={{ height: `${Math.max(4, (d.minutes / maxMinutes) * 100)}%` }}
                     title={`${d.minutes} minutes`}
                   />
                 </div>
-                <span className="text-[11px] text-slate-500">{d.label}</span>
+                <span className="text-[10px] text-[#8f897d]">{d.label}</span>
               </div>
             ))}
           </div>
-          <p className="mt-3 text-xs text-slate-500">Minutes studied per day (goal: 60)</p>
+          <p className="mt-3 text-[11px] text-[#8f897d]">Minutes studied per day</p>
         </Card>
 
         {/* Badges */}
         <Card>
-          <h2 className="font-bold">Achievements</h2>
+          <div className="flex items-end justify-between">
+            <div>
+              <p className="eyebrow">Milestones</p>
+              <h2 className="mt-2 text-xl font-semibold text-ivory">Achievements</h2>
+            </div>
+            <span className="text-[10px] uppercase tracking-[.18em] text-[#8f897d]">
+              {badges.filter((b) => b.unlocked).length} / {badges.length}
+            </span>
+          </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {badges.map((b) => (
               <div
                 key={b.id}
-                className={`rounded-xl border px-3 py-3 text-sm ${
-                  b.unlocked ? 'border-success/40 bg-success/10 text-green-200' : 'border-white/10 text-slate-500'
+                className={`flex items-center gap-2 rounded-xl border px-3 py-3 text-[12px] font-semibold ${
+                  b.unlocked ? 'border-jade/30 bg-jade/[.07] text-[#d0e7dd]' : 'border-white/[.06] text-[#7e796e]'
                 }`}
               >
-                {b.unlocked ? '🏅 ' : '🔒 '}
-                {b.title}
+                {b.unlocked ? <Medal size={14} className="shrink-0 text-jade" /> : <Lock size={13} className="shrink-0" />}
+                <span className="truncate">{b.title}</span>
               </div>
             ))}
           </div>
@@ -314,15 +393,18 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {/* Recent quiz scores */}
         <Card>
-          <h2 className="font-bold">Recent daily tests</h2>
+          <p className="eyebrow">Recent</p>
+          <h2 className="mt-2 text-xl font-semibold text-ivory">Daily tests</h2>
           {recent.length === 0 ? (
-            <EmptyState title="No tests yet" text="Finish a lesson's daily test to see your scores here." />
+            <div className="mt-4">
+              <EmptyState title="No tests yet" text="Finish a lesson's daily test to see your scores here." />
+            </div>
           ) : (
-            <ul className="mt-3 divide-y divide-white/5">
+            <ul className="mt-4 divide-y divide-white/[.05]">
               {recent.map((a) => (
                 <li key={a.id} className="flex items-center justify-between py-2.5 text-sm">
-                  <span className="text-slate-300">Day {a.day}</span>
-                  <span className={a.score / a.total >= 0.7 ? 'text-green-300' : 'text-amber-300'}>
+                  <span className="text-[#c9c2b4]">Day {a.day}</span>
+                  <span className={`font-semibold tabular-nums ${a.score / a.total >= 0.7 ? 'text-jade' : 'text-amber-300'}`}>
                     {a.score} / {a.total}
                   </span>
                 </li>
@@ -333,39 +415,109 @@ export default function DashboardPage() {
 
         {/* Recommended revision */}
         <Card>
-          <h2 className="font-bold">Recommended revision</h2>
+          <p className="eyebrow">Revision</p>
+          <h2 className="mt-2 text-xl font-semibold text-ivory">Words to revisit</h2>
           {weak.length === 0 ? (
-            <EmptyState title="Nothing to revise yet" text="Words you miss in daily tests will appear here." />
+            <div className="mt-4">
+              <EmptyState title="Nothing to revise yet" text="Words you miss in daily tests will appear here." />
+            </div>
           ) : (
-            <ul className="mt-3 space-y-2">
+            <ul className="mt-4 space-y-2">
               {weak.map(([word, count]) => (
-                <li key={word} className="flex items-center justify-between rounded-lg bg-white/5 px-3 py-2">
-                  <span className="korean text-lg">{word}</span>
-                  <span className="text-xs text-slate-400">
+                <li key={word} className="flex items-center justify-between gap-3 rounded-xl border border-white/[.05] bg-white/[.025] px-3 py-2">
+                  <span className="korean text-lg text-[#e9e2d5]">{word}</span>
+                  <span className="truncate text-[11px] text-[#8f897d]">
                     {findVocab(word)?.english ?? ''} · missed {count}×
                   </span>
                 </li>
               ))}
             </ul>
           )}
-          <Link to="/revision" className="mt-4 inline-block text-sm text-electric hover:underline">
-            Open revision flashcards →
+          <Link to="/revision" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+            Open smart revision <ArrowRight size={13} />
           </Link>
         </Card>
       </div>
 
-      {/* Lessons completed loader hint for slow networks */}
       {sync === 'syncing' && <Skeleton className="h-4 w-1/3" />}
     </div>
   );
 }
 
-function Stat({ icon: Icon, label, value }: { icon: typeof Trophy; label: string; value: string }) {
+function Stat({ icon: Icon, label, value, suffix }: { icon: typeof Trophy; label: string; value: string; suffix: string }) {
   return (
     <Card hover className="p-4">
-      <Icon size={18} className="text-electric" />
-      <p className="mt-3 text-2xl font-extrabold">{value}</p>
-      <p className="text-xs text-slate-400">{label}</p>
+      <div className="flex items-center justify-between">
+        <Icon size={17} className="text-accent" />
+        <span className="text-[9px] font-bold uppercase tracking-[.18em] text-[#7e796e]">{suffix}</span>
+      </div>
+      <p className="stat-number mt-3 text-3xl leading-none text-ivory">{value}</p>
+      <p className="mt-1.5 text-[11px] font-medium text-[#8f897d]">{label}</p>
     </Card>
+  );
+}
+
+function PracticeTile({
+  to,
+  icon: Icon,
+  value,
+  label,
+  detail,
+}: {
+  to: string;
+  icon: typeof Brain;
+  value: string;
+  label: string;
+  detail: string;
+}) {
+  return (
+    <Link
+      to={to}
+      className="group rounded-3xl border border-[rgba(233,206,160,.12)] bg-white/[.025] p-5 transition duration-300 hover:-translate-y-1 hover:border-accent/30 hover:bg-white/[.045] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
+      <div className="flex items-center justify-between">
+        <Icon size={20} className="text-accent" />
+        <ArrowUpRight size={15} className="text-[#7e796e] transition group-hover:translate-x-0.5 group-hover:text-accent" />
+      </div>
+      <p className="stat-number mt-5 text-3xl leading-none text-ivory">{value}</p>
+      <p className="mt-2 text-[12px] font-semibold text-[#ddd6c8]">{label}</p>
+      <p className="mt-0.5 text-[10px] uppercase tracking-[.12em] text-[#7e796e]">{detail}</p>
+    </Link>
+  );
+}
+
+function ProgressRing({ percent, done }: { percent: number; done: number }) {
+  const radius = 62;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, percent));
+  return (
+    <div className="relative mx-auto grid h-44 w-44 place-items-center">
+      <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="80" cy="80" r={radius} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="2" />
+        <circle cx="80" cy="80" r={radius - 10} fill="none" stroke="rgba(233,206,160,.08)" strokeWidth="1" />
+        <circle
+          cx="80"
+          cy="80"
+          r={radius}
+          fill="none"
+          stroke="url(#dash-ring)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - clamped / 100)}
+        />
+        <defs>
+          <linearGradient id="dash-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f6e8c8" />
+            <stop offset="55%" stopColor="#d9b878" />
+            <stop offset="100%" stopColor="#9c7842" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute text-center">
+        <p className="stat-number text-4xl leading-none text-ivory">{Math.round(clamped)}%</p>
+        <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[.24em] text-[#8f897d]">{done} of {TOTAL_LESSONS} days</p>
+      </div>
+    </div>
   );
 }
