@@ -68,7 +68,7 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
       <div>
         <p className="text-xs uppercase tracking-wider text-slate-400">Speaking challenge</p>
         <p className="mt-1 text-slate-200">{prompt}</p>
-        <p className="korean mt-2 text-3xl font-bold text-white">{target}</p>
+        <p className="korean mt-2 text-3xl font-semibold text-ivory">{target}</p>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
           {feedback && (
             <p
               className={`mt-3 text-sm ${
-                feedback.level === 'match' ? 'text-green-300' : feedback.level === 'close' ? 'text-amber-300' : 'text-red-300'
+                feedback.level === 'match' ? 'text-jade' : feedback.level === 'close' ? 'text-amber-300' : 'text-red-300'
               }`}
             >
               {feedback.message}

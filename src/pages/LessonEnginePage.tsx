@@ -48,7 +48,7 @@ export default function LessonEnginePage() {
     return (
       <div className="space-y-4">
         <EmptyState title="Lesson not found" text="This day does not exist in the course yet." />
-        <Link to="/lessons" className="text-sm font-semibold text-violet-300">
+        <Link to="/lessons" className="text-sm font-semibold text-accent">
           Back to all lessons
         </Link>
       </div>
@@ -96,10 +96,10 @@ export default function LessonEnginePage() {
       <header className="glass-strong relative overflow-hidden rounded-3xl p-6 md:p-7">
         <div className="pointer-events-none absolute -right-12 -top-16 h-44 w-44 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
         <div className="relative">
-          <p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-300/80">
+          <p className="eyebrow">
             Module {lesson.module} · Day {lesson.day}
           </p>
-          <h1 className="mt-1 text-2xl font-extrabold text-white md:text-3xl">{lesson.title}</h1>
+          <h1 className="mt-1 text-2xl font-semibold text-ivory md:text-3xl">{lesson.title}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{lesson.description}</p>
           {progress && (
             <div className="mt-4 max-w-md">
@@ -109,14 +109,14 @@ export default function LessonEnginePage() {
         </div>
       </header>
 
-      <div className="flex gap-2" role="tablist" aria-label="Lesson mode">
+      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Lesson mode">
         <button
           type="button"
           role="tab"
           aria-selected={tab === 'learn'}
           onClick={() => setTab('learn')}
           className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-            tab === 'learn' ? 'border-accent/50 bg-accent/15 text-white' : 'border-white/10 bg-white/[.03] text-slate-400 hover:text-slate-200'
+            tab === 'learn' ? 'border-accent/45 bg-accent/[.12] text-[#f3e3bd]' : 'border-white/10 bg-white/[.03] text-slate-400 hover:text-slate-200'
           }`}
         >
           <BookOpen size={16} /> Learn
@@ -127,7 +127,7 @@ export default function LessonEnginePage() {
           aria-selected={tab === 'practice'}
           onClick={() => setTab('practice')}
           className={`inline-flex min-h-11 items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-            tab === 'practice' ? 'border-accent/50 bg-accent/15 text-white' : 'border-white/10 bg-white/[.03] text-slate-400 hover:text-slate-200'
+            tab === 'practice' ? 'border-accent/45 bg-accent/[.12] text-[#f3e3bd]' : 'border-white/10 bg-white/[.03] text-slate-400 hover:text-slate-200'
           }`}
         >
           <Target size={16} /> Practice
@@ -138,13 +138,13 @@ export default function LessonEnginePage() {
         <div className="space-y-4">
           <Card className="space-y-4">
             <div>
-              <h2 className="flex items-center gap-2 text-lg font-bold text-white">
-                <Sparkles size={18} className="text-violet-300" /> What you will learn
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-ivory">
+                <Sparkles size={18} className="text-accent" /> What you will learn
               </h2>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {lesson.objectives.map((objective) => (
                   <li key={objective} className="flex items-start gap-2 text-sm text-slate-300">
-                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-violet-300" />
+                    <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent" />
                     <span>{objective}</span>
                   </li>
                 ))}
@@ -153,11 +153,11 @@ export default function LessonEnginePage() {
 
             <div className="grid gap-3 md:grid-cols-2">
               <div className="rounded-xl border border-white/10 bg-white/[.03] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[.14em] text-violet-300/80">English explanation</p>
+                <p className="text-xs font-semibold uppercase tracking-[.14em] text-accent/80">English explanation</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{lesson.explainEn}</p>
               </div>
               <div className="rounded-xl border border-white/10 bg-white/[.03] p-4">
-                <p className="text-xs font-semibold uppercase tracking-[.14em] text-violet-300/80">বাংলা ব্যাখ্যা</p>
+                <p className="text-xs font-semibold uppercase tracking-[.14em] text-accent/80">বাংলা ব্যাখ্যা</p>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">{lesson.explainBn}</p>
               </div>
             </div>
@@ -185,14 +185,14 @@ export default function LessonEnginePage() {
           </Card>
 
           <Card className="space-y-3">
-            <h2 className="text-lg font-bold text-white">Vocabulary</h2>
+            <h2 className="text-lg font-semibold text-ivory">Vocabulary</h2>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               {lesson.vocabulary.map((word) => (
                 <div key={word.korean} className="rounded-xl border border-white/10 bg-white/[.025] p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="korean text-lg font-bold text-white">{word.korean}</p>
-                      <p className="text-xs text-violet-300/80">{word.romanization}</p>
+                      <p className="korean text-lg font-semibold text-ivory">{word.korean}</p>
+                      <p className="text-xs text-accent/80">{word.romanization}</p>
                       <p className="mt-1 text-sm text-slate-300">{word.english}</p>
                       <p className="text-xs text-slate-500">{word.bangla}</p>
                     </div>
@@ -205,7 +205,7 @@ export default function LessonEnginePage() {
 
           {lesson.examples && lesson.examples.length > 0 && (
             <Card className="space-y-3">
-              <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+              <h2 className="flex items-center gap-2 text-lg font-semibold text-ivory">
                 <Lightbulb size={18} className="text-amber-300" /> Examples
               </h2>
               <div className="space-y-2">
@@ -224,14 +224,14 @@ export default function LessonEnginePage() {
           )}
 
           <Card className="space-y-3">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-white">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-ivory">
               <MessageCircle size={18} className="text-electric" /> Dialogue
             </h2>
             <div className="space-y-2">
               {lesson.dialogue.map((line, index) => (
                 <div key={`${line.speaker}-${index}`} className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-3">
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-violet-300/80">{line.speaker}</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide text-accent/80">{line.speaker}</p>
                     <p className="korean mt-0.5 text-base font-semibold text-white">{line.korean}</p>
                     <p className="text-sm text-slate-300">{line.english}</p>
                     {line.bangla && <p className="text-xs text-slate-500">{line.bangla}</p>}
@@ -254,11 +254,11 @@ export default function LessonEnginePage() {
         <div className="space-y-4">
           {result ? (
             <Card className="space-y-4 text-center">
-              <div className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${passed ? 'bg-success/15 text-green-300' : 'bg-amber-400/10 text-amber-300'}`}>
+              <div className={`mx-auto grid h-16 w-16 place-items-center rounded-2xl ${passed ? 'bg-jade/15 text-jade' : 'bg-amber-400/10 text-amber-300'}`}>
                 {passed ? <Trophy size={30} /> : <Target size={30} />}
               </div>
               <div>
-                <h2 className="text-2xl font-extrabold text-white">{passed ? 'Session passed' : 'Keep practising'}</h2>
+                <h2 className="text-2xl font-semibold text-ivory">{passed ? 'Session passed' : 'Keep practising'}</h2>
                 <p className="mt-1 text-sm text-slate-400">
                   You scored {result.score} of {result.total} ({percent}%). Pass mark is {PASS_PERCENT}%.
                 </p>
@@ -266,7 +266,7 @@ export default function LessonEnginePage() {
               <ProgressBar value={percent} />
               {result.wrong.length > 0 && (
                 <p className="text-sm text-slate-400">
-                  Words to review: <span className="korean font-semibold text-violet-200">{result.wrong.join(' · ')}</span>
+                  Words to review: <span className="korean font-semibold text-accent">{result.wrong.join(' · ')}</span>
                 </p>
               )}
               <div className="flex flex-wrap justify-center gap-2">
@@ -276,7 +276,7 @@ export default function LessonEnginePage() {
                 {next && (
                   <Link
                     to={`/learn/${next.day}`}
-                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-electric px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                    className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f6e6bd,#d9b878_55%,#c19a5c)] px-4 py-2 text-sm font-bold text-[#191307] shadow-[0_12px_28px_-14px_rgba(217,184,120,.8)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
                     Next lesson <ArrowRight size={16} />
                   </Link>
@@ -315,7 +315,7 @@ export default function LessonEnginePage() {
         ) : (
           <Link
             to="/final"
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-violet-300/25 bg-violet-400/[.08] px-3 py-2 text-sm font-semibold text-violet-100 transition hover:bg-violet-400/[.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-accent/25 bg-accent/[.08] px-3 py-2 text-sm font-semibold text-[#f1e1bd] transition hover:bg-accent/[.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             Final exam <ArrowRight size={16} />
           </Link>

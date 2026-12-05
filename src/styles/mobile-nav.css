@@ -23,14 +23,14 @@
   max-width: 424px;
   padding: 6px;
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(24, 22, 42, 0.84), rgba(9, 9, 18, 0.92));
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
+  background: linear-gradient(180deg, rgba(24, 23, 20, 0.9), rgba(7, 7, 10, 0.94));
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  backdrop-filter: blur(24px) saturate(160%);
   box-shadow:
-    0 18px 50px -14px rgba(0, 0, 0, 0.9),
-    0 0 44px -12px rgba(139, 92, 246, 0.45),
+    0 20px 54px -14px rgba(0, 0, 0, 0.92),
+    0 0 46px -16px rgba(217, 184, 120, 0.38),
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+    inset 0 0 0 1px rgba(233, 206, 160, 0.1);
 }
 
 .mobile-dock__pill {
@@ -40,10 +40,10 @@
   left: 6px;
   width: calc((100% - 12px) / 5);
   border-radius: 999px;
-  background: linear-gradient(180deg, rgba(139, 92, 246, 0.34), rgba(59, 130, 246, 0.16));
+  background: linear-gradient(180deg, rgba(217, 184, 120, 0.24), rgba(217, 184, 120, 0.07));
   box-shadow:
-    0 0 22px rgba(139, 92, 246, 0.38),
-    inset 0 0 0 1px rgba(196, 181, 253, 0.22);
+    0 0 22px rgba(217, 184, 120, 0.3),
+    inset 0 0 0 1px rgba(243, 227, 189, 0.2);
   opacity: var(--dock-opacity, 1);
   transform: translateX(calc(var(--dock-index, 0) * 100%));
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 200ms ease;
@@ -62,7 +62,7 @@
   gap: 3px;
   padding: 8px 2px 6px;
   border-radius: 999px;
-  color: #8b93a7;
+  color: #8a857a;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.01em;
@@ -71,10 +71,10 @@
   transition: color 200ms ease;
   -webkit-tap-highlight-color: transparent;
 }
-.mobile-dock__link:hover { color: #cbd5e1; }
-.mobile-dock__link[aria-current="page"] { color: #ffffff; }
+.mobile-dock__link:hover { color: #d6cfc1; }
+.mobile-dock__link[aria-current="page"] { color: #f3e3bd; }
 .mobile-dock__link:focus-visible {
-  outline: 2px solid #a78bfa;
+  outline: 2px solid rgba(217, 184, 120, 0.85);
   outline-offset: 2px;
 }
 .mobile-dock__link svg {
@@ -82,7 +82,7 @@
 }
 .mobile-dock__link[aria-current="page"] svg {
   transform: translateY(-1px) scale(1.08);
-  filter: drop-shadow(0 0 7px rgba(167, 139, 250, 0.75));
+  filter: drop-shadow(0 0 7px rgba(217, 184, 120, 0.65));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -13,19 +13,20 @@ export default function LessonsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold">Lessons</h1>
-        <p className="mt-1 text-sm text-slate-400">Work through the days in order. Each lesson takes about 60 minutes.</p>
+        <p className="eyebrow">The full course</p>
+        <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">All sixty <span className="italic gold-text">lessons</span></h1>
+        <p className="mt-2 text-sm text-slate-400">Work through the days in order. Each lesson takes about 60 minutes.</p>
       </div>
 
       <Link
         to="/path"
-        className="group flex items-center justify-between gap-3 rounded-2xl border border-violet-300/20 bg-violet-400/[.08] p-4 transition hover:bg-violet-400/[.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="group flex items-center justify-between gap-3 rounded-2xl border border-accent/20 bg-accent/[.08] p-4 transition hover:bg-accent/[.14] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       >
         <span>
-          <span className="block text-sm font-bold text-white">Try the guided learning path</span>
+          <span className="block text-sm font-semibold text-ivory">Try the guided learning path</span>
           <span className="mt-0.5 block text-xs text-slate-400">Four stages, eight units and mixed practice with checkpoints.</span>
         </span>
-        <span className="shrink-0 text-sm font-semibold text-violet-200">Open path →</span>
+        <span className="shrink-0 text-sm font-semibold text-accent">Open path →</span>
       </Link>
 
       <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-charcoal px-4 py-2.5">
