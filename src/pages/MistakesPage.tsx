@@ -58,17 +58,19 @@ export default function MistakesPage() {
 
   return (
     <div className="space-y-5">
-      <header className="glass-strong relative overflow-hidden rounded-3xl p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
+      <header className="glass-strong panel-sheen relative overflow-hidden rounded-[2rem] p-6 md:p-9">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
         <div className="relative">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-amber-200/80">
-            <Brain size={14} /> Mistake notebook
+          <p className="eyebrow flex items-center gap-2">
+            <Brain size={12} /> Mistake notebook
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-gradient">Fix what you miss</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          <h1 className="mt-3 text-[2.5rem] font-semibold leading-[1.02] text-ivory md:text-[3rem]">
+            Fix what you <span className="italic gold-text">miss</span>
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#a9a295]">
             Every wrong answer is collected here. Practice the weakest words, then check the skill and module report to see where to focus next.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             <Tag tone={mistakes.length > 0 ? 'accent' : 'muted'}>{mistakes.length} word{mistakes.length === 1 ? '' : 's'} to review</Tag>
             {modules[0] && <Tag tone="muted">Weakest: Module {modules[0].module}</Tag>}
           </div>
@@ -79,11 +81,11 @@ export default function MistakesPage() {
         <div className="space-y-4">
           {result ? (
             <Card className="space-y-4 text-center">
-              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-success/15 text-green-300">
+              <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-jade/15 text-jade">
                 <Trophy size={26} />
               </div>
               <div>
-                <h2 className="text-xl font-bold text-white">Weak-word session complete</h2>
+                <h2 className="text-xl font-semibold text-ivory">Weak-word session complete</h2>
                 <p className="mt-1 text-sm text-slate-400">You scored {result.score} of {result.total} ({percent}%).</p>
               </div>
               <ProgressBar value={percent} />
@@ -109,7 +111,7 @@ export default function MistakesPage() {
             <Card className="space-y-3" >
               <div className="flex items-center gap-2">
                 <TrendingDown size={18} className="text-amber-300" />
-                <h2 className="font-bold text-white">Weakest skills</h2>
+                <h2 className="font-semibold text-ivory">Weakest skills</h2>
               </div>
               {skills.length === 0 ? (
                 <p className="text-sm text-slate-400">Finish a practice session to see accuracy by exercise type.</p>
@@ -131,7 +133,7 @@ export default function MistakesPage() {
             <Card className="space-y-3">
               <div className="flex items-center gap-2">
                 <Target size={18} className="text-electric" />
-                <h2 className="font-bold text-white">Weakest modules</h2>
+                <h2 className="font-semibold text-ivory">Weakest modules</h2>
               </div>
               {modules.length === 0 ? (
                 <p className="text-sm text-slate-400">Missed words will be grouped by the module that taught them.</p>
@@ -150,7 +152,7 @@ export default function MistakesPage() {
 
           <Card className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="text-lg font-bold text-white">Mistake words</h2>
+              <h2 className="text-lg font-semibold text-ivory">Mistake words</h2>
               {mistakes.length > 0 && (
                 <Button onClick={startPractice}>
                   Practice 8 weakest <ArrowRight size={16} />
@@ -177,8 +179,8 @@ export default function MistakesPage() {
                 {filtered.slice(0, 60).map(({ word, count }) => (
                   <li key={word.korean} className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-3">
                     <div className="min-w-0">
-                      <p className="korean text-lg font-bold text-white">{word.korean}</p>
-                      <p className="text-xs text-violet-300/80">{word.romanization}</p>
+                      <p className="korean text-lg font-semibold text-ivory">{word.korean}</p>
+                      <p className="text-xs text-accent/80">{word.romanization}</p>
                       <p className="mt-1 text-sm text-slate-300">{word.english}</p>
                       <p className="text-xs text-slate-500">{word.bangla}</p>
                     </div>
