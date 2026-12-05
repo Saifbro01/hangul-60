@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpenCheck, Bookmark, Compass, Keyboard, Target, type LucideIcon } from 'lucide-react';
+import { ArrowRight, BookOpenCheck, Brain, Compass, Flame, Keyboard, Target, type LucideIcon } from 'lucide-react';
 
 type PracticeItem = {
   to: string;
@@ -45,13 +45,33 @@ const ITEMS: PracticeItem[] = [
   },
   {
     to: '/revision',
-    title: 'Revision',
-    desc: 'Review saved words and phrases with focused flashcards.',
-    meta: 'Flashcards',
-    icon: Bookmark,
+    title: 'Smart Revision',
+    desc: 'Spaced-repetition flashcards that return exactly when you are about to forget.',
+    meta: 'Due cards · schedule',
+    icon: Brain,
     card: 'border-emerald-300/20 bg-emerald-400/[.06] hover:bg-emerald-400/[.12]',
     iconColor: 'text-emerald-200',
     chip: 'bg-emerald-400/20 text-emerald-100',
+  },
+  {
+    to: '/mistakes',
+    title: 'Mistake Notebook',
+    desc: 'Every wrong answer collected in one place, with skill and module weakness reports.',
+    meta: 'Weak words · insights',
+    icon: Target,
+    card: 'border-amber-300/20 bg-amber-400/[.06] hover:bg-amber-400/[.12]',
+    iconColor: 'text-amber-200',
+    chip: 'bg-amber-400/20 text-amber-100',
+  },
+  {
+    to: '/challenge',
+    title: 'Daily Challenge',
+    desc: 'Eight mixed questions seeded from today\'s date. Retry for a higher best score.',
+    meta: '8 questions · daily',
+    icon: Flame,
+    card: 'border-orange-300/20 bg-orange-400/[.06] hover:bg-orange-400/[.12]',
+    iconColor: 'text-orange-200',
+    chip: 'bg-orange-400/20 text-orange-100',
   },
 ];
 

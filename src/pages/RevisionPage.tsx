@@ -1,99 +1,181 @@
 import { useMemo, useState } from 'react';
-import { RotateCcw, Check, Repeat } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Brain, CalendarClock, Check, Flame, RotateCcw, Sparkles, Target, Trophy } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
-import { findVocab } from '../data/lessons';
-import { incorrectCounts } from '../utils/progressState';
-import { Button, Card, EmptyState } from '../components/ui';
+import { Button, Card, EmptyState, ProgressBar, Tag } from '../components/ui';
 import { KoreanPlayer } from '../components/AudioControls';
-import type { Vocab } from '../types';
+import type { ReviewRating } from '../types';
+import { localDateKey } from '../lib/localDate';
+import {
+  buildRevisionDeck,
+  challengeRecord,
+  dueCards,
+  dueTomorrow,
+  emptyReviewCard,
+  intervalLabel,
+  mistakeCount,
+  nextDueDate,
+  weakSkills,
+  type RevisionWord,
+} from '../engine/revision';
 
-/**
- * Spaced revision deck: bookmarked words first, then words missed in daily tests (most missed first).
- * "Review again" sends a card to the back of the deck, so it returns later in the same session.
- */
+const RATINGS: { rating: ReviewRating; label: string; tone: string }[] = [
+  { rating: 'again', label: 'Again', tone: 'border-red-400/30 bg-red-500/10 text-red-100 hover:bg-red-500/20' },
+  { rating: 'hard', label: 'Hard', tone: 'border-amber-300/30 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20' },
+  { rating: 'good', label: 'Good', tone: 'border-violet-300/30 bg-violet-400/10 text-violet-100 hover:bg-violet-400/20' },
+  { rating: 'easy', label: 'Easy', tone: 'border-emerald-300/30 bg-emerald-400/10 text-emerald-100 hover:bg-emerald-400/20' },
+];
+
+const SKILL_LABELS: Record<string, string> = {
+  mcq: 'Multiple choice',
+  matching: 'Vocabulary matching',
+  translation: 'Translation',
+  rearrange: 'Sentence order',
+  'fill-blank': 'Fill in the blanks',
+  listening: 'Listening',
+  typing: 'Typing',
+};
+
 export default function RevisionPage() {
-  const { state } = useProgress();
+  const { state, recordReview } = useProgress();
+  const today = localDateKey();
+  const deck = useMemo(() => buildRevisionDeck(state, today), [state, today]);
+  const due = dueCards(state, today).length;
+  const mistakes = mistakeCount(state);
+  const challenge = challengeRecord(state, today);
+  const skills = weakSkills(state, 3).slice(0, 3);
+  const next = nextDueDate(state, today);
 
-  const deck: Vocab[] = useMemo(() => {
-    const seen = new Set<string>();
-    const out: Vocab[] = [];
-    for (const b of state.bookmarks) {
-      if (!seen.has(b.korean)) {
-        seen.add(b.korean);
-        out.push(b);
-      }
-    }
-    const missed = Object.entries(incorrectCounts(state)).sort((a, b) => b[1] - a[1]);
-    for (const [word] of missed) {
-      if (seen.has(word)) continue;
-      const v = findVocab(word);
-      if (v) {
-        seen.add(word);
-        out.push(v);
-      }
-    }
-    return out;
-  }, [state]);
-
-  const [queue, setQueue] = useState<Vocab[] | null>(null);
+  const [queue, setQueue] = useState<RevisionWord[] | null>(null);
   const [flipped, setFlipped] = useState(false);
-  const [knownCount, setKnownCount] = useState(0);
-  const cards = queue ?? deck;
-  const current = cards[0];
+  const [reviewed, setReviewed] = useState(0);
+  const [againCount, setAgainCount] = useState(0);
+
+  const current = queue?.[0];
+  const card = current ? state.reviews?.[current.korean] ?? emptyReviewCard(current.korean, today) : null;
 
   const start = () => {
     setQueue([...deck]);
     setFlipped(false);
-    setKnownCount(0);
+    setReviewed(0);
+    setAgainCount(0);
   };
 
-  const next = (known: boolean) => {
+  const rate = (rating: ReviewRating) => {
     if (!current) return;
+    recordReview(current.korean, rating);
+    setReviewed((value) => value + 1);
+    if (rating === 'again') setAgainCount((value) => value + 1);
     setFlipped(false);
-    setQueue((prev) => {
-      const base = prev ?? deck;
+    setQueue((previous) => {
+      const base = previous ?? [];
       const rest = base.slice(1);
-      return known ? rest : [...rest, current];
+      return rating === 'again' ? [...rest, current] : rest;
     });
-    if (known) setKnownCount((n) => n + 1);
   };
-
-  if (deck.length === 0) {
-    return (
-      <div className="space-y-6">
-        <h1 className="text-3xl font-extrabold">Revision</h1>
-        <EmptyState
-          title="No cards yet"
-          text="Bookmark words in a lesson, or miss a few answers in a daily test. They will appear here."
-        />
-      </div>
-    );
-  }
 
   return (
-    <div className="space-y-6">
-      <div className="flex items-end justify-between gap-3">
-        <div>
-          <h1 className="text-3xl font-extrabold">Revision</h1>
-          <p className="mt-1 text-sm text-slate-400">{deck.length} words in your deck</p>
+    <div className="space-y-5">
+      <header className="glass-strong relative overflow-hidden rounded-3xl p-6 md:p-8">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
+        <div className="relative">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">
+            <Brain size={14} /> Smart revision
+          </p>
+          <h1 className="mt-1 text-3xl font-extrabold text-gradient">Revision</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+            Cards come back exactly when you are about to forget them. Rate each answer honestly and the schedule adjusts.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Tag tone={due > 0 ? 'accent' : 'muted'}>{due} due today</Tag>
+            <Tag tone="muted">{deck.length} in today&apos;s deck</Tag>
+            {next && <Tag tone="muted">Next scheduled {next}</Tag>}
+          </div>
         </div>
-        {queue && (
-          <Button variant="ghost" onClick={start} aria-label="Restart deck">
-            <RotateCcw size={16} /> Restart
-          </Button>
-        )}
-      </div>
+      </header>
 
-      {!queue ? (
-        <Card className="space-y-4 text-center">
-          <p className="text-slate-300">Flip each card, say the word aloud, then mark it known or review it again.</p>
-          <Button onClick={start}>Start revision</Button>
+      {queue === null && (
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Card className="p-4">
+            <CalendarClock size={18} className="text-electric" />
+            <p className="mt-2 text-2xl font-extrabold text-white">{due}</p>
+            <p className="text-xs text-slate-400">Cards due today</p>
+          </Card>
+          <Card className="p-4">
+            <Target size={18} className="text-amber-300" />
+            <p className="mt-2 text-2xl font-extrabold text-white">{mistakes}</p>
+            <p className="text-xs text-slate-400">Words in mistake notebook</p>
+          </Card>
+          <Card className="p-4">
+            <Flame size={18} className="text-orange-300" />
+            <p className="mt-2 text-2xl font-extrabold text-white">{challenge ? `${challenge.score}/${challenge.total}` : 'Open'}</p>
+            <p className="text-xs text-slate-400">Today&apos;s challenge</p>
+          </Card>
+          <Card className="p-4">
+            <Sparkles size={18} className="text-violet-300" />
+            <p className="mt-2 truncate text-sm font-bold text-white">
+              {skills[0] ? SKILL_LABELS[skills[0].type] ?? skills[0].type : 'Not enough data'}
+            </p>
+            <p className="text-xs text-slate-400">{skills[0] ? `${skills[0].accuracy}% accuracy · weakest skill` : 'Practise to unlock insights'}</p>
+          </Card>
+        </div>
+      )}
+
+      {queue === null ? (
+        <Card className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg font-bold text-white">Today&apos;s plan</h2>
+              <p className="mt-1 text-sm text-slate-400">
+                {due > 0
+                  ? `${due} card${due === 1 ? ' is' : 's are'} due. A short session keeps the schedule on track.`
+                  : 'Nothing is overdue. A quick mixed session still strengthens memory.'}
+              </p>
+            </div>
+            <Button onClick={start} disabled={deck.length === 0}>
+              Start smart revision <ArrowRight size={16} />
+            </Button>
+          </div>
+          <div className="grid gap-2 sm:grid-cols-3">
+            <Link to="/mistakes" className="rounded-xl border border-white/10 bg-white/[.03] p-3 transition hover:bg-white/[.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <p className="text-sm font-semibold text-white">Mistake notebook</p>
+              <p className="mt-0.5 text-xs text-slate-400">{mistakes} word{mistakes === 1 ? '' : 's'} to fix</p>
+            </Link>
+            <Link to="/challenge" className="rounded-xl border border-white/10 bg-white/[.03] p-3 transition hover:bg-white/[.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <p className="text-sm font-semibold text-white">Daily challenge</p>
+              <p className="mt-0.5 text-xs text-slate-400">{challenge ? 'Completed today' : '8 mixed questions'}</p>
+            </Link>
+            <Link to="/mistakes#skills" className="rounded-xl border border-white/10 bg-white/[.03] p-3 transition hover:bg-white/[.07] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <p className="text-sm font-semibold text-white">Weakness report</p>
+              <p className="mt-0.5 text-xs text-slate-400">Skills and modules to improve</p>
+            </Link>
+          </div>
+          {skills.length > 0 && (
+            <div className="space-y-2 pt-1">
+              {skills.map((skill) => (
+                <div key={skill.type}>
+                  <div className="mb-1 flex justify-between text-xs text-slate-400">
+                    <span>{SKILL_LABELS[skill.type] ?? skill.type}</span>
+                    <span>{skill.accuracy}% · {skill.correct}/{skill.total}</span>
+                  </div>
+                  <ProgressBar value={skill.accuracy} />
+                </div>
+              ))}
+            </div>
+          )}
         </Card>
       ) : current ? (
         <div className="mx-auto max-w-md space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Tag tone="accent">{current.source === 'due' ? 'Due review' : current.source === 'mistake' ? 'Missed before' : current.source === 'bookmark' ? 'Bookmarked' : 'Course word'}</Tag>
+            <Button variant="ghost" onClick={start} aria-label="Restart deck">
+              <RotateCcw size={16} /> Restart
+            </Button>
+          </div>
+
           <button
-            onClick={() => setFlipped((f) => !f)}
-            className="min-h-64 w-full rounded-3xl border border-white/10 bg-gradient-to-br from-charcoal to-navy p-8 text-center shadow-2xl transition hover:border-accent/40"
+            onClick={() => setFlipped((value) => !value)}
+            className="min-h-64 w-full rounded-3xl border border-white/10 bg-gradient-to-br from-charcoal to-navy p-8 text-center shadow-2xl transition hover:border-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             aria-label="Flip card"
           >
             {!flipped ? (
@@ -106,6 +188,7 @@ export default function RevisionPage() {
                 <p className="text-xl text-electric">{current.romanization}</p>
                 <p className="text-slate-300">Bangla: {current.bangla}</p>
                 <p className="text-slate-300">English: {current.english}</p>
+                {current.wrongCount > 0 && <p className="text-xs text-amber-300">Missed {current.wrongCount}× before</p>}
               </div>
             )}
           </button>
@@ -114,24 +197,57 @@ export default function RevisionPage() {
             <KoreanPlayer text={current.korean} compact />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
-            <Button variant="secondary" onClick={() => next(false)}>
-              <Repeat size={16} /> Review again
-            </Button>
-            <Button onClick={() => next(true)}>
-              <Check size={16} /> Known
-            </Button>
-          </div>
+          {flipped && card ? (
+            <div className="grid grid-cols-2 gap-2">
+              {RATINGS.map(({ rating, label, tone }) => (
+                <button
+                  key={rating}
+                  type="button"
+                  onClick={() => rate(rating)}
+                  className={`min-h-14 rounded-xl border px-3 py-2 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${tone}`}
+                >
+                  <span className="block text-sm font-bold">{label}</span>
+                  <span className="block text-[11px] opacity-80">next: {intervalLabel(card, rating, today)}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-xs text-slate-500">Reveal the answer, then rate how it felt.</p>
+          )}
+
           <p className="text-center text-xs text-slate-500">
-            {cards.length} left · {knownCount} known this round
+            {queue.length} left · {reviewed} reviewed{againCount > 0 ? ` · ${againCount} again` : ''}
           </p>
         </div>
       ) : (
         <Card className="space-y-3 text-center">
-          <p className="text-2xl font-bold">Round complete</p>
-          <p className="text-slate-400">You knew {knownCount} of {deck.length} words this round.</p>
-          <Button onClick={start}>Go again</Button>
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-success/15 text-green-300">
+            <Trophy size={26} />
+          </div>
+          <p className="text-2xl font-bold text-white">Session complete</p>
+          <p className="text-slate-400">You reviewed {reviewed} card{reviewed === 1 ? '' : 's'}. {dueTomorrow(state, today)} due tomorrow.</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="secondary" onClick={start}>
+              <RotateCcw size={16} /> Another round
+            </Button>
+            <Link
+              to="/challenge"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-electric px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            >
+              Daily challenge <ArrowRight size={16} />
+            </Link>
+          </div>
         </Card>
+      )}
+
+      {deck.length === 0 && queue === null && (
+        <EmptyState title="No cards available" text="Bookmark words in a lesson or miss a few answers in a quiz to build your deck." />
+      )}
+
+      {queue === null && (
+        <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
+          <Check size={13} /> Reviews are saved on this device and sync when smart-revision tables are enabled.
+        </p>
       )}
     </div>
   );

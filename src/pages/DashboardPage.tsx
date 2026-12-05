@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, BookOpenCheck, Flame, Keyboard, Star, Trophy } from 'lucide-react';
+import { ArrowRight, Award, BookOpenCheck, Brain, Flame, Keyboard, Star, Target, Trophy } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
@@ -17,6 +17,7 @@ import {
   TOTAL_LESSONS,
   weeklyMinutes,
 } from '../utils/progressState';
+import { challengeRecord, dueCards, mistakeCount, weakSkills } from '../engine/revision';
 
 export default function DashboardPage() {
   const { fullName, user, loading } = useAuth();
@@ -58,6 +59,9 @@ export default function DashboardPage() {
   const todayPhraseIndex = Number(todayKey.replace(/-/g, '')) % survivalPhrases.length;
   const todaySurvivalPhrase = survivalPhrases[todayPhraseIndex];
   const survivalPreview = survivalPhrases.slice(0, 3);
+  const dueToday = dueCards(state, todayKey).length;
+  const challenge = challengeRecord(state, todayKey);
+  const weakestSkill = weakSkills(state, 3)[0];
 
   return (
     <div className="space-y-6">
@@ -157,6 +161,52 @@ export default function DashboardPage() {
             <Link to="/reading" className="group w-full rounded-2xl border border-violet-300/20 bg-violet-400/[.08] p-4 transition hover:bg-violet-400/[.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><BookOpenCheck size={25} className="text-violet-200"/><ArrowRight size={17} className="text-violet-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Reading Lab</h3><p className="mt-1 text-xs text-slate-400">Syllable sprint, vocabulary and six reading passages.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-violet-400/20 px-4 py-3 text-sm font-bold text-violet-100">Open Reading Lab</span></Link>
             <Link to="/typing" className="group w-full rounded-2xl border border-blue-300/20 bg-blue-400/[.07] p-4 transition hover:bg-blue-400/[.13] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><div className="flex items-center justify-between"><Keyboard size={25} className="text-blue-200"/><ArrowRight size={17} className="text-blue-200 transition group-hover:translate-x-1"/></div><h3 className="mt-3 text-lg font-bold">Typing Trainer</h3><p className="mt-1 text-xs text-slate-400">Learn the Korean 2-set keyboard and practise key sequences.</p><span className="mt-4 inline-flex w-full justify-center rounded-xl bg-blue-400/20 px-4 py-3 text-sm font-bold text-blue-100">Open Typing Trainer</span></Link>
           </div>
+        </div>
+      </Card>
+
+      {/* Smart practice */}
+      <Card className="glass-strong relative overflow-hidden border-violet-300/20 p-5 md:p-7">
+        <div className="pointer-events-none absolute -right-10 -top-12 h-44 w-44 rounded-full bg-accent/10 blur-3xl" />
+        <div className="relative">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">
+            <Brain size={14} /> Spaced repetition
+          </p>
+          <h2 className="mt-1 text-2xl font-extrabold text-gradient">Smart practice</h2>
+          <p className="mt-1 text-sm text-slate-400">
+            {dueToday > 0 ? `${dueToday} review card${dueToday === 1 ? ' is' : 's are'} due today.` : 'No reviews are overdue — a short session still helps.'}
+          </p>
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <Link to="/revision" className="group rounded-2xl border border-emerald-300/20 bg-emerald-400/[.07] p-4 transition hover:bg-emerald-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div className="flex items-center justify-between">
+                <Brain size={22} className="text-emerald-200" />
+                <ArrowRight size={16} className="text-emerald-200 transition group-hover:translate-x-1" />
+              </div>
+              <p className="mt-3 text-2xl font-extrabold text-white">{dueToday}</p>
+              <p className="text-xs text-slate-400">Cards due today</p>
+            </Link>
+            <Link to="/mistakes" className="group rounded-2xl border border-amber-300/20 bg-amber-400/[.07] p-4 transition hover:bg-amber-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div className="flex items-center justify-between">
+                <Target size={22} className="text-amber-200" />
+                <ArrowRight size={16} className="text-amber-200 transition group-hover:translate-x-1" />
+              </div>
+              <p className="mt-3 text-2xl font-extrabold text-white">{mistakeCount(state)}</p>
+              <p className="text-xs text-slate-400">Mistake words</p>
+            </Link>
+            <Link to="/challenge" className="group rounded-2xl border border-orange-300/20 bg-orange-400/[.07] p-4 transition hover:bg-orange-400/[.13] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              <div className="flex items-center justify-between">
+                <Flame size={22} className="text-orange-200" />
+                <ArrowRight size={16} className="text-orange-200 transition group-hover:translate-x-1" />
+              </div>
+              <p className="mt-3 text-2xl font-extrabold text-white">{challenge ? `${challenge.score}/${challenge.total}` : 'Open'}</p>
+              <p className="text-xs text-slate-400">Daily challenge</p>
+            </Link>
+          </div>
+          {weakestSkill && (
+            <p className="mt-3 text-xs text-slate-400">
+              Weakest skill: <span className="font-semibold text-violet-200">{weakestSkill.type.replace('-', ' ')}</span> · {weakestSkill.accuracy}% accuracy.{' '}
+              <Link to="/mistakes" className="text-electric hover:underline">See the report →</Link>
+            </p>
+          )}
         </div>
       </Card>
 
