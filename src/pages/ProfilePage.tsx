@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
+
 import { useNavigate, Link } from 'react-router-dom';
 import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -104,7 +105,10 @@ export default function ProfilePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-extrabold">Profile</h1>
+      <div>
+        <p className="eyebrow">Your account</p>
+        <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">Profile</h1>
+      </div>
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>
