@@ -14,7 +14,7 @@ interface Props {
  *  Nothing is recorded, uploaded or downloaded. */
 export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
   const supported = recognitionSupported();
-  const [listening, setListening] = useState(false);
+  const [listening, setListening] = useState(false;
   const [recognized, setRecognized] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<SpeechFeedback | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -68,9 +68,8 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
       <div>
         <p className="text-xs uppercase tracking-wider text-slate-400">Speaking challenge</p>
         <p className="mt-1 text-slate-200">{prompt}</p>
-        <p className="korean mt-2 text-3xl font-bold text-white">{target}</p>
+        <p className="korean mt-2 text-3xl font-semibold text-ivory">{target}</p>
       </div>
-
       <div className="flex flex-wrap gap-2">
         {!listening ? (
           <Button onClick={start}>
@@ -82,13 +81,11 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
           </Button>
         )}
       </div>
-
       {error && (
         <p className="flex items-start gap-2 text-sm text-red-300">
           <MicOff size={16} className="mt-0.5 shrink-0" /> {error}
         </p>
       )}
-
       {recognized !== null && (
         <div className="rounded-xl bg-ink/60 p-4">
           <p className="text-xs text-slate-400">The browser heard:</p>
@@ -96,7 +93,7 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
           {feedback && (
             <p
               className={`mt-3 text-sm ${
-                feedback.level === 'match' ? 'text-green-300' : feedback.level === 'close' ? 'text-amber-300' : 'text-red-300'
+                feedback.level === 'match' ? 'text-jade' : feedback.level === 'close' ? 'text-amber-300' : 'text-red-300'
               }`}
             >
               {feedback.message}
