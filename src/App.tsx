@@ -11,8 +11,10 @@ import RevisionPage from './pages/RevisionPage';
 import ProfilePage from './pages/ProfilePage';
 import FinalExamPage from './pages/FinalExamPage';
 import CertificatePage from './pages/CertificatePage';
-import TranslatorPage from './pages/TranslatorPage';
 import SurvivalPage from './pages/SurvivalPage';
+import LearnPathPage from './pages/LearnPathPage';
+import LessonEnginePage from './pages/LessonEnginePage';
+import CheckpointPage from './pages/CheckpointPage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
@@ -68,14 +70,16 @@ export default function App() {
           }
         >
           <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/path" element={<LearnPathPage />} />
           <Route path="/lessons" element={<LessonsPage />} />
+          <Route path="/learn/:day" element={<LessonEnginePage />} />
+          <Route path="/checkpoint/:module" element={<CheckpointPage />} />
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
-          <Route path="/translate" element={<TranslatorPage />} />
           <Route path="/survival" element={<SurvivalPage />} />
           <Route path="/reading" element={<ReadingLabPage />} />
           <Route path="/typing" element={<TypingPage />} />
