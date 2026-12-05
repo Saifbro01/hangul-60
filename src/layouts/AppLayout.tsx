@@ -9,6 +9,7 @@ import {
   Home,
   Keyboard,
   LogOut,
+  Palette,
   RefreshCw,
   Route,
   Target,
@@ -45,7 +46,10 @@ const NAV_GROUPS = [
   },
   {
     label: 'You',
-    items: [{ to: '/profile', label: 'Profile', icon: User }],
+    items: [
+      { to: '/profile', label: 'Profile', icon: User },
+      { to: '/settings', label: 'Settings', icon: Palette },
+    ],
   },
 ];
 

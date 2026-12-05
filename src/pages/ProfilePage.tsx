@@ -193,6 +193,16 @@ export default function ProfilePage() {
         </Card>
       )}
 
+      <Card className="space-y-3">
+        <div>
+          <h2 className="font-bold">Appearance</h2>
+          <p className="text-sm text-slate-400">Customize theme and colours. Saved on this device; never touches your progress.</p>
+        </div>
+        <Link to="/settings" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+          Open theme settings
+        </Link>
+      </Card>
+
       <Card className="space-y-4">
         <div>
           <h2 className="font-bold">Your progress file</h2>
