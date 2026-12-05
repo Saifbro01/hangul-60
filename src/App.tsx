@@ -20,6 +20,7 @@ import ChallengePage from './pages/ChallengePage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
+import SettingsPage from './pages/SettingsPage';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -63,6 +64,8 @@ export default function App() {
         <Route path="/signup" element={<AuthPage mode="signup" />} />
         <Route path="/forgot" element={<AuthPage mode="forgot" />} />
         <Route path="/reset" element={<AuthPage mode="reset" />} />
+        {/* Theme Customizer: public so guests and signed-in users both get Appearance settings. */}
+        <Route path="/settings" element={<SettingsPage />} />
 
         <Route
           element={
