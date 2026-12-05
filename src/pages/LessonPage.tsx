@@ -63,10 +63,10 @@ export default function LessonPage() {
         <Link to="/lessons" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
           <ChevronLeft size={16} /> All lessons
         </Link>
-        <p className="mt-3 text-xs uppercase tracking-wider text-slate-400">
+        <p className="eyebrow mt-3">
           Day {lesson.day} · Module {lesson.module}
         </p>
-        <h1 className="mt-1 text-3xl font-extrabold">{lesson.title}</h1>
+        <h1 className="mt-2 text-[2.3rem] font-semibold leading-tight text-ivory">{lesson.title}</h1>
         <p className="mt-2 text-slate-400">{lesson.description}</p>
       </div>
 
@@ -89,7 +89,7 @@ export default function LessonPage() {
             aria-selected={tab === t.id}
             onClick={() => setTab(t.id)}
             className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition ${
-              tab === t.id ? 'bg-accent text-white shadow' : 'text-slate-400 hover:text-white'
+              tab === t.id ? 'bg-accent/20 font-semibold text-[#f3e3bd] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]' : 'text-slate-400 hover:text-ivory'
             }`}
           >
             {t.label}
@@ -146,7 +146,7 @@ export default function LessonPage() {
 
 function StepChip({ done, label }: { done: boolean; label: string }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${done ? 'border-success/40 bg-success/10 text-green-300' : 'border-white/10 text-slate-400'}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 ${done ? 'border-success/40 bg-success/10 text-jade' : 'border-white/10 text-slate-400'}`}>
       {done ? <CheckCircle2 size={14} /> : <Circle size={14} />} {label}
     </span>
   );
@@ -184,7 +184,7 @@ function ReadingTab({
           <h2 className="font-bold">Example sentences</h2>
           {lesson.examples.map((ex) => (
             <div key={ex.korean} className="rounded-xl bg-ink/60 p-4">
-              <p className="korean text-xl font-bold text-white">{ex.korean}</p>
+              <p className="korean text-xl font-semibold text-ivory">{ex.korean}</p>
               <p className="mt-1 text-sm text-slate-300">Bangla: {ex.bangla}</p>
               <p className="text-sm text-slate-400">English: {ex.english}</p>
               <div className="mt-2">
@@ -214,7 +214,7 @@ function ReadingTab({
             return (
               <Card key={v.korean} className="flex items-start justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="korean text-4xl font-bold text-white">{v.korean}</p>
+                  <p className="korean text-4xl font-semibold text-ivory">{v.korean}</p>
                   <p className="mt-1 text-sm text-electric">{v.romanization}</p>
                   <p className="text-sm text-slate-300">Bangla: {v.bangla}</p>
                   <p className="text-sm text-slate-400">English: {v.english}</p>
@@ -260,7 +260,7 @@ function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: bool
         {lesson.dialogue.map((line, i) => (
           <div key={i} className="rounded-xl bg-ink/60 p-4">
             <p className="text-xs uppercase tracking-wider text-slate-500">{line.speaker}</p>
-            <p className="korean mt-1 text-2xl font-bold text-white">{line.korean}</p>
+            <p className="korean mt-1 text-2xl font-semibold text-ivory">{line.korean}</p>
             <p className="mt-1 text-sm text-slate-400">{line.english}</p>
             {line.bangla && <p className="mt-1 text-xs text-slate-500">{line.bangla}</p>}
             <div className="mt-3">
@@ -314,7 +314,7 @@ function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['
                     onClick={() => setPicked((p) => ({ ...p, [qi]: oi }))}
                     className={`min-h-12 rounded-xl border px-4 py-2.5 text-left text-sm transition ${
                       answered && isRight
-                        ? 'border-success bg-success/15 text-green-200'
+                        ? 'border-success bg-jade/15 text-green-200'
                         : answered && choice === oi
                           ? 'border-red-500 bg-red-500/10 text-red-200'
                           : 'border-white/10 text-slate-300 hover:border-white/25'
@@ -326,7 +326,7 @@ function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['
               })}
             </div>
             {choice !== undefined && (
-              <p className={`text-sm ${choice === q.answer ? 'text-green-300' : 'text-amber-300'}`}>
+              <p className={`text-sm ${choice === q.answer ? 'text-jade' : 'text-amber-300'}`}>
                 {choice === q.answer ? 'Correct.' : `Not quite. The answer is: ${q.options[q.answer]}`}
               </p>
             )}
@@ -449,11 +449,11 @@ function TestTab({
                     onClick={() => setAnswers((a) => ({ ...a, [q.id]: oi }))}
                     className={`korean min-h-12 rounded-xl border px-4 py-3 text-left text-sm transition ${
                       showCorrect
-                        ? 'border-success bg-success/15 text-green-200'
+                        ? 'border-success bg-jade/15 text-green-200'
                         : showWrong
                           ? 'border-red-500 bg-red-500/10 text-red-200'
                           : selected
-                            ? 'border-accent bg-accent/15 text-white'
+                            ? 'border-accent bg-accent/15 text-[#f3e3bd]'
                             : 'border-white/10 bg-ink/40 text-slate-300 hover:border-white/25'
                     }`}
                   >
@@ -463,7 +463,7 @@ function TestTab({
               })}
             </div>
             {result && (
-              <p className={`text-sm ${isCorrect ? 'text-green-300' : 'text-amber-300'}`}>
+              <p className={`text-sm ${isCorrect ? 'text-jade' : 'text-amber-300'}`}>
                 {isCorrect ? 'Correct.' : `Answer: ${q.options[q.answer]}`}
               </p>
             )}
@@ -557,7 +557,7 @@ function WritingPractice({ exercise }: { exercise: WritingExercise }) {
         )}
       </div>
       {showHint && exercise.hint && <p className="text-sm text-slate-400">{exercise.hint}</p>}
-      {status === 'right' && <p className="text-sm text-green-300">Correct. Well done.</p>}
+      {status === 'right' && <p className="text-sm text-jade">Correct. Well done.</p>}
       {status === 'wrong' && (
         <p className="text-sm text-amber-300">
           Not quite. Check the word order and the endings, then try again. Example answer: {exercise.answers[0]}
