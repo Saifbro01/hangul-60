@@ -246,7 +246,7 @@ export default function RevisionPage() {
 
       {queue === null && (
         <p className="flex items-center justify-center gap-1.5 text-center text-xs text-slate-500">
-          <Check size={13} /> Reviews are saved on this device and sync when smart-revision tables are enabled.
+          <Check size={13} /> Reviews are saved on this device and sync to your account when you are signed in.
         </p>
       )}
     </div>
