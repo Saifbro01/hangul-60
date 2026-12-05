@@ -201,7 +201,7 @@ export function ExercisePlayer({
 
       <Card className="space-y-5">
         <div>
-          <h2 className="text-xl font-bold leading-snug text-white md:text-2xl">{current.prompt}</h2>
+          <h2 className="text-xl font-semibold leading-snug text-ivory md:text-2xl">{current.prompt}</h2>
           {current.instruction && <p className="mt-1 text-sm text-slate-400">{current.instruction}</p>}
         </div>
 
@@ -226,11 +226,11 @@ export function ExercisePlayer({
                   aria-pressed={isSelected}
                   className={`flex min-h-12 items-center gap-3 rounded-xl border px-4 py-3 text-left text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                     isAnswer
-                      ? 'border-success/60 bg-success/15 text-green-100'
+                      ? 'border-success/60 bg-jade/15 text-green-100'
                       : isWrong
                         ? 'border-red-400/60 bg-red-500/10 text-red-100'
                         : isSelected
-                          ? 'border-accent bg-accent/15 text-white'
+                          ? 'border-accent/60 bg-accent/15 text-[#f3e3bd]'
                           : 'border-white/10 bg-white/[.03] text-slate-200 hover:bg-white/[.07]'
                   }`}
                 >
@@ -246,12 +246,12 @@ export function ExercisePlayer({
 
         {current.type === 'fill-blank' && (
           <>
-            <p className="korean rounded-xl border border-white/10 bg-white/[.03] px-4 py-4 text-lg leading-relaxed text-white">
+            <p className="korean rounded-xl border border-white/10 bg-white/[.03] px-4 py-4 text-lg leading-relaxed text-ivory">
               {current.sentence.split('___').map((part, partIndex) => (
                 <span key={`${current.id}-part-${partIndex}`}>
                   {part}
                   {partIndex === 0 && (
-                    <span className="mx-1 inline-block min-w-10 rounded bg-accent/25 px-2 text-center text-violet-200">___</span>
+                    <span className="mx-1 inline-block min-w-10 rounded bg-accent/25 px-2 text-center text-accent">___</span>
                   )}
                 </span>
               ))}
@@ -270,11 +270,11 @@ export function ExercisePlayer({
                     aria-pressed={isSelected}
                     className={`min-h-12 rounded-xl border px-4 py-3 text-left text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                       isAnswer
-                        ? 'border-success/60 bg-success/15 text-green-100'
+                        ? 'border-success/60 bg-jade/15 text-green-100'
                         : isWrong
                           ? 'border-red-400/60 bg-red-500/10 text-red-100'
                           : isSelected
-                            ? 'border-accent bg-accent/15 text-white'
+                            ? 'border-accent/60 bg-accent/15 text-[#f3e3bd]'
                             : 'border-white/10 bg-white/[.03] text-slate-200 hover:bg-white/[.07]'
                     }`}
                   >
@@ -301,9 +301,9 @@ export function ExercisePlayer({
                       onClick={() => setMatchingLeft(pair.id)}
                       className={`korean min-h-12 w-full rounded-xl border px-3 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         isMatched
-                          ? 'border-success/60 bg-success/15 text-green-100'
+                          ? 'border-success/60 bg-jade/15 text-green-100'
                           : isSelected
-                            ? 'border-accent bg-accent/20 text-white'
+                            ? 'border-accent/60 bg-accent/20 text-[#f3e3bd]'
                             : 'border-white/10 bg-white/[.03] text-slate-200 hover:bg-white/[.07]'
                       }`}
                     >
@@ -323,7 +323,7 @@ export function ExercisePlayer({
                       onClick={() => pickRight(pair.id)}
                       className={`min-h-12 w-full rounded-xl border px-3 py-2 text-left text-sm font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                         isMatched
-                          ? 'border-success/60 bg-success/15 text-green-100'
+                          ? 'border-success/60 bg-jade/15 text-green-100'
                           : 'border-white/10 bg-white/[.03] text-slate-200 hover:bg-white/[.07] disabled:opacity-60'
                       }`}
                     >
@@ -399,14 +399,14 @@ export function ExercisePlayer({
                 autoCapitalize="off"
                 spellCheck={false}
                 placeholder="한국어로 입력하세요"
-                className="korean mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-white/[.04] px-4 py-3 text-lg text-white placeholder:text-slate-600 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/40"
+                className="korean mt-2 min-h-12 w-full rounded-xl border border-white/10 bg-white/[.04] px-4 py-3 text-lg text-ivory placeholder:text-slate-600 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/40"
               />
             </label>
             {current.hint && (
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                 {hintShown ? (
                   <span>
-                    Hint: <span className="text-violet-200">{current.hint}</span>
+                    Hint: <span className="text-accent">{current.hint}</span>
                   </span>
                 ) : (
                   <button
