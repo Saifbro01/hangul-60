@@ -22,7 +22,7 @@ import {
 const RATINGS: { rating: ReviewRating; label: string; tone: string }[] = [
   { rating: 'again', label: 'Again', tone: 'border-red-400/30 bg-red-500/10 text-red-100 hover:bg-red-500/20' },
   { rating: 'hard', label: 'Hard', tone: 'border-amber-300/30 bg-amber-400/10 text-amber-100 hover:bg-amber-400/20' },
-  { rating: 'good', label: 'Good', tone: 'border-violet-300/30 bg-violet-400/10 text-violet-100 hover:bg-violet-400/20' },
+  { rating: 'good', label: 'Good', tone: 'border-accent/30 bg-accent/10 text-[#f1e1bd] hover:bg-accent/20' },
   { rating: 'easy', label: 'Easy', tone: 'border-emerald-300/30 bg-emerald-400/10 text-emerald-100 hover:bg-emerald-400/20' },
 ];
 
@@ -76,17 +76,19 @@ export default function RevisionPage() {
 
   return (
     <div className="space-y-5">
-      <header className="glass-strong relative overflow-hidden rounded-3xl p-6 md:p-8">
-        <div className="pointer-events-none absolute -right-12 -top-16 h-48 w-48 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
+      <header className="glass-strong panel-sheen relative overflow-hidden rounded-[2rem] p-6 md:p-9">
+        <div className="pointer-events-none absolute -right-12 -top-16 h-56 w-56 rounded-full bg-accent/15 blur-3xl" aria-hidden="true" />
         <div className="relative">
-          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">
-            <Brain size={14} /> Smart revision
+          <p className="eyebrow flex items-center gap-2">
+            <Brain size={12} /> Smart revision
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-gradient">Revision</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+          <h1 className="mt-3 text-[2.5rem] font-semibold leading-[1.02] text-ivory md:text-[3rem]">
+            Remember <span className="italic gold-text">longer</span>
+          </h1>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#a9a295]">
             Cards come back exactly when you are about to forget them. Rate each answer honestly and the schedule adjusts.
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-5 flex flex-wrap gap-2">
             <Tag tone={due > 0 ? 'accent' : 'muted'}>{due} due today</Tag>
             <Tag tone="muted">{deck.length} in today&apos;s deck</Tag>
             {next && <Tag tone="muted">Next scheduled {next}</Tag>}
@@ -95,25 +97,25 @@ export default function RevisionPage() {
       </header>
 
       {queue === null && (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <Card className="p-4">
             <CalendarClock size={18} className="text-electric" />
-            <p className="mt-2 text-2xl font-extrabold text-white">{due}</p>
+            <p className="mt-2 text-2xl font-semibold text-ivory">{due}</p>
             <p className="text-xs text-slate-400">Cards due today</p>
           </Card>
           <Card className="p-4">
             <Target size={18} className="text-amber-300" />
-            <p className="mt-2 text-2xl font-extrabold text-white">{mistakes}</p>
+            <p className="mt-2 text-2xl font-semibold text-ivory">{mistakes}</p>
             <p className="text-xs text-slate-400">Words in mistake notebook</p>
           </Card>
           <Card className="p-4">
             <Flame size={18} className="text-orange-300" />
-            <p className="mt-2 text-2xl font-extrabold text-white">{challenge ? `${challenge.score}/${challenge.total}` : 'Open'}</p>
+            <p className="mt-2 text-2xl font-semibold text-ivory">{challenge ? `${challenge.score}/${challenge.total}` : 'Open'}</p>
             <p className="text-xs text-slate-400">Today&apos;s challenge</p>
           </Card>
           <Card className="p-4">
-            <Sparkles size={18} className="text-violet-300" />
-            <p className="mt-2 truncate text-sm font-bold text-white">
+            <Sparkles size={18} className="text-accent" />
+            <p className="mt-2 truncate text-sm font-semibold text-ivory">
               {skills[0] ? SKILL_LABELS[skills[0].type] ?? skills[0].type : 'Not enough data'}
             </p>
             <p className="text-xs text-slate-400">{skills[0] ? `${skills[0].accuracy}% accuracy · weakest skill` : 'Practise to unlock insights'}</p>
@@ -125,7 +127,7 @@ export default function RevisionPage() {
         <Card className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-lg font-bold text-white">Today&apos;s plan</h2>
+              <h2 className="text-lg font-semibold text-ivory">Today&apos;s plan</h2>
               <p className="mt-1 text-sm text-slate-400">
                 {due > 0
                   ? `${due} card${due === 1 ? ' is' : 's are'} due. A short session keeps the schedule on track.`
@@ -221,10 +223,10 @@ export default function RevisionPage() {
         </div>
       ) : (
         <Card className="space-y-3 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-success/15 text-green-300">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-jade/15 text-jade">
             <Trophy size={26} />
           </div>
-          <p className="text-2xl font-bold text-white">Session complete</p>
+          <p className="text-2xl font-semibold text-ivory">Session complete</p>
           <p className="text-slate-400">You reviewed {reviewed} card{reviewed === 1 ? '' : 's'}. {dueTomorrow(state, today)} due tomorrow.</p>
           <div className="flex flex-wrap justify-center gap-2">
             <Button variant="secondary" onClick={start}>
@@ -232,7 +234,7 @@ export default function RevisionPage() {
             </Button>
             <Link
               to="/challenge"
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-gradient-to-r from-accent to-electric px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[linear-gradient(135deg,#f6e6bd,#d9b878_55%,#c19a5c)] px-4 py-2 text-sm font-bold text-[#191307] shadow-[0_12px_28px_-14px_rgba(217,184,120,.8)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               Daily challenge <ArrowRight size={16} />
             </Link>
