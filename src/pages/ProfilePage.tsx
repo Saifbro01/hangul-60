@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
+import { AdSlot } from '../components/AdSlot';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
@@ -247,6 +248,8 @@ export default function ProfilePage() {
           <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
         </div>
       </Card>
+
+      <AdSlot placement="profile" className="mx-auto max-w-3xl" />
 
       <Card className="space-y-4 border-red-500/20">
         <div>

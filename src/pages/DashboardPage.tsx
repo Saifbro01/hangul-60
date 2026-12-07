@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { AdSlot } from '../components/AdSlot';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
@@ -443,6 +444,8 @@ export default function DashboardPage() {
       </div>
 
       {sync === 'syncing' && <Skeleton className="h-4 w-1/3" />}
+
+      <AdSlot placement="dashboard" className="mx-auto max-w-3xl" />
     </div>
   );
 }
