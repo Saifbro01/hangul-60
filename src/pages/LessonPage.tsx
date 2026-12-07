@@ -2,12 +2,29 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Bookmark, BookmarkCheck, CheckCircle2, ChevronLeft, Circle, Lightbulb } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { getLesson, buildQuiz, PASS_PERCENT, LESSONS } from '../data/lessons';
 import { AudioPanel, KoreanPlayer } from '../components/AudioControls';
 import { SpeechChallenge } from '../components/SpeakingPanel';
 import { Button, Card, EmptyState, ProgressBar, Tag, useToast } from '../components/ui';
 import { lessonOf } from '../utils/progressState';
 import { normalizeKorean } from '../utils/speechFeedback';
+import {
+  lessonChallenge,
+  lessonDescription,
+  lessonDialogueLines,
+  lessonExplain,
+  lessonHomework,
+  lessonListeningQuestions,
+  lessonObjectives,
+  lessonRealLife,
+  lessonRoleplay,
+  lessonTitle,
+  lessonWriting,
+  quizInstruction,
+  quizPrompt,
+} from '../lib/lessonText';
+import type { Language } from '../lib/i18n';
 import type { LessonData, QuizQuestion, WritingExercise } from '../types';
 
 type Tab = 'reading' | 'listening' | 'speaking' | 'test' | 'homework';
@@ -24,6 +41,8 @@ export default function LessonPage() {
   const dayNum = Number(day);
   const lesson = getLesson(dayNum);
   const { state, setFlag, recordQuiz, toggleBookmark, addStudyMinute, setLastLesson } = useProgress();
+  const { settings } = useSettings();
+  const language = settings.language;
   const { show } = useToast();
   const [tab, setTab] = useState<Tab>('reading');
 
@@ -66,8 +85,8 @@ export default function LessonPage() {
         <p className="eyebrow mt-3">
           Day {lesson.day} · Module {lesson.module}
         </p>
-        <h1 className="mt-2 text-[2.3rem] font-semibold leading-tight text-ivory">{lesson.title}</h1>
-        <p className="mt-2 text-slate-400">{lesson.description}</p>
+        <h1 className="mt-2 text-[2.3rem] font-semibold leading-tight text-ivory">{lessonTitle(lesson, language)}</h1>
+        <p className="mt-2 text-slate-400">{lessonDescription(lesson, language)}</p>
       </div>
 
       <Card className="space-y-4">
@@ -100,21 +119,21 @@ export default function LessonPage() {
       {tab === 'reading' && (
         <ReadingTab
           lesson={lesson}
+          language={language}
           done={lp.reading}
           onDone={() => setFlag(dayNum, 'reading')}
           bookmarks={state.bookmarks}
           toggleBookmark={toggleBookmark}
         />
       )}
-      {tab === 'listening' && (
-        <ListeningTab lesson={lesson} done={lp.listening} onDone={() => setFlag(dayNum, 'listening')} />
-      )}
+      {tab === 'listening' && <ListeningTab lesson={lesson} language={language} done={lp.listening} onDone={() => setFlag(dayNum, 'listening')} />}
       {tab === 'speaking' && (
-        <SpeakingTab lesson={lesson} done={lp.speaking} onDone={() => setFlag(dayNum, 'speaking')} />
+        <SpeakingTab lesson={lesson} language={language} done={lp.speaking} onDone={() => setFlag(dayNum, 'speaking')} />
       )}
       {tab === 'test' && (
         <TestTab
           lesson={lesson}
+          language={language}
           bestPercent={lp.quizBest}
           onSubmit={(score, total, wrong) => {
             recordQuiz(dayNum, score, total, wrong);
@@ -126,7 +145,7 @@ export default function LessonPage() {
           }}
         />
       )}
-      {tab === 'homework' && <HomeworkTab lesson={lesson} />}
+      {tab === 'homework' && <HomeworkTab lesson={lesson} language={language} />}
 
       <div className="flex flex-wrap justify-between gap-3 pt-4">
         {prev ? (
@@ -155,12 +174,14 @@ function StepChip({ done, label }: { done: boolean; label: string }) {
 /* ---------- Reading ---------- */
 function ReadingTab({
   lesson,
+  language,
   done,
   onDone,
   bookmarks,
   toggleBookmark,
 }: {
   lesson: LessonData;
+  language: Language;
   done: boolean;
   onDone: () => void;
   bookmarks: { korean: string }[];
@@ -170,10 +191,9 @@ function ReadingTab({
     <div className="space-y-5">
       <Card className="space-y-3">
         <h2 className="font-bold">Grammar explanation</h2>
-        <p className="text-slate-200">{lesson.explainEn}</p>
-        <p className="text-slate-300 leading-relaxed">{lesson.explainBn}</p>
+        <p className="text-slate-200">{lessonExplain(lesson, language)}</p>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-400">
-          {lesson.objectives.map((o) => (
+          {lessonObjectives(lesson, language).map((o) => (
             <li key={o}>{o}</li>
           ))}
         </ul>
@@ -185,8 +205,8 @@ function ReadingTab({
           {lesson.examples.map((ex) => (
             <div key={ex.korean} className="rounded-xl bg-ink/60 p-4">
               <p className="korean text-xl font-semibold text-ivory">{ex.korean}</p>
-              <p className="mt-1 text-sm text-slate-300">Bangla: {ex.bangla}</p>
-              <p className="text-sm text-slate-400">English: {ex.english}</p>
+              <p className="mt-1 text-sm text-slate-300">{language === 'bn' ? ex.bangla : ex.english}</p>
+              {language === 'bn' && ex.english && <p className="text-sm text-slate-400">{ex.english}</p>}
               <div className="mt-2">
                 <KoreanPlayer text={ex.korean} compact />
               </div>
@@ -195,11 +215,11 @@ function ReadingTab({
         </Card>
       )}
 
-      {lesson.realLife && lesson.realLife.length > 0 && (
+      {lessonRealLife(lesson, language).length > 0 && (
         <Card className="space-y-2">
           <h2 className="font-bold">Real-life usage</h2>
           <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300">
-            {lesson.realLife.map((r) => (
+            {lessonRealLife(lesson, language).map((r) => (
               <li key={r}>{r}</li>
             ))}
           </ul>
@@ -216,8 +236,8 @@ function ReadingTab({
                 <div className="min-w-0">
                   <p className="korean text-4xl font-semibold text-ivory">{v.korean}</p>
                   <p className="mt-1 text-sm text-electric">{v.romanization}</p>
-                  <p className="text-sm text-slate-300">Bangla: {v.bangla}</p>
-                  <p className="text-sm text-slate-400">English: {v.english}</p>
+                  <p className="text-sm text-slate-300">{language === 'bn' ? v.bangla : v.english}</p>
+                  <p className="text-sm text-slate-400">{language === 'bn' ? v.english : v.bangla}</p>
                   <div className="mt-3">
                     <KoreanPlayer text={v.korean} compact />
                   </div>
@@ -246,7 +266,7 @@ function ReadingTab({
 }
 
 /* ---------- Listening ---------- */
-function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: boolean; onDone: () => void }) {
+function ListeningTab({ lesson, language, done, onDone }: { lesson: LessonData; language: Language; done: boolean; onDone: () => void }) {
   const [heard, setHeard] = useState(false);
   return (
     <div className="space-y-5">
@@ -261,8 +281,10 @@ function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: bool
           <div key={i} className="rounded-xl bg-ink/60 p-4">
             <p className="text-xs uppercase tracking-wider text-slate-500">{line.speaker}</p>
             <p className="korean mt-1 text-2xl font-semibold text-ivory">{line.korean}</p>
-            <p className="mt-1 text-sm text-slate-400">{line.english}</p>
-            {line.bangla && <p className="mt-1 text-xs text-slate-500">{line.bangla}</p>}
+            <p className="mt-1 text-sm text-slate-400">{language === 'bn' ? line.bangla ?? line.english : line.english}</p>
+            {language === 'bn'
+              ? line.bangla && <p className="mt-1 text-xs text-slate-500">{line.english}</p>
+              : line.bangla && <p className="mt-1 text-xs text-slate-500">{line.bangla}</p>}
             <div className="mt-3">
               <KoreanPlayer text={line.korean} compact onPlay={() => setHeard(true)} />
             </div>
@@ -271,7 +293,7 @@ function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: bool
       </Card>
 
       {lesson.listeningQuestions && lesson.listeningQuestions.length > 0 && (
-        <ListeningQuestions questions={lesson.listeningQuestions} />
+        <ListeningQuestions questions={lesson.listeningQuestions} language={language} />
       )}
 
       <Card className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
@@ -287,7 +309,13 @@ function ListeningTab({ lesson, done, onDone }: { lesson: LessonData; done: bool
 }
 
 /** Listening comprehension questions: play a line, choose the answer, get instant feedback. Not stored. */
-function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['listeningQuestions']> }) {
+function ListeningQuestions({
+  questions,
+  language,
+}: {
+  questions: NonNullable<LessonData['listeningQuestions']>;
+  language: Language;
+}) {
   const [picked, setPicked] = useState<Record<number, number>>({});
   return (
     <Card className="space-y-5">
@@ -297,11 +325,14 @@ function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['
       </div>
       {questions.map((q, qi) => {
         const choice = picked[qi];
+        const question = language === 'bn' ? q.questionBn ?? q.question : q.question;
+        const instruction = language === 'bn' ? q.instructionBn ?? q.instruction ?? q.question : q.instruction ?? '';
         return (
           <div key={qi} className="space-y-3 rounded-xl bg-ink/60 p-4">
             <p className="font-semibold">
-              {qi + 1}. {q.question}
+              {qi + 1}. {question}
             </p>
+            {instruction && <p className="text-xs text-slate-400">{instruction}</p>}
             {q.speak && <KoreanPlayer text={q.speak} compact />}
             <div className="grid gap-2 sm:grid-cols-2">
               {q.options.map((opt, oi) => {
@@ -338,7 +369,7 @@ function ListeningQuestions({ questions }: { questions: NonNullable<LessonData['
 }
 
 /* ---------- Speaking ---------- */
-function SpeakingTab({ lesson, done, onDone }: { lesson: LessonData; done: boolean; onDone: () => void }) {
+function SpeakingTab({ lesson, language, done, onDone }: { lesson: LessonData; language: Language; done: boolean; onDone: () => void }) {
   const [attempted, setAttempted] = useState(false);
   const [practised, setPractised] = useState(false);
   const drills = useMemo(() => lesson.vocabulary.slice(0, 6), [lesson]);
@@ -351,7 +382,7 @@ function SpeakingTab({ lesson, done, onDone }: { lesson: LessonData; done: boole
           {drills.map((v) => (
             <div key={v.korean} className="rounded-xl bg-ink/60 p-4">
               <p className="korean text-2xl font-bold">{v.korean}</p>
-              <p className="text-xs text-slate-400">{v.romanization} · {v.english}</p>
+              <p className="text-xs text-slate-400">{v.romanization} · {language === 'bn' ? v.bangla : v.english}</p>
               <div className="mt-2">
                 <KoreanPlayer text={v.korean} compact />
               </div>
@@ -361,13 +392,15 @@ function SpeakingTab({ lesson, done, onDone }: { lesson: LessonData; done: boole
       </Card>
 
       <Card className="space-y-2">
-        <p className="text-xs uppercase tracking-wider text-slate-400">Roleplay · {lesson.roleplay.scenario}</p>
-        <p className="text-slate-200">{lesson.roleplay.prompt}</p>
+        <p className="text-xs uppercase tracking-wider text-slate-400">
+          Roleplay · {lessonRoleplay(lesson, language).scenario}
+        </p>
+        <p className="text-slate-200">{lessonRoleplay(lesson, language).prompt}</p>
       </Card>
 
       <SpeechChallenge
-        target={lesson.challenge.target}
-        prompt={lesson.challenge.prompt}
+        target={lesson.challengeBn?.target ?? lesson.challenge.target}
+        prompt={lessonChallenge(lesson, language).prompt}
         onAttempt={() => setAttempted(true)}
       />
 
@@ -392,10 +425,12 @@ function SpeakingTab({ lesson, done, onDone }: { lesson: LessonData; done: boole
 /* ---------- Daily test ---------- */
 function TestTab({
   lesson,
+  language,
   bestPercent,
   onSubmit,
 }: {
   lesson: LessonData;
+  language: Language;
   bestPercent: number | null;
   onSubmit: (score: number, total: number, wrong: string[]) => void;
 }) {
@@ -435,7 +470,8 @@ function TestTab({
         return (
           <Card key={q.id} className="space-y-3">
             <p className="text-xs text-slate-500">Question {i + 1} · {q.kind === 'listening' ? 'Listening' : 'Multiple choice'}</p>
-            <p className="font-semibold">{q.prompt}</p>
+            <p className="font-semibold">{quizPrompt(q, language)}</p>
+            {quizInstruction(q, language) && <p className="text-xs text-slate-400">{quizInstruction(q, language)}</p>}
             {q.kind === 'listening' && q.speak && <KoreanPlayer text={q.speak} compact />}
             <div className="grid gap-2 sm:grid-cols-2">
               {q.options.map((opt, oi) => {
@@ -494,16 +530,18 @@ function TestTab({
 }
 
 /* ---------- Homework and writing ---------- */
-function HomeworkTab({ lesson }: { lesson: LessonData }) {
+function HomeworkTab({ lesson, language }: { lesson: LessonData; language: Language }) {
+  const homework = lessonHomework(lesson, language);
+  const writing = lessonWriting(lesson, language);
   const items = [
-    { title: 'Vocabulary revision', text: lesson.homework.vocabulary },
-    { title: 'Reading assignment', text: lesson.homework.reading },
-    { title: 'Listening assignment', text: lesson.homework.listening },
-    { title: 'Speaking assignment', text: lesson.homework.speaking },
+    { title: 'Vocabulary revision', text: homework.vocabulary },
+    { title: 'Reading assignment', text: homework.reading },
+    { title: 'Listening assignment', text: homework.listening },
+    { title: 'Speaking assignment', text: homework.speaking },
   ];
   return (
     <div className="space-y-5">
-      {lesson.writing && <WritingPractice exercise={lesson.writing} />}
+      {writing && <WritingPractice exercise={writing} language={language} />}
       <div className="grid gap-3 md:grid-cols-2">
         {items.map((h) => (
           <Card key={h.title}>
@@ -517,7 +555,7 @@ function HomeworkTab({ lesson }: { lesson: LessonData }) {
 }
 
 /** Korean typing practice. Spaces and punctuation are ignored when checking. Nothing is saved. */
-function WritingPractice({ exercise }: { exercise: WritingExercise }) {
+function WritingPractice({ exercise, language }: { exercise: WritingExercise; language: string }) {
   const [text, setText] = useState('');
   const [status, setStatus] = useState<'idle' | 'right' | 'wrong'>('idle');
   const [showHint, setShowHint] = useState(false);
@@ -532,7 +570,7 @@ function WritingPractice({ exercise }: { exercise: WritingExercise }) {
     <Card className="space-y-4">
       <div>
         <h2 className="font-bold">Writing practice</h2>
-        <p className="mt-1 text-slate-200">{exercise.prompt}</p>
+        <p className="mt-1 text-slate-200">{language === 'bn' && exercise.promptBn ? exercise.promptBn : exercise.prompt}</p>
       </div>
       <label className="block text-sm">
         <span className="sr-only">Your Korean answer</span>
@@ -556,7 +594,9 @@ function WritingPractice({ exercise }: { exercise: WritingExercise }) {
           </Button>
         )}
       </div>
-      {showHint && exercise.hint && <p className="text-sm text-slate-400">{exercise.hint}</p>}
+      {showHint && (language === 'bn' && exercise.hintBn ? exercise.hintBn : exercise.hint) && (
+        <p className="text-sm text-slate-400">{language === 'bn' && exercise.hintBn ? exercise.hintBn : exercise.hint}</p>
+      )}
       {status === 'right' && <p className="text-sm text-jade">Correct. Well done.</p>}
       {status === 'wrong' && (
         <p className="text-sm text-amber-300">

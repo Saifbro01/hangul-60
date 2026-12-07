@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookOpen, CheckCircle2, ChevronRight, Lock, Sparkles, Trophy } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { STAGES, UNITS, readCheckpointScore, stageProgress, unitProgress } from '../engine/curriculum';
 import type { EngineStage, EngineUnit } from '../engine/types';
 import { Card, ProgressBar, Tag } from '../components/ui';
+import { lessonDescription, lessonTitle, stageDescription, stageTitle } from '../lib/lessonText';
+import type { Language } from '../lib/i18n';
 
-function StageTab({ stage, active, onClick }: { stage: EngineStage; active: boolean; onClick: () => void }) {
+function StageTab({ stage, active, onClick, language }: { stage: EngineStage; active: boolean; onClick: () => void; language: Language }) {
   return (
     <button
       type="button"
@@ -18,13 +21,13 @@ function StageTab({ stage, active, onClick }: { stage: EngineStage; active: bool
           : 'border-white/10 bg-white/[.03] text-slate-400 hover:bg-white/[.06] hover:text-slate-200'
       }`}
     >
-      <span className="block text-sm font-bold">{stage.title}</span>
+      <span className="block text-sm font-bold">{stageTitle(stage, language)}</span>
       <span className="korean block text-[11px] text-violet-300/80">{stage.korean}</span>
     </button>
   );
 }
 
-function UnitCard({ unit }: { unit: EngineUnit }) {
+function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) {
   const { state } = useProgress();
   const progress = unitProgress(state, unit);
   const checkpoint = readCheckpointScore(unit.module);
@@ -61,8 +64,8 @@ function UnitCard({ unit }: { unit: EngineUnit }) {
                 {done ? <CheckCircle2 size={16} /> : lesson.day}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-sm font-semibold text-slate-100">{lesson.title}</span>
-                <span className="block truncate text-xs text-slate-500">{lesson.description}</span>
+                <span className="block truncate text-sm font-semibold text-slate-100">{lessonTitle(lesson, language)}</span>
+                <span className="block truncate text-xs text-slate-500">{lessonDescription(lesson, language)}</span>
               </span>
               <ChevronRight size={16} className="shrink-0 text-slate-600 transition group-hover:translate-x-0.5 group-hover:text-violet-300" />
             </Link>
@@ -99,6 +102,8 @@ function UnitCard({ unit }: { unit: EngineUnit }) {
 
 export default function LearnPathPage() {
   const { state } = useProgress();
+  const { settings } = useSettings();
+  const language = settings.language;
   const [activeStage, setActiveStage] = useState(STAGES[0].id);
   const stage = STAGES.find((item) => item.id === activeStage) ?? STAGES[0];
   const stageStats = stageProgress(state, stage);
@@ -142,16 +147,16 @@ export default function LearnPathPage() {
 
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Learning stages">
         {STAGES.map((item) => (
-          <StageTab key={item.id} stage={item} active={item.id === stage.id} onClick={() => setActiveStage(item.id)} />
+          <StageTab key={item.id} stage={item} active={item.id === stage.id} onClick={() => setActiveStage(item.id)} language={language} />
         ))}
       </div>
 
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h2 className="text-xl font-bold text-white">
-            {stage.title} <span className="korean text-base font-medium text-violet-300/80">{stage.korean}</span>
+            {stageTitle(stage, language)} <span className="korean text-base font-medium text-violet-300/80">{stage.korean}</span>
           </h2>
-          <p className="mt-1 text-sm text-slate-400">{stage.description}</p>
+          <p className="mt-1 text-sm text-slate-400">{stageDescription(stage, language)}</p>
         </div>
         <span className="text-xs font-semibold text-slate-400">
           {stageStats.done}/{stageStats.total} lessons · {stageStats.percent}%
@@ -160,7 +165,7 @@ export default function LearnPathPage() {
 
       <div className="space-y-4">
         {units.map((unit) => (
-          <UnitCard key={unit.id} unit={unit} />
+          <UnitCard key={unit.id} unit={unit} language={language} />
         ))}
       </div>
     </div>

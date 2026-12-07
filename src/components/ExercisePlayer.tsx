@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Check, CheckCircle2, Lightbulb, XCircle } from 'lucide-react';
 import { Button, Card, ProgressBar, Tag } from './ui';
 import { KoreanPlayer } from './AudioControls';
+import { useSettings } from '../contexts/SettingsContext';
+import type { Language } from '../lib/i18n';
 import type { Exercise, SessionResult } from '../engine/types';
 import { normalizeKorean } from '../utils/speechFeedback';
 
@@ -61,6 +63,8 @@ export function ExercisePlayer({
   const [score, setScore] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { settings } = useSettings();
+  const language = settings.language as Language;
 
   const rightPairs = useMemo(
     () => (current?.type === 'matching' ? [...current.pairs].reverse() : []),
@@ -201,8 +205,10 @@ export function ExercisePlayer({
 
       <Card className="space-y-5">
         <div>
-          <h2 className="text-xl font-semibold leading-snug text-ivory md:text-2xl">{current.prompt}</h2>
-          {current.instruction && <p className="mt-1 text-sm text-slate-400">{current.instruction}</p>}
+          <h2 className="text-xl font-semibold leading-snug text-ivory md:text-2xl">{language === 'bn' && current.promptBn ? current.promptBn : current.prompt}</h2>
+          {((language === 'bn' && current.instructionBn) || current.instruction) && (
+            <p className="mt-1 text-sm text-slate-400">{language === 'bn' && current.instructionBn ? current.instructionBn : current.instruction}</p>
+          )}
         </div>
 
         {current.type === 'listening' && (

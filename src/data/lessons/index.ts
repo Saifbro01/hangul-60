@@ -90,6 +90,7 @@ export function buildFinalExam(): QuizQuestion[] {
       id: `final-q-${i}`,
       kind: 'mcq' as const,
       prompt: askMeaning ? `What does "${item.korean}" mean?` : `How is "${item.korean}" pronounced (romanized)?`,
+      promptBn: askMeaning ? `“${item.korean}” শব্দের অর্থ কী?` : `“${item.korean}” কীভাবে উচ্চারণ করা হয় (রোমানাইজেশন)?`,
       options,
       answer: options.indexOf(correct),
       wordKorean: item.korean,
@@ -131,6 +132,9 @@ export function buildQuiz(lesson: LessonData): QuizQuestion[] {
       prompt: askMeaning
         ? `What does "${item.korean}" mean?`
         : `How is "${item.korean}" pronounced (romanized)?`,
+      promptBn: askMeaning
+        ? `“${item.korean}” শব্দের অর্থ কী?`
+        : `“${item.korean}” কীভাবে উচ্চারণ করা হয় (রোমানাইজেশন)?`,
       options,
       answer: options.indexOf(correct),
       wordKorean: item.korean,
@@ -145,6 +149,7 @@ export function buildQuiz(lesson: LessonData): QuizQuestion[] {
       id: `listen-${lesson.day}-${i}`,
       kind: 'listening',
       prompt: '🔊 Listen and choose the Korean word you hear.',
+      promptBn: '🔊 শুনে সঠিক কোরিয়ান শব্দ বাছাই করুন।',
       speak: item.korean,
       options,
       answer: options.indexOf(item.korean),

@@ -16,10 +16,16 @@ export const MODULE1: LessonData[] = [
     day: 1,
     module: 1,
     title: 'Vowels: the first 10 letters',
+    titleBn: 'স্বর: প্রথম ১০টি অক্ষর',
     description: 'Learn the 10 basic vowel letters and their sounds.',
+    descriptionBn: '১০টি মৌলিক স্বর অক্ষর এবং তাদের উচ্চারণ শিখুন।',
     objectives: [
       'Recognise the vowels ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ ㅑ ㅕ ㅛ ㅠ',
       'Pronounce each vowel slowly and clearly',
+    ],
+    objectivesBn: [
+      '১০টি স্বর অক্ষর চিনতে শিখুন',
+      'প্রতিটি স্বর ধীরে ও স্পষ্টভাবে উচ্চারণ করুন',
     ],
     explainEn:
       'Hangul has 24 basic letters: 14 consonants and 10 vowels. Vowels such as ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ are short lines. ㅑ ㅕ ㅛ ㅠ add a "y" sound. A syllable always needs a consonant, so the silent ㅇ is used before a vowel when there is no consonant.',
@@ -45,22 +51,39 @@ export const MODULE1: LessonData[] = [
       scenario: 'Sound practice with a teacher',
       prompt: 'Say each vowel after the teacher, then say them in a different order.',
     },
+    roleplayBn: {
+      scenario: 'শিক্ষকের সাথে উচ্চারণ অনুশীলন',
+      prompt: 'শিক্ষকের পর শুনে প্রতিটি স্বর বলুন, তারপর আলাদা ক্রমে বলুন।',
+    },
     challenge: { prompt: 'Say the syllable "a" clearly.', target: '아' },
+    challengeBn: { prompt: 'সিলেবল "আ" স্পষ্টভাবে বলুন।', target: '아' },
     homework: hw(
       'Write each of the 10 vowels three times and say its sound aloud.',
       'Read the vowel table from top to bottom, aloud, twice.',
       'Listen to the vowel dialogue twice and repeat each sound.',
       'Record yourself saying 아 어 오 우 으 이 and listen back.',
     ),
+    homeworkBn: {
+      vocabulary: '১০টি স্বর লিখে তাদের উচ্চারণ বলুন।',
+      reading: 'মাথার উপর থেকে নিচে স্বর টেবিলটা জোরে পড়ুন, দুইবার।',
+      listening: 'স্বরের সংলাপটা দুইবার শুনে প্রতিটি উচ্চারণ দুইবার করুন।',
+      speaking: 'আ ও অ ও উ উ ই — নিজের কাছে নিজেকে রেকর্ড করে শুনুন।',
+    },
   },
   {
     day: 2,
     module: 1,
     title: 'Consonants: the first 10 letters',
+    titleBn: 'ব্যঞ্জন: প্রথম ১০টি অক্ষর',
     description: 'Learn 10 basic consonants and how they sound at the start of a syllable.',
+    descriptionBn: '১০টি মৌলিক ব্যঞ্জন অক্ষর এবং সিলেবলের শুরুতে তাদের উচ্চারণ শিখুন।',
     objectives: [
       'Recognise the consonants ㄱ ㄴ ㄷ ㄹ ㅁ ㅂ ㅅ ㅇ ㅈ ㅎ',
       'Know that ㅇ is silent at the start of a syllable',
+    ],
+    objectivesBn: [
+      '১০টি ব্যঞ্জন অক্ষর চিনতে শিখুন',
+      'সিলেবলের শুরুতে ㅇ নীরব হয় — সেটা জানতে শিখুন',
     ],
     explainEn:
       'Consonants change sound depending on position. ㄱ, ㄷ, ㅂ, ㅈ are often "g/d/b/j" at the start of a word and "k/t/p/t" in the middle. ㅇ is silent at the start of a syllable and sounds like "ng" at the end.',

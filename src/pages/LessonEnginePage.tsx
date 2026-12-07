@@ -15,10 +15,13 @@ import {
   Trophy,
 } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useToast } from '../components/ui';
 import { Button, Card, EmptyState, ProgressBar, Tag } from '../components/ui';
 import { KoreanPlayer } from '../components/AudioControls';
 import { ExercisePlayer } from '../components/ExercisePlayer';
+import { lessonDescription, lessonObjectives, lessonTitle, stageDescription, stageTitle } from '../lib/lessonText';
+import type { Language } from '../lib/i18n';
 import {
   PASS_PERCENT,
   buildLessonExercises,
@@ -38,6 +41,8 @@ export default function LessonEnginePage() {
   const lesson = getEngineLesson(dayNum);
   const { state, setFlag, recordQuiz, recordSkills } = useProgress();
   const { show } = useToast();
+  const { settings } = useSettings();
+  const language = settings.language;
   const [tab, setTab] = useState<Tab>('learn');
   const [result, setResult] = useState<SessionResult | null>(null);
   const [sessionKey, setSessionKey] = useState(0);
@@ -99,8 +104,8 @@ export default function LessonEnginePage() {
           <p className="eyebrow">
             Module {lesson.module} · Day {lesson.day}
           </p>
-          <h1 className="mt-1 text-2xl font-semibold text-ivory md:text-3xl">{lesson.title}</h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{lesson.description}</p>
+          <h1 className="mt-1 text-2xl font-semibold text-ivory md:text-3xl">{lessonTitle(lesson, language)}</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">{lessonDescription(lesson, language)}</p>
           {progress && (
             <div className="mt-4 max-w-md">
               <ProgressBar value={progress.percent} label={`Module progress · ${progress.done}/${progress.total} lessons`} />
@@ -142,7 +147,7 @@ export default function LessonEnginePage() {
                 <Sparkles size={18} className="text-accent" /> What you will learn
               </h2>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
-                {lesson.objectives.map((objective) => (
+                {lessonObjectives(lesson, language).map((objective) => (
                   <li key={objective} className="flex items-start gap-2 text-sm text-slate-300">
                     <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-accent" />
                     <span>{objective}</span>
@@ -193,8 +198,8 @@ export default function LessonEnginePage() {
                     <div className="min-w-0">
                       <p className="korean text-lg font-semibold text-ivory">{word.korean}</p>
                       <p className="text-xs text-accent/80">{word.romanization}</p>
-                      <p className="mt-1 text-sm text-slate-300">{word.english}</p>
-                      <p className="text-xs text-slate-500">{word.bangla}</p>
+                      <p className="mt-1 text-sm text-slate-300">{language === 'bn' ? word.bangla : word.english}</p>
+                      <p className="text-xs text-slate-500">{language === 'bn' ? word.english : word.bangla}</p>
                     </div>
                     <KoreanPlayer text={word.korean} compact />
                   </div>
@@ -213,8 +218,8 @@ export default function LessonEnginePage() {
                   <div key={example.korean} className="flex items-start justify-between gap-3 rounded-xl border border-white/10 bg-white/[.025] p-3">
                     <div className="min-w-0">
                       <p className="korean text-base font-semibold text-white">{example.korean}</p>
-                      <p className="mt-1 text-sm text-slate-300">{example.english}</p>
-                      <p className="text-xs text-slate-500">{example.bangla}</p>
+                      <p className="mt-1 text-sm text-slate-300">{language === 'bn' ? example.bangla : example.english}</p>
+                      {language === 'bn' && <p className="text-xs text-slate-500">{example.english}</p>}
                     </div>
                     <KoreanPlayer text={example.korean} compact />
                   </div>
@@ -233,8 +238,10 @@ export default function LessonEnginePage() {
                   <div className="min-w-0">
                     <p className="text-xs font-semibold uppercase tracking-wide text-accent/80">{line.speaker}</p>
                     <p className="korean mt-0.5 text-base font-semibold text-white">{line.korean}</p>
-                    <p className="text-sm text-slate-300">{line.english}</p>
-                    {line.bangla && <p className="text-xs text-slate-500">{line.bangla}</p>}
+                    <p className="text-sm text-slate-300">{language === 'bn' ? line.bangla ?? line.english : line.english}</p>
+                    {language === 'bn'
+                      ? line.bangla && <p className="text-xs text-slate-500">{line.english}</p>
+                      : line.bangla && <p className="text-xs text-slate-500">{line.bangla}</p>}
                   </div>
                   <KoreanPlayer text={line.korean} compact />
                 </div>

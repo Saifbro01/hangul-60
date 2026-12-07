@@ -20,8 +20,12 @@ interface ExerciseBase {
   type: ExerciseType;
   /** The question shown above the answer area. */
   prompt: string;
+  /** Optional Bangla version of the question. */
+  promptBn?: string;
   /** Optional short instruction, e.g. "Choose one answer". */
   instruction?: string;
+  /** Optional Bangla version of the instruction. */
+  instructionBn?: string;
   /** Korean word this exercise tests. Wrong answers feed the mistake notebook. */
   wordKorean?: string;
   explanation?: ExerciseExplanation;
@@ -110,6 +114,8 @@ export interface EngineStage {
   title: string;
   korean: string;
   description: string;
+  titleBn?: string;
+  descriptionBn?: string;
   modules: number[];
 }
 
@@ -129,6 +135,8 @@ export interface EngineCheckpoint {
   title: string;
   description: string;
   lessonDays: number[];
+  titleBn?: string;
+  descriptionBn?: string;
 }
 
 export interface CheckpointScore {
