@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { ArrowRight, Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
@@ -12,6 +13,7 @@ import { deleteRemoteProgress } from '../services/progressService';
 export default function ProfilePage() {
   const { user, configured, fullName, updateName, signOut } = useAuth();
   const { state, replaceState, resetState } = useProgress();
+  const { t } = useSettings();
   const { show } = useToast();
   const navigate = useNavigate();
 
@@ -108,8 +110,8 @@ export default function ProfilePage() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="eyebrow">Your account</p>
-        <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">Profile</h1>
+        <p className="eyebrow">{t('Your account')}</p>
+        <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">{t('Profile')}</h1>
       </div>
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
@@ -149,13 +151,18 @@ export default function ProfilePage() {
           <Stat icon={<BookOpen size={18} />} label="Lessons done" value={`${done} / ${TOTAL_LESSONS}`} />
           <Stat icon={<Zap size={18} />} label="Total XP" value={String(xp)} />
           <Stat icon={<Bookmark size={18} />} label="Saved words" value={String(state.bookmarks.length)} />
-          <Stat icon={<Award size={18} />} label="Badges" value={`${unlocked} / ${badges.length}`} />
+          <Stat icon={<Award size={18} />} label={t('Badges')} value={`${unlocked} / ${badges.length}`} />
         </div>
 
         <ProgressBar value={percent} label="Course progress" />
 
         <div>
-          <h2 className="mb-2 font-bold">Badges</h2>
+          <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-bold">{t('Badges')}</h2>
+            <Link to="/achievements" className="text-xs font-semibold text-accent hover:underline">
+              {t('View achievements')}
+            </Link>
+          </div>
           <ul className="grid gap-2 sm:grid-cols-2">
             {badges.map((b) => (
               <li
@@ -177,15 +184,15 @@ export default function ProfilePage() {
         <div className="flex min-w-0 items-center gap-3">
           <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={56} />
           <div className="min-w-0">
-            <h2 className="font-bold">Change Avatar or Set Avatar</h2>
-            <p className="text-sm text-slate-400">Choose a pre-designed avatar for your profile.</p>
+            <h2 className="font-bold">{t('Change Avatar or Set Avatar')}</h2>
+            <p className="text-sm text-slate-400">{t('Choose a pre-designed avatar for your profile.')}</p>
           </div>
         </div>
         <Link
           to="/profile/avatar"
           className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          Choose avatar <ArrowRight size={15} />
+          {t('Choose avatar')} <ArrowRight size={15} />
         </Link>
       </Card>
 
@@ -217,7 +224,7 @@ export default function ProfilePage() {
 
       <Card className="space-y-3">
         <div>
-          <h2 className="font-bold">Appearance</h2>
+          <h2 className="font-bold">{t('Appearance')}</h2>
           <p className="text-sm text-slate-400">Customize theme and colours. Saved on this device; never touches your progress.</p>
         </div>
         <Link to="/settings" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">

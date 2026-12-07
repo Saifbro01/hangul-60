@@ -10,6 +10,7 @@ import LessonPage from './pages/LessonPage';
 import RevisionPage from './pages/RevisionPage';
 import ProfilePage from './pages/ProfilePage';
 import AvatarPage from './pages/AvatarPage';
+import AchievementsPage from './pages/AchievementsPage';
 import FinalExamPage from './pages/FinalExamPage';
 import CertificatePage from './pages/CertificatePage';
 import SurvivalPage from './pages/SurvivalPage';
@@ -22,6 +23,7 @@ import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
 import SettingsPage from './pages/SettingsPage';
+import { ReminderWatcher } from './components/ReminderWatcher';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -58,6 +60,7 @@ function RecoveryRedirect() {
 export default function App() {
   return (
     <HashRouter>
+      <ReminderWatcher />
       <RecoveryRedirect />
       <Routes>
         <Route path="/" element={<LandingPage />} />
@@ -87,6 +90,7 @@ export default function App() {
           <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/profile/avatar" element={<AvatarPage />} />
+          <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
           <Route path="/survival" element={<SurvivalPage />} />

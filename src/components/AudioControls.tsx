@@ -1,18 +1,48 @@
+import { useEffect, useRef } from 'react';
 import { Pause, Play, RotateCcw, Square, Volume2 } from 'lucide-react';
 import { useKoreanAudio } from '../hooks/useKoreanAudio';
+import { useSettings } from '../contexts/SettingsContext';
+import { hasInteracted } from '../lib/interaction';
 import { Button } from './ui';
 
 /** Plays one Korean text with play / pause / resume / replay / stop and normal-slow speed. */
 export function KoreanPlayer({
   text,
   compact = false,
+  autoPlay = false,
   onPlay,
 }: {
   text: string;
   compact?: boolean;
+  /** Opt in to the global auto-play setting. Use on single-player surfaces only. */
+  autoPlay?: boolean;
   onPlay?: () => void;
 }) {
   const audio = useKoreanAudio();
+  const { settings } = useSettings();
+  const spoken = useRef(false);
+  const speakRef = useRef(audio.speak);
+  speakRef.current = audio.speak;
+  const onPlayRef = useRef(onPlay);
+  onPlayRef.current = onPlay;
+
+  useEffect(() => {
+    spoken.current = false;
+  }, [text]);
+
+  // Auto-play waits for the first real gesture (browser policy) and then plays
+  // once per mounted player. It never fights the browser when audio is blocked.
+  useEffect(() => {
+    if (!autoPlay || !settings.audio.autoPlay || spoken.current) return;
+    if (!audio.supported || !hasInteracted()) return;
+    spoken.current = true;
+    const timer = window.setTimeout(() => {
+      onPlayRef.current?.();
+      speakRef.current(text);
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [text, autoPlay, settings.audio.autoPlay, audio.supported]);
+
   if (!audio.supported) {
     return <p className="text-xs text-slate-500">Audio playback is not supported in this browser.</p>;
   }
@@ -90,7 +120,7 @@ export function AudioPanel({ text }: { text: string }) {
         </p>
       )}
 
-      <KoreanPlayer text={text} />
+      <KoreanPlayer text={text} autoPlay />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { type CSSProperties } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
+  Award,
   BookOpen,
   BookOpenCheck,
   Bookmark,
@@ -19,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
@@ -50,6 +52,7 @@ const NAV_GROUPS = [
     label: 'You',
     items: [
       { to: '/profile', label: 'Profile', icon: User },
+      { to: '/achievements', label: 'Achievements', icon: Award },
       { to: '/settings', label: 'Settings', icon: Palette },
     ],
   },
@@ -66,6 +69,7 @@ const MOBILE_NAV = [
 
 function SyncBadge({ compact = false }: { compact?: boolean }) {
   const { sync } = useProgress();
+  const { t } = useSettings();
   const map = {
     local: { icon: WifiOff, text: 'Saved on device', cls: 'text-[#8f897d]' },
     syncing: { icon: RefreshCw, text: 'Syncing', cls: 'text-accent' },
@@ -77,7 +81,7 @@ function SyncBadge({ compact = false }: { compact?: boolean }) {
   return (
     <span className={`inline-flex items-center gap-1.5 text-[11px] font-medium tracking-wide ${cls}`} aria-live="polite">
       <Icon size={13} className={sync === 'syncing' ? 'animate-spin' : ''} />
-      {!compact && text}
+      {!compact && t(text)}
     </span>
   );
 }
@@ -106,6 +110,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
 export default function AppLayout() {
   const { user, configured, signOut, fullName } = useAuth();
   const { state } = useProgress();
+  const { t } = useSettings();
   const streak = loginStreak(state);
   const navigate = useNavigate();
   const location = useLocation();
@@ -138,7 +143,7 @@ export default function AppLayout() {
         <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label="Main">
           {NAV_GROUPS.map((group) => (
             <div key={group.label}>
-              <p className="eyebrow mb-2 px-3 text-[9px] tracking-[.32em] text-[#8b7f66]">{group.label}</p>
+              <p className="eyebrow mb-2 px-3 text-[9px] tracking-[.32em] text-[#8b7f66]">{t(group.label)}</p>
               <div className="space-y-0.5">
                 {group.items.map(({ to, label, icon: Icon }) => (
                   <NavLink
@@ -161,7 +166,7 @@ export default function AppLayout() {
                           aria-hidden="true"
                         />
                         <Icon size={17} strokeWidth={1.8} className={isActive ? 'text-accent' : 'text-[#7e796e] group-hover:text-[#c9c2b4]'} />
-                        {label}
+                        {t(label)}
                       </>
                     )}
                   </NavLink>
@@ -177,12 +182,12 @@ export default function AppLayout() {
             aria-label={`${streak} day login streak. Open dashboard`}
             className="block rounded-2xl border border-[rgba(233,206,160,.14)] bg-[radial-gradient(circle_at_85%_0%,rgba(217,184,120,.13),transparent_60%)] p-4 transition hover:border-[rgba(233,206,160,.3)]"
           >
-            <p className="eyebrow text-[9px] text-[#a89a7c]">Current streak</p>
+            <p className="eyebrow text-[9px] text-[#a89a7c]">{t('Current streak')}</p>
             <div className="mt-1.5 flex items-end justify-between">
               <span className="stat-number text-[2rem] leading-none text-ivory">{streak}</span>
               <Flame size={19} className="text-accent" />
             </div>
-            <p className="mt-1 text-[11px] text-[#8f897d]">{streak === 1 ? 'day' : 'days'} of showing up</p>
+            <p className="mt-1 text-[11px] text-[#8f897d]">{streak === 1 ? t('day of showing up') : t('days of showing up')}</p>
           </NavLink>
 
           <div className="flex items-center justify-between px-1">
@@ -227,9 +232,9 @@ export default function AppLayout() {
         <div className="mobile-dock__inner">
           <span className="mobile-dock__pill" style={dockStyle} aria-hidden="true" />
           {MOBILE_NAV.map(({ to, label, icon: Icon }, i) => (
-            <Link key={to} to={to} className="mobile-dock__link" aria-label={label} aria-current={mobileActive === i ? 'page' : undefined}>
+            <Link key={to} to={to} className="mobile-dock__link" aria-label={t(label)} aria-current={mobileActive === i ? 'page' : undefined}>
               <Icon size={21} strokeWidth={1.9} aria-hidden="true" />
-              <span className="truncate">{label}</span>
+              <span className="truncate">{t(label)}</span>
             </Link>
           ))}
         </div>
