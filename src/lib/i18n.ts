@@ -94,6 +94,9 @@ const BN: Record<string, string> = {
   'Good morning': 'শুভ সকাল',
   'Good afternoon': 'শুভ অপরাহ্ন',
   'Good evening': 'শুভ সন্ধ্যা',
+  'Syncing your progress…': 'আপনার অগ্রগতি সিঙ্ক হচ্ছে…',
+  'Progress could not sync. It is saved on this device.':
+    'অগ্রগতি সিঙ্ক করা যায়নি। এটি এই ডিভাইসে সেভ আছে।',
   'Study streak': 'পড়ার স্ট্রিক',
   'Smart practice': 'স্মার্ট প্র্যাকটিস',
   'Spaced repetition': 'স্পেসড রিপিটিশন',
