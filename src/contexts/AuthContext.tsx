@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import { parseAvatarValue } from '../lib/avatar';
 
 interface AuthValue {
   configured: boolean;
@@ -9,12 +10,14 @@ interface AuthValue {
   loading: boolean;
   recovering: boolean; // true after a password-reset link was opened
   fullName: string;
+  avatarUrl: string;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null; signedIn: boolean }>;
   signIn: (email: string, password: string) => Promise<string | null>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
   updateName: (fullName: string) => Promise<string | null>;
+  updateAvatar: (avatarUrl: string | null) => Promise<string | null>;
 }
 
 const AuthContext = createContext<AuthValue | null>(null);
@@ -29,6 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(isSupabaseConfigured);
   const [recovering, setRecovering] = useState(false);
   const [fullName, setFullName] = useState('');
+  const [avatarUrl, setAvatarUrl] = useState('');
 
   useEffect(() => {
     if (!supabase) return;
@@ -52,19 +56,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Load the display name from the profile row (protected by RLS: own row only).
+  // Load the display name and avatar from the profile row (protected by RLS: own row only).
   useEffect(() => {
     const uid = session?.user.id;
     if (!supabase || !uid) {
       setFullName('');
+      setAvatarUrl('');
       return;
     }
     supabase
       .from('profiles')
-      .select('full_name')
+      .select('full_name, avatar_url')
       .eq('id', uid)
       .maybeSingle()
-      .then(({ data }) => setFullName(data?.full_name ?? (session?.user.user_metadata?.full_name as string) ?? ''));
+      .then(({ data }) => {
+        setFullName(data?.full_name ?? (session?.user.user_metadata?.full_name as string) ?? '');
+        setAvatarUrl(data?.avatar_url ?? '');
+      });
   }, [session?.user.id, session?.user.user_metadata]);
 
   const value: AuthValue = {
@@ -74,6 +82,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     loading,
     recovering,
     fullName,
+    avatarUrl,
 
     async signUp(email, password, name) {
       if (!supabase) return { error: 'Cloud sign-up is not configured yet.', signedIn: false };
@@ -116,6 +125,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const { error } = await supabase.from('profiles').update({ full_name: trimmed }).eq('id', session.user.id);
       if (error) return error.message;
       setFullName(trimmed);
+      return null;
+    },
+
+    async updateAvatar(value) {
+      if (!supabase || !session?.user) return 'You must be signed in.';
+      const next = (value ?? '').trim();
+      if (next && !parseAvatarValue(next)) return 'That avatar is not available.';
+      const { error } = await supabase
+        .from('profiles')
+        .update({ avatar_url: next || null })
+        .eq('id', session.user.id);
+      if (error) return error.message;
+      setAvatarUrl(next);
       return null;
     },
   };

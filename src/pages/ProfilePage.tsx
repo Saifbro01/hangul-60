@@ -3,7 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { Avatar, AvatarPicker } from '../components/Avatar';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
+import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
 import { deleteRemoteProgress } from '../services/progressService';
 
@@ -19,6 +21,7 @@ export default function ProfilePage() {
   const unlocked = badges.filter((b) => b.unlocked).length;
   const percent = Math.round((done / TOTAL_LESSONS) * 100);
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
+  const avatar = useAvatar(displayName);
 
   const handleSignOut = async () => {
     await signOut();
@@ -54,6 +57,12 @@ export default function ProfilePage() {
     setName(trimmedName);
     setSavedNote(`Saved. Your display name is now "${trimmedName}".`);
     show('Profile updated.', 'success');
+  };
+
+  const chooseAvatar = async (id: string | null) => {
+    const error = await avatar.choose(id);
+    if (error) show(error, 'error');
+    else show(id ? 'Avatar updated.' : 'Switched back to your initials.', 'success');
   };
 
   const exportJson = () => {
@@ -128,11 +137,14 @@ export default function ProfilePage() {
 
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xl font-bold">{displayName}</p>
-            <p className="text-sm text-slate-400">
-              {configured && user ? user.email : 'Guest — progress is saved on this device only'}
-            </p>
+          <div className="flex min-w-0 items-center gap-3">
+            <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={64} />
+            <div className="min-w-0">
+              <p className="truncate text-xl font-bold">{displayName}</p>
+              <p className="truncate text-sm text-slate-400">
+                {configured && user ? user.email : 'Guest — progress is saved on this device only'}
+              </p>
+            </div>
           </div>
           {!(configured && user) && (
             <Link to="/login" className="text-sm font-semibold text-accent hover:underline">Sign in to save to your account</Link>
@@ -165,6 +177,24 @@ export default function ProfilePage() {
             ))}
           </ul>
         </div>
+      </Card>
+
+      <Card className="space-y-4">
+        <div>
+          <h2 className="font-bold">Profile avatar</h2>
+          <p className="text-sm text-slate-400">
+            {avatar.signedIn
+              ? 'Choose a pre-designed avatar. It appears on your profile and in the app sidebar.'
+              : 'Choose a pre-designed avatar for this device. Sign in if you want it saved to an account.'}
+          </p>
+        </div>
+        <AvatarPicker
+          selectedId={avatar.selectedId}
+          initials={avatar.initials}
+          hue={avatar.hue}
+          signedIn={avatar.signedIn}
+          onSelect={chooseAvatar}
+        />
       </Card>
 
       {configured && user && (

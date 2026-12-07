@@ -19,8 +19,10 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { Avatar } from '../components/Avatar';
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
+import { useAvatar } from '../hooks/useAvatar';
 import '../styles/mobile-nav.css';
 
 const NAV_GROUPS = [
@@ -116,7 +118,7 @@ export default function AppLayout() {
   };
 
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
-  const initial = displayName.trim().charAt(0).toUpperCase() || 'H';
+  const avatar = useAvatar(displayName);
 
   const path = location.pathname;
   const mobileActive = MOBILE_NAV.findIndex(({ match }) => match.some((base) => path === base || path.startsWith(base + '/')));
@@ -189,9 +191,7 @@ export default function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2.5 rounded-2xl border border-white/[.07] bg-white/[.025] p-2.5">
-            <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-accent/25 bg-accent/10 text-xs font-bold text-[#efd9a9]">
-              {initial}
-            </span>
+            <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={32} />
             <p className="min-w-0 flex-1 truncate text-xs font-semibold text-[#ddd6c8]">{displayName}</p>
             {configured && user && (
               <button
