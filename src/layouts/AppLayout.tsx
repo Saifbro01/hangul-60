@@ -21,6 +21,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
+import { AdConsentBanner } from '../components/AdConsentBanner';
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
 import { useAvatar } from '../hooks/useAvatar';
@@ -225,6 +226,8 @@ export default function AppLayout() {
           </div>
         </div>
       </main>
+
+      <AdConsentBanner />
 
       <nav className="mobile-dock md:hidden" aria-label="Primary">
         <div className="mobile-dock__inner">

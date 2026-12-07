@@ -21,6 +21,7 @@ import { Button, Card, EmptyState, ProgressBar, Tag } from '../components/ui';
 import { KoreanPlayer } from '../components/AudioControls';
 import { ExercisePlayer } from '../components/ExercisePlayer';
 import { lessonDescription, lessonObjectives, lessonTitle, stageDescription, stageTitle } from '../lib/lessonText';
+import { AdSlot } from '../components/AdSlot';
 import type { Language } from '../lib/i18n';
 import {
   PASS_PERCENT,
@@ -328,6 +329,8 @@ export default function LessonEnginePage() {
           </Link>
         )}
       </div>
+
+      <AdSlot placement="lesson" className="mx-auto max-w-3xl" />
     </div>
   );
 }
