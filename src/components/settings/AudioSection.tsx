@@ -28,7 +28,7 @@ export function AudioSection() {
           <span className="font-medium text-slate-300">{t('Korean voice')}</span>
           <select
             className="w-full rounded-xl border border-white/10 bg-ink px-3 py-2.5 text-sm text-slate-100 outline-none focus:border-accent"
-            value={audio.voice?.name ?? voiceName}
+            value={voiceName}
             onChange={(event) => audio.setVoiceName(event.target.value)}
           >
             <option value="">{t('Device default')}</option>
