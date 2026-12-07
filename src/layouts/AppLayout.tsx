@@ -13,6 +13,7 @@ import {
   Palette,
   RefreshCw,
   Route,
+  Settings as SettingsIcon,
   Target,
   User,
   Wifi,
@@ -220,6 +221,13 @@ export default function AppLayout() {
                 <Flame size={13} /> {streak}
               </span>
               <SyncBadge compact />
+              <Link
+                to="/settings"
+                aria-label={t('Settings')}
+                className="grid h-8 w-8 place-items-center rounded-full border border-[rgba(233,206,160,.16)] bg-white/[.03] text-[#efd9a9] transition hover:bg-white/[.06] hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <SettingsIcon size={15} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
             </div>
           </div>
           <div key={location.pathname} className="page-in">
