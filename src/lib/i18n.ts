@@ -53,6 +53,9 @@ const BN: Record<string, string> = {
   'Personalize how HANGUL 60 looks, sounds and speaks. Nothing here changes your learning progress.':
     'HANGUL 60 কীভাবে দেখাবে, শোনাবে এবং বলবে তা ঠিক করুন। এখানে কিছুই আপনার শেখার অগ্রগতি বদলায় না।',
   'Appearance': 'অ্যাপিয়ারেন্স',
+  'Open settings': 'সেটিংস খুলুন',
+  'Audio, language, notifications and appearance. Saved on this device; never touches your progress.':
+    'অডিও, ভাষা, নোটিফিকেশন ও অ্যাপিয়ারেন্স। এই ডিভাইসে সেভ থাকে; আপনার progress-এ হাত দেয় না।',
   'Audio': 'অডিও',
   'Korean audio, voice and speed': 'কোরিয়ান অডিও, ভয়েস ও গতি',
   'Language': 'ভাষা',
