@@ -3,7 +3,7 @@ import { QUOTES, nextQuoteIndex, quoteText } from './quotes';
 
 describe('motivational quotes', () => {
   it('ships a useful pool with both languages filled in', () => {
-    expect(QUOTES.length).toBeGreaterThanOrEqual(10);
+    expect(QUOTES.length).toBeGreaterThanOrEqual(50);
     for (const quote of QUOTES) {
       expect(quote.en.trim().length).toBeGreaterThan(10);
       expect(quote.bn.trim().length).toBeGreaterThan(10);
