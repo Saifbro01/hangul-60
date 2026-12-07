@@ -9,6 +9,7 @@ import LessonsPage from './pages/LessonsPage';
 import LessonPage from './pages/LessonPage';
 import RevisionPage from './pages/RevisionPage';
 import ProfilePage from './pages/ProfilePage';
+import AvatarPage from './pages/AvatarPage';
 import FinalExamPage from './pages/FinalExamPage';
 import CertificatePage from './pages/CertificatePage';
 import SurvivalPage from './pages/SurvivalPage';
@@ -85,6 +86,7 @@ export default function App() {
           <Route path="/mistakes" element={<MistakesPage />} />
           <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/profile/avatar" element={<AvatarPage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
           <Route path="/survival" element={<SurvivalPage />} />

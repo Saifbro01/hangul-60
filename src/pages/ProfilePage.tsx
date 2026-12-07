@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent, type ReactNode } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, Download, LogOut, Trash2, Upload, Award, BookOpen, Bookmark, Zap, CheckCircle2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
-import { Avatar, AvatarPicker } from '../components/Avatar';
+import { Avatar } from '../components/Avatar';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
@@ -57,12 +57,6 @@ export default function ProfilePage() {
     setName(trimmedName);
     setSavedNote(`Saved. Your display name is now "${trimmedName}".`);
     show('Profile updated.', 'success');
-  };
-
-  const chooseAvatar = async (id: string | null) => {
-    const error = await avatar.choose(id);
-    if (error) show(error, 'error');
-    else show(id ? 'Avatar updated.' : 'Switched back to your initials.', 'success');
   };
 
   const exportJson = () => {
@@ -179,22 +173,20 @@ export default function ProfilePage() {
         </div>
       </Card>
 
-      <Card className="space-y-4">
-        <div>
-          <h2 className="font-bold">Profile avatar</h2>
-          <p className="text-sm text-slate-400">
-            {avatar.signedIn
-              ? 'Choose a pre-designed avatar. It appears on your profile and in the app sidebar.'
-              : 'Choose a pre-designed avatar for this device. Sign in if you want it saved to an account.'}
-          </p>
+      <Card className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex min-w-0 items-center gap-3">
+          <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={56} />
+          <div className="min-w-0">
+            <h2 className="font-bold">Change Avatar or Set Avatar</h2>
+            <p className="text-sm text-slate-400">Choose a pre-designed avatar for your profile.</p>
+          </div>
         </div>
-        <AvatarPicker
-          selectedId={avatar.selectedId}
-          initials={avatar.initials}
-          hue={avatar.hue}
-          signedIn={avatar.signedIn}
-          onSelect={chooseAvatar}
-        />
+        <Link
+          to="/profile/avatar"
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          Choose avatar <ArrowRight size={15} />
+        </Link>
       </Card>
 
       {configured && user && (
