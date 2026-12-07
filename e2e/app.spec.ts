@@ -71,6 +71,18 @@ test('audio and reminder controls are usable', async ({ page }) => {
   expect(stored).toContain('"volume":0.4');
 });
 
+test('dashboard motivational quote rotates automatically', async ({ page }) => {
+  await page.clock.install();
+  await page.goto('/#/dashboard', { waitUntil: 'domcontentloaded' });
+  const quote = page.getByTestId('motivation-quote');
+  await expect(quote).toBeVisible();
+  const first = await quote.innerText();
+
+  await page.clock.fastForward(12_500);
+  await expect(quote).not.toHaveText(first);
+  await expect(quote).toHaveText(/\S/);
+});
+
 test('achievements page lists locked and unlockable milestones', async ({ page }) => {
   await page.goto('/#/achievements', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: 'Achievements', exact: true })).toBeVisible();

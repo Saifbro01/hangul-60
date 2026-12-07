@@ -16,6 +16,7 @@ import {
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { MotivationQuote } from '../components/MotivationQuote';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
 import { SURVIVAL_SCENARIOS } from '../data/survival';
@@ -93,13 +94,13 @@ export default function DashboardPage() {
             {greeting}, {name}
             <span className="korean-display text-accent">님</span>
           </h1>
-          <p className="mt-2 text-sm text-[#a9a295]">
-            {sync === 'syncing'
-              ? 'Syncing your progress…'
-              : sync === 'error'
-                ? 'Progress could not sync. It is saved on this device.'
-                : 'One quiet hour today keeps the whole path moving.'}
-          </p>
+          {sync === 'syncing' ? (
+            <p className="mt-2 text-sm text-[#a9a295]">{t('Syncing your progress…')}</p>
+          ) : sync === 'error' ? (
+            <p className="mt-2 text-sm text-[#a9a295]">{t('Progress could not sync. It is saved on this device.')}</p>
+          ) : (
+            <MotivationQuote className="mt-2 text-sm text-[#a9a295]" />
+          )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <Tag tone="accent">Day {currentDay} of {TOTAL_LESSONS}</Tag>
