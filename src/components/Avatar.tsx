@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { Check } from 'lucide-react';
-import { AVATAR_PRESETS, type AvatarPreset } from '../lib/avatar';
+import { AVATAR_GROUPS, AVATAR_PRESETS, type AvatarPreset } from '../lib/avatar';
 
 interface AvatarProps {
   preset: AvatarPreset | null;
@@ -42,56 +42,66 @@ export function Avatar({ preset, initials, hue, size = 40, className = '' }: Ava
 
 interface AvatarPickerProps {
   selectedId: string | null;
-  initials: string;
-  hue: number;
   signedIn: boolean;
   onSelect: (id: string | null) => void;
 }
 
-/** Gallery of pre-designed avatars. No uploads and no external image requests. */
-export function AvatarPicker({ selectedId, initials, hue, signedIn, onSelect }: AvatarPickerProps) {
+/** Grouped gallery of pre-designed avatars. No uploads and no external image requests. */
+export function AvatarPicker({ selectedId, signedIn, onSelect }: AvatarPickerProps) {
   return (
-    <div className="space-y-4">
-      <div
-        role="radiogroup"
-        aria-label="Pre-designed avatars"
-        className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 md:grid-cols-6"
-      >
-        {AVATAR_PRESETS.map((preset) => {
-          const selected = preset.id === selectedId;
-          return (
-            <button
-              key={preset.id}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              aria-label={preset.label}
-              onClick={() => onSelect(preset.id)}
-              className={`group relative flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
-                selected
-                  ? 'border-accent bg-accent/[.10]'
-                  : 'border-white/10 bg-white/[.02] hover:border-white/25 hover:bg-white/[.05]'
-              }`}
+    <div className="space-y-7">
+      {AVATAR_GROUPS.map((group) => {
+        const presets = AVATAR_PRESETS.filter((preset) => preset.group === group.id);
+        return (
+          <section key={group.id}>
+            <div className="mb-3 flex items-center gap-3">
+              <h2 className="text-sm font-bold text-ivory">{group.label}</h2>
+              <span className="text-[11px] text-slate-500">{presets.length}</span>
+              <span className="h-px flex-1 bg-white/[.07]" aria-hidden="true" />
+            </div>
+            <div
+              role="radiogroup"
+              aria-label={`${group.label} avatars`}
+              className="grid grid-cols-3 gap-2.5 sm:grid-cols-4 lg:grid-cols-6"
             >
-              <Avatar preset={preset} initials={initials} hue={hue} size={44} />
-              <span
-                className={`text-[10px] font-semibold uppercase tracking-[.1em] ${
-                  selected ? 'text-accent' : 'text-slate-500 group-hover:text-slate-300'
-                }`}
-              >
-                {preset.label}
-              </span>
-              {selected && (
-                <span className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-accent text-[#191307]">
-                  <Check size={11} strokeWidth={3} aria-hidden="true" />
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
+              {presets.map((preset) => {
+                const selected = preset.id === selectedId;
+                return (
+                  <button
+                    key={preset.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    aria-label={preset.label}
+                    onClick={() => onSelect(preset.id)}
+                    className={`group relative flex min-w-0 flex-col items-center gap-1.5 rounded-2xl border p-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${
+                      selected
+                        ? 'border-accent bg-accent/[.10]'
+                        : 'border-white/10 bg-white/[.02] hover:border-white/25 hover:bg-white/[.05]'
+                    }`}
+                  >
+                    <Avatar preset={preset} initials="" hue={0} size={44} />
+                    <span
+                      className={`w-full truncate text-center text-[10px] font-semibold uppercase tracking-[.08em] ${
+                        selected ? 'text-accent' : 'text-slate-500 group-hover:text-slate-300'
+                      }`}
+                    >
+                      {preset.label}
+                    </span>
+                    {selected && (
+                      <span className="absolute right-1.5 top-1.5 grid h-4 w-4 place-items-center rounded-full bg-accent text-[#191307]">
+                        <Check size={11} strokeWidth={3} aria-hidden="true" />
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })}
 
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/[.07] pt-4">
         <button
           type="button"
           onClick={() => onSelect(null)}

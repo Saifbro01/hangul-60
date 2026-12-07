@@ -10,28 +10,52 @@ export const GUEST_AVATAR_KEY = 'hangul60:avatar';
 export const GUEST_AVATAR_EVENT = 'hangul60:avatar-change';
 export const AVATAR_VALUE_PREFIX = 'preset:';
 
+export type AvatarGroupId = 'boys' | 'girls' | 'animals' | 'symbols';
+
 export interface AvatarPreset {
   id: string;
   label: string;
   glyph: string;
   from: string;
   to: string;
+  group: AvatarGroupId;
 }
 
-/** Coordinated pre-designed avatars. Emoji glyphs keep the bundle tiny and sharp at any size. */
+export const AVATAR_GROUPS: ReadonlyArray<{ id: AvatarGroupId; label: string }> = [
+  { id: 'boys', label: 'Boys' },
+  { id: 'girls', label: 'Girls' },
+  { id: 'animals', label: 'Animals' },
+  { id: 'symbols', label: 'Symbols' },
+];
+
+/** Coordinated pre-designed avatars, grouped. Emoji glyphs keep the bundle tiny and sharp. */
 export const AVATAR_PRESETS: readonly AvatarPreset[] = [
-  { id: 'tiger', label: 'Tiger', glyph: '🐯', from: '#f4bd55', to: '#a95f14' },
-  { id: 'rabbit', label: 'Rabbit', glyph: '🐰', from: '#f6b9d2', to: '#b64f7b' },
-  { id: 'bear', label: 'Bear', glyph: '🐻', from: '#cf9a6b', to: '#744627' },
-  { id: 'fox', label: 'Fox', glyph: '🦊', from: '#ffa45c', to: '#bd4a15' },
-  { id: 'cat', label: 'Cat', glyph: '🐱', from: '#a9c0dc', to: '#475d79' },
-  { id: 'panda', label: 'Panda', glyph: '🐼', from: '#d7dde5', to: '#65707f' },
-  { id: 'owl', label: 'Owl', glyph: '🦉', from: '#bdaaee', to: '#55428c' },
-  { id: 'whale', label: 'Whale', glyph: '🐳', from: '#7cc9ec', to: '#27649e' },
-  { id: 'blossom', label: 'Blossom', glyph: '🌸', from: '#f7cadb', to: '#bc5f84' },
-  { id: 'moon', label: 'Moon', glyph: '🌙', from: '#f2dda4', to: '#81622a' },
-  { id: 'mountain', label: 'Mountain', glyph: '⛰️', from: '#98d8bd', to: '#36735d' },
-  { id: 'hangul', label: 'Hangul', glyph: 'ㅎ', from: '#f6e8c8', to: '#b98f52' },
+  // Boys
+  { id: 'boy', label: 'Boy', glyph: '👦', from: '#8ec5f0', to: '#3d6fa8', group: 'boys' },
+  { id: 'young-man', label: 'Man', glyph: '👨', from: '#a9b7e8', to: '#4b568f', group: 'boys' },
+  { id: 'boy-student', label: 'Student', glyph: '👨‍🎓', from: '#8fd0d8', to: '#2f7280', group: 'boys' },
+  { id: 'boy-coder', label: 'Coder', glyph: '👨‍💻', from: '#9fc9b7', to: '#3a6b57', group: 'boys' },
+  { id: 'prince', label: 'Prince', glyph: '🤴', from: '#f2cf8d', to: '#9b6b22', group: 'boys' },
+  // Girls
+  { id: 'girl', label: 'Girl', glyph: '👧', from: '#f6b8cf', to: '#b34d78', group: 'girls' },
+  { id: 'young-woman', label: 'Woman', glyph: '👩', from: '#e8b7d8', to: '#8d4f7c', group: 'girls' },
+  { id: 'girl-student', label: 'Student', glyph: '👩‍🎓', from: '#c3b5ef', to: '#5d4a9c', group: 'girls' },
+  { id: 'girl-coder', label: 'Coder', glyph: '👩‍💻', from: '#9ccbd9', to: '#356a7c', group: 'girls' },
+  { id: 'princess', label: 'Princess', glyph: '👸', from: '#f5c6a5', to: '#a35f37', group: 'girls' },
+  // Animals
+  { id: 'tiger', label: 'Tiger', glyph: '🐯', from: '#f4bd55', to: '#a95f14', group: 'animals' },
+  { id: 'rabbit', label: 'Rabbit', glyph: '🐰', from: '#f6b9d2', to: '#b64f7b', group: 'animals' },
+  { id: 'bear', label: 'Bear', glyph: '🐻', from: '#cf9a6b', to: '#744627', group: 'animals' },
+  { id: 'fox', label: 'Fox', glyph: '🦊', from: '#ffa45c', to: '#bd4a15', group: 'animals' },
+  { id: 'cat', label: 'Cat', glyph: '🐱', from: '#a9c0dc', to: '#475d79', group: 'animals' },
+  { id: 'panda', label: 'Panda', glyph: '🐼', from: '#d7dde5', to: '#65707f', group: 'animals' },
+  { id: 'owl', label: 'Owl', glyph: '🦉', from: '#bdaaee', to: '#55428c', group: 'animals' },
+  { id: 'whale', label: 'Whale', glyph: '🐳', from: '#7cc9ec', to: '#27649e', group: 'animals' },
+  // Symbols
+  { id: 'blossom', label: 'Blossom', glyph: '🌸', from: '#f7cadb', to: '#bc5f84', group: 'symbols' },
+  { id: 'moon', label: 'Moon', glyph: '🌙', from: '#f2dda4', to: '#81622a', group: 'symbols' },
+  { id: 'mountain', label: 'Mountain', glyph: '⛰️', from: '#98d8bd', to: '#36735d', group: 'symbols' },
+  { id: 'hangul', label: 'Hangul', glyph: 'ㅎ', from: '#f6e8c8', to: '#b98f52', group: 'symbols' },
 ];
 
 const PRESETS_BY_ID = new Map(AVATAR_PRESETS.map((preset) => [preset.id, preset]));
