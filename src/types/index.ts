@@ -22,6 +22,9 @@ export interface ExampleSentence {
 export interface ListeningQuestion {
   speak?: string; // Korean line to play before the question
   question: string;
+  questionBn?: string; // Bangla version of the question
+  instruction?: string;
+  instructionBn?: string; // Bangla version of the instruction
   options: string[];
   answer: number; // index into options
 }
@@ -30,6 +33,8 @@ export interface WritingExercise {
   prompt: string;
   answers: string[]; // accepted Korean answers (spacing and punctuation are ignored when checking)
   hint?: string;
+  promptBn?: string; // Bangla version of the prompt
+  hintBn?: string; // Bangla version of the hint
 }
 
 export interface LessonData {
@@ -38,23 +43,34 @@ export interface LessonData {
   title: string;
   description: string;
   objectives: string[];
+  titleBn?: string; // Bangla version of the lesson title
+  descriptionBn?: string; // Bangla version of the lesson description
+  objectivesBn?: string[]; // Bangla versions of the objectives
   explainEn: string; // grammar explanation in English
   explainBn: string; // grammar explanation in Bangla
   vocabulary: Vocab[]; // 10 items: used as the reading material and quiz source
   examples?: ExampleSentence[];
   realLife?: string[];
+  realLifeBn?: string[]; // Bangla versions of the real-life lines
   dialogue: DialogueLine[];
   listeningQuestions?: ListeningQuestion[];
   roleplay: { scenario: string; prompt: string };
+  roleplayBn?: { scenario: string; prompt: string }; // Bangla versions
   challenge: { prompt: string; target: string }; // spoken challenge
+  challengeBn?: { prompt: string; target: string }; // Bangla versions
   writing?: WritingExercise;
+  writingBn?: WritingExercise; // Bangla versions of the writing exercise
   homework: { vocabulary: string; reading: string; listening: string; speaking: string };
+  homeworkBn?: { vocabulary: string; reading: string; listening: string; speaking: string }; // Bangla versions of the homework
 }
 
 export interface QuizQuestion {
   id: string;
   kind: 'mcq' | 'listening';
   prompt: string;
+  promptBn?: string; // Bangla version of the prompt
+  instruction?: string;
+  instructionBn?: string; // Bangla version of the instruction
   speak?: string; // Korean text read aloud for listening questions
   options: string[];
   answer: number; // index into options
