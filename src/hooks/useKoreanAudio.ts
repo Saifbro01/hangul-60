@@ -10,12 +10,14 @@ import {
   ttsSupported,
   type SpeedMode,
 } from '../services/koreanAudio';
+import { useSettings } from '../contexts/SettingsContext';
 
 export function useKoreanAudio() {
+  const { settings, setAudio } = useSettings();
   // Playback works with a device voice or with the online fallback, so "supported" means any audio path.
   const supported = audioSupported();
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [voiceName, setVoiceName] = useState('');
+  const [voiceName, setVoiceNameState] = useState(settings.audio.voiceName);
   const [mode, setMode] = useState<SpeedMode>('normal');
   const [speaking, setSpeaking] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -31,17 +33,29 @@ export function useKoreanAudio() {
     };
   }, []);
 
+  // Keep the player in step when the preferred voice is changed in Settings.
+  useEffect(() => {
+    setVoiceNameState(settings.audio.voiceName);
+  }, [settings.audio.voiceName]);
+
   const voice = useMemo(
     () => voices.find((v) => v.name === voiceName) ?? voices[0] ?? null,
     [voices, voiceName],
   );
+
+  // Slow mode scales the preferred speed down, so a student who chose 0.8
+  // still gets a clearly slower practice pass.
+  const rate = mode === 'slow'
+    ? Math.max(0.5, Math.min(SPEED.slow, settings.audio.rate * 0.6))
+    : settings.audio.rate;
 
   const speak = useCallback(
     (text: string) => {
       setError(null);
       setPaused(false);
       speakKorean(text, {
-        rate: SPEED[mode],
+        rate,
+        volume: settings.audio.volume,
         voice,
         onStart: () => setSpeaking(true),
         onEnd: () => {
@@ -51,7 +65,15 @@ export function useKoreanAudio() {
         onError: (msg) => setError(msg),
       });
     },
-    [mode, voice],
+    [rate, settings.audio.volume, voice],
+  );
+
+  const setVoiceName = useCallback(
+    (name: string) => {
+      setVoiceNameState(name);
+      setAudio({ voiceName: name });
+    },
+    [setAudio],
   );
 
   return {

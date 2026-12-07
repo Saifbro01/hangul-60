@@ -207,7 +207,7 @@ export function ExercisePlayer({
 
         {current.type === 'listening' && (
           <div className="rounded-xl border border-electric/20 bg-electric/5 p-3">
-            <KoreanPlayer text={current.speak} compact />
+            <KoreanPlayer text={current.speak} compact autoPlay />
           </div>
         )}
 

@@ -196,7 +196,7 @@ export default function RevisionPage() {
           </button>
 
           <div className="flex justify-center">
-            <KoreanPlayer text={current.korean} compact />
+            <KoreanPlayer text={current.korean} compact autoPlay />
           </div>
 
           {flipped && card ? (

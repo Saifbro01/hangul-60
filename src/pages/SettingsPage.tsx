@@ -1,14 +1,18 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Palette } from 'lucide-react';
+import { ArrowLeft, Award, BellRing, Languages, Palette, Volume2 } from 'lucide-react';
 import { Card } from '../components/ui';
 import { AppearanceSection } from '../components/theme/AppearanceSection';
+import { AudioSection } from '../components/settings/AudioSection';
+import { LanguageSection } from '../components/settings/LanguageSection';
+import { NotificationsSection } from '../components/settings/NotificationsSection';
+import { useSettings } from '../contexts/SettingsContext';
 
 /**
- * Settings page. Hosts the Appearance (theme/colour) section.
- * Additive only. Public route so guests and signed-in users both get theme control.
- * No learning progress or user data is touched.
+ * Settings page. Public so guests and signed-in users both get theme,
+ * audio, language and reminder controls. Learning progress is never touched.
  */
 export default function SettingsPage() {
+  const { t } = useSettings();
   return (
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
@@ -17,20 +21,61 @@ export default function SettingsPage() {
         <div className="space-y-6">
           <div>
             <Link to="/profile" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
-              <ArrowLeft size={16} /> Back
+              <ArrowLeft size={16} /> {t('Back')}
             </Link>
-            <p className="eyebrow mt-3 flex items-center gap-2"><Palette size={12} /> Settings</p>
-            <h1 className="mt-1 text-[2.2rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">Settings</h1>
-            <p className="mt-2 text-sm text-slate-400">Personalize appearance. Nothing else is changed.</p>
+            <p className="eyebrow mt-3 flex items-center gap-2"><Palette size={12} /> {t('Settings')}</p>
+            <h1 className="mt-1 text-[2.2rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">{t('Settings')}</h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
+              {t('Personalize how HANGUL 60 looks, sounds and speaks. Nothing here changes your learning progress.')}
+            </p>
           </div>
 
           <Card className="p-6 md:p-7">
-            <AppearanceSection />
+            <AudioSection />
+          </Card>
+
+          <Card className="p-6 md:p-7">
+            <LanguageSection />
+          </Card>
+
+          <Card className="p-6 md:p-7">
+            <NotificationsSection />
+          </Card>
+
+          <Card className="p-6 md:p-7">
+            <div className="space-y-4">
+              <div className="flex items-start gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                  <Palette size={18} />
+                </span>
+                <div>
+                  <h2 className="text-lg font-semibold text-ivory">{t('Appearance')}</h2>
+                  <p className="text-sm text-slate-400">{t('Theme and colours')}</p>
+                </div>
+              </div>
+              <AppearanceSection />
+            </div>
+          </Card>
+
+          <Card className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-accent">
+                <Award size={17} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ivory">{t('Achievements')}</p>
+                <p className="text-xs text-slate-400">{t('Milestones on your Korean journey')}</p>
+              </div>
+            </div>
+            <Link to="/achievements" className="text-sm font-semibold text-accent hover:underline">
+              {t('View achievements')}
+            </Link>
           </Card>
 
           <div className="flex flex-wrap gap-3 text-sm">
-            <Link to="/dashboard" className="text-accent hover:underline">Go to dashboard</Link>
-            <Link to="/" className="text-accent hover:underline">Home</Link>
+            <Link to="/dashboard" className="text-accent hover:underline">{t('Go to dashboard')}</Link>
+            <Link to="/" className="text-accent hover:underline">{t('Home')}</Link>
+            <span className="inline-flex items-center gap-1.5 text-slate-600"><Volume2 size={12} /> <Languages size={12} /> <BellRing size={12} /></span>
           </div>
         </div>
       </main>

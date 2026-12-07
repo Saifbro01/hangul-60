@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
 import { SURVIVAL_SCENARIOS } from '../data/survival';
@@ -35,6 +36,7 @@ import { challengeRecord, dueCards, mistakeCount, weakSkills } from '../engine/r
 export default function DashboardPage() {
   const { fullName, user, loading } = useAuth();
   const { state, sync } = useProgress();
+  const { t } = useSettings();
 
   if (loading) {
     return (
@@ -79,7 +81,7 @@ export default function DashboardPage() {
   const now = new Date();
   const dateLabel = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
   const hour = now.getHours();
-  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  const greeting = t(hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening');
 
   return (
     <div className="space-y-6">
@@ -102,7 +104,7 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Tag tone="accent">Day {currentDay} of {TOTAL_LESSONS}</Tag>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-300/20 bg-orange-400/[.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-orange-200">
-            <Flame size={12} /> {loginCount} day streak
+            <Flame size={12} /> {loginCount} {t('day streak')}
           </span>
         </div>
       </header>
@@ -127,23 +129,23 @@ export default function DashboardPage() {
               {currentLesson ? (
                 <Link to={`/lesson/${currentDay}`}>
                   <Button className="px-6 py-3">
-                    Continue learning <ArrowRight size={16} />
+                    {t('Continue learning')} <ArrowRight size={16} />
                   </Button>
                 </Link>
               ) : (
-                <Tag tone="success">Course complete</Tag>
+                <Tag tone="success">{t('Course complete')}</Tag>
               )}
               <Link to="/path">
                 <Button variant="secondary" className="px-5 py-3">
-                  View the path
+                  {t('View the path')}
                 </Button>
               </Link>
             </div>
 
             <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[11px] font-semibold uppercase tracking-[.16em] text-[#8f897d]">
-              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-accent" /> Read</span>
-              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-jade" /> Listen</span>
-              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#c9a468]" /> Speak</span>
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-accent" /> {t('Read')}</span>
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-jade" /> {t('Listen')}</span>
+              <span className="inline-flex items-center gap-2"><span className="h-1 w-1 rounded-full bg-[#c9a468]" /> {t('Speak')}</span>
             </div>
           </div>
 
@@ -153,18 +155,18 @@ export default function DashboardPage() {
 
       {/* Stat row */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat icon={Trophy} label="Lessons done" value={`${doneCount}`} suffix={`/ ${TOTAL_LESSONS}`} />
-        <Stat icon={Flame} label="Study streak" value={String(streak)} suffix="days" />
-        <Stat icon={Star} label="Total XP" value={String(xp)} suffix="xp" />
-        <Stat icon={Award} label="Badges" value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
+        <Stat icon={Trophy} label={t('Lessons done')} value={`${doneCount}`} suffix={`/ ${TOTAL_LESSONS}`} />
+        <Stat icon={Flame} label={t('Study streak')} value={String(streak)} suffix={t('days')} />
+        <Stat icon={Star} label={t('Total XP')} value={String(xp)} suffix="xp" />
+        <Stat icon={Award} label={t('Badges')} value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
       </div>
 
       {/* Smart practice */}
       <section>
         <div className="mb-3 flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="eyebrow flex items-center gap-2"><Brain size={12} /> Spaced repetition</p>
-            <h2 className="mt-2 text-2xl font-semibold text-ivory">Smart practice</h2>
+            <p className="eyebrow flex items-center gap-2"><Brain size={12} /> {t('Spaced repetition')}</p>
+            <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Smart practice')}</h2>
           </div>
           <p className="max-w-md text-xs leading-relaxed text-[#8f897d]">
             {dueToday > 0
@@ -177,21 +179,21 @@ export default function DashboardPage() {
             to="/revision"
             icon={Brain}
             value={String(dueToday)}
-            label="Cards due today"
+            label={t('Cards due today')}
             detail="Rate again · hard · good · easy"
           />
           <PracticeTile
             to="/mistakes"
             icon={Target}
             value={String(mistakeCount(state))}
-            label="Mistake words"
+            label={t('Mistake words')}
             detail="Weak words and skill report"
           />
           <PracticeTile
             to="/challenge"
             icon={Flame}
             value={challenge ? `${challenge.score}/${challenge.total}` : 'Open'}
-            label="Daily challenge"
+            label={t('Daily challenge')}
             detail="Eight mixed questions"
           />
         </div>
@@ -243,7 +245,7 @@ export default function DashboardPage() {
           <div className="flex items-start justify-between gap-3">
             <div>
               <p className="eyebrow text-jade/80">Read · Type · Improve</p>
-              <h2 className="mt-2 text-2xl font-semibold text-ivory">Practice Lab</h2>
+              <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Practice Lab')}</h2>
               <p className="mt-1 text-sm text-[#a9a295]">দুইটি focused lab-এ Korean reading ও typing দক্ষতা বাড়ান।</p>
             </div>
           </div>
@@ -266,7 +268,7 @@ export default function DashboardPage() {
             </Link>
           </div>
           <div className="mt-4">
-            <ProgressBar value={percent} label="Course progress" />
+            <ProgressBar value={percent} label={t('Course progress')} />
           </div>
         </Card>
       </div>
@@ -275,8 +277,8 @@ export default function DashboardPage() {
       <Card>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="eyebrow">The daily hour</p>
-            <h2 className="mt-2 text-xl font-semibold text-ivory">A balanced sixty minutes</h2>
+            <p className="eyebrow">{t('The daily hour')}</p>
+            <h2 className="mt-2 text-xl font-semibold text-ivory">{t('A balanced sixty minutes')}</h2>
           </div>
           <span className="text-[10px] uppercase tracking-[.2em] text-[#8f897d]">Vocabulary · Grammar · Listening · Speaking · Writing · Quiz</span>
         </div>
@@ -301,11 +303,11 @@ export default function DashboardPage() {
       <section>
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
-            <p className="eyebrow">The arc</p>
-            <h2 className="mt-2 text-2xl font-semibold text-ivory">Modules</h2>
+            <p className="eyebrow">{t('The arc')}</p>
+            <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Modules')}</h2>
           </div>
           <Link to="/path" className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
-            Open the path <ArrowUpRight size={14} />
+            {t('Open the path')} <ArrowUpRight size={14} />
           </Link>
         </div>
         <div className="grid gap-3 md:grid-cols-2">
@@ -319,7 +321,7 @@ export default function DashboardPage() {
                   <p className="text-[10px] font-semibold uppercase tracking-[.2em] text-[#8f897d]">
                     Module {String(m.number).padStart(2, '0')} · Days {m.days[0]}–{m.days[1]}
                   </p>
-                  {available ? <Tag tone="success">Available</Tag> : <Tag tone="muted">Soon</Tag>}
+                  {available ? <Tag tone="success">{t('Available')}</Tag> : <Tag tone="muted">{t('Soon')}</Tag>}
                 </div>
                 <p className="mt-1.5 font-display text-lg font-semibold text-[#e9e2d5]">{m.title}</p>
                 {available && (
@@ -341,10 +343,10 @@ export default function DashboardPage() {
         <Card>
           <div className="flex items-end justify-between">
             <div>
-              <p className="eyebrow">This week</p>
-              <h2 className="mt-2 text-xl font-semibold text-ivory">Study rhythm</h2>
+              <p className="eyebrow">{t('This week')}</p>
+              <h2 className="mt-2 text-xl font-semibold text-ivory">{t('Study rhythm')}</h2>
             </div>
-            <span className="text-[10px] uppercase tracking-[.18em] text-[#8f897d]">Goal 60 min</span>
+            <span className="text-[10px] uppercase tracking-[.18em] text-[#8f897d]">{t('Goal 60 min')}</span>
           </div>
           <div className="mt-5 flex h-36 items-end gap-2">
             {week.map((d) => (
@@ -360,19 +362,19 @@ export default function DashboardPage() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-[#8f897d]">Minutes studied per day</p>
+          <p className="mt-3 text-[11px] text-[#8f897d]">{t('Minutes studied per day')}</p>
         </Card>
 
         {/* Badges */}
         <Card>
           <div className="flex items-end justify-between">
             <div>
-              <p className="eyebrow">Milestones</p>
-              <h2 className="mt-2 text-xl font-semibold text-ivory">Achievements</h2>
+              <p className="eyebrow">{t('Milestones')}</p>
+              <h2 className="mt-2 text-xl font-semibold text-ivory">{t('Achievements')}</h2>
             </div>
-            <span className="text-[10px] uppercase tracking-[.18em] text-[#8f897d]">
-              {badges.filter((b) => b.unlocked).length} / {badges.length}
-            </span>
+            <Link to="/achievements" className="text-[10px] font-semibold uppercase tracking-[.18em] text-accent hover:underline">
+              {t('View all achievements')}
+            </Link>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-2">
             {badges.map((b) => (
@@ -393,11 +395,11 @@ export default function DashboardPage() {
       <div className="grid gap-4 md:grid-cols-2">
         {/* Recent quiz scores */}
         <Card>
-          <p className="eyebrow">Recent</p>
-          <h2 className="mt-2 text-xl font-semibold text-ivory">Daily tests</h2>
+          <p className="eyebrow">{t('Recent')}</p>
+          <h2 className="mt-2 text-xl font-semibold text-ivory">{t('Daily tests')}</h2>
           {recent.length === 0 ? (
             <div className="mt-4">
-              <EmptyState title="No tests yet" text="Finish a lesson's daily test to see your scores here." />
+              <EmptyState title={t('No tests yet')} text={t("Finish a lesson's daily test to see your scores here.")} />
             </div>
           ) : (
             <ul className="mt-4 divide-y divide-white/[.05]">
@@ -416,10 +418,10 @@ export default function DashboardPage() {
         {/* Recommended revision */}
         <Card>
           <p className="eyebrow">Revision</p>
-          <h2 className="mt-2 text-xl font-semibold text-ivory">Words to revisit</h2>
+          <h2 className="mt-2 text-xl font-semibold text-ivory">{t('Words to revisit')}</h2>
           {weak.length === 0 ? (
             <div className="mt-4">
-              <EmptyState title="Nothing to revise yet" text="Words you miss in daily tests will appear here." />
+              <EmptyState title={t('Nothing to revise yet')} text={t('Words you miss in daily tests will appear here.')} />
             </div>
           ) : (
             <ul className="mt-4 space-y-2">
@@ -434,7 +436,7 @@ export default function DashboardPage() {
             </ul>
           )}
           <Link to="/revision" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
-            Open smart revision <ArrowRight size={13} />
+            {t('Open smart revision')} <ArrowRight size={13} />
           </Link>
         </Card>
       </div>

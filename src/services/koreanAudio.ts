@@ -31,10 +31,17 @@ export function getKoreanVoices(): SpeechSynthesisVoice[] {
 
 export interface SpeakOptions {
   rate: number;
+  /** 0–1, defaults to full volume. */
+  volume?: number;
   voice?: SpeechSynthesisVoice | null;
   onStart?: () => void;
   onEnd?: () => void;
   onError?: (message: string) => void;
+}
+
+function safeVolume(value: number | undefined): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 1;
+  return Math.min(1, Math.max(0, value));
 }
 
 // ---- Online audio fallback ----
@@ -200,6 +207,7 @@ function speakOnline(text: string, opts: SpeakOptions): boolean {
   }
   const el = new Audio();
   el.playbackRate = opts.rate;
+  el.volume = safeVolume(opts.volume);
   el.preload = 'auto';
   el.onplay = () => opts.onStart?.();
   el.onended = () => playNextChunk();
@@ -223,6 +231,7 @@ export function speakKorean(text: string, opts: SpeakOptions): boolean {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = KOREAN_LANG;
   utterance.rate = opts.rate;
+  utterance.volume = safeVolume(opts.volume);
   if (opts.voice) utterance.voice = opts.voice;
   utterance.onstart = () => opts.onStart?.();
   utterance.onend = () => opts.onEnd?.();

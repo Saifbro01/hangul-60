@@ -6,16 +6,19 @@ import { AuthProvider } from './contexts/AuthContext';
 import { ProgressProvider } from './contexts/ProgressContext';
 import { ToastProvider } from './components/ui';
 import { ThemeProvider } from './contexts/ThemeContext';
+import { SettingsProvider } from './contexts/SettingsContext';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ToastProvider>
       <AuthProvider>
-        <ProgressProvider>
-          <ThemeProvider>
-            <App />
-          </ThemeProvider>
-        </ProgressProvider>
+        <SettingsProvider>
+          <ProgressProvider>
+            <ThemeProvider>
+              <App />
+            </ThemeProvider>
+          </ProgressProvider>
+        </SettingsProvider>
       </AuthProvider>
     </ToastProvider>
   </StrictMode>,
