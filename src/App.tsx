@@ -23,11 +23,15 @@ import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
 import SavedWordsPage from './pages/SavedWordsPage';
+import SavedWordsPracticePage from './pages/SavedWordsPracticePage';
 import LegalPage from './pages/LegalPage';
 import StartPage from './pages/StartPage';
 import SettingsPage from './pages/SettingsPage';
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
+import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
+import { SkipLink } from './components/SkipLink';
+import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -64,9 +68,12 @@ function RecoveryRedirect() {
 export default function App() {
   return (
     <HashRouter>
+      <SkipLink />
+      <RouteAnnouncer />
       <ReminderWatcher />
       <RecoveryRedirect />
       <NewUserRedirect />
+      <PWAUpdatePrompt />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
@@ -102,6 +109,7 @@ export default function App() {
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
           <Route path="/saved" element={<SavedWordsPage />} />
+          <Route path="/saved-practice" element={<SavedWordsPracticePage />} />
           <Route path="/mistakes" element={<MistakesPage />} />
           <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />

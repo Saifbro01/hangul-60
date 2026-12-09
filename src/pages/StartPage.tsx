@@ -45,7 +45,7 @@ export default function StartPage() {
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
       <div className="rule-grid" aria-hidden="true" />
-      <main className="relative z-10 mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-16">
+      <main id="main-content" tabIndex={-1} className="relative z-10 mx-auto max-w-3xl px-4 py-10 md:px-8 md:py-16">
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-2.5 font-extrabold tracking-tight">
             <span className="grid h-9 w-9 place-items-center rounded-xl border border-accent/30 bg-accent/10 font-display text-lg text-accent">

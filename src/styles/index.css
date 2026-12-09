@@ -315,6 +315,31 @@ button, a, input, textarea, select { touch-action: manipulation; }
 /* Focus language */
 :focus-visible { outline: 2px solid color-mix(in srgb, var(--th-accent) 75%, transparent); outline-offset: 3px; }
 
+/* Keyboard shortcut available before repeated navigation. */
+.skip-link {
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 100;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: .75rem;
+  border: 1px solid color-mix(in srgb, var(--th-accent) 45%, transparent);
+  background: var(--color-charcoal);
+  color: var(--color-ivory);
+  padding: .65rem .9rem;
+  font-size: .875rem;
+  font-weight: 700;
+  transform: translateY(calc(-100% - 1.5rem));
+  transition: transform .15s ease;
+}
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--th-accent);
+  outline-offset: 3px;
+}
+
 /* Keep browser autofill inside the dark palette. */
 input:-webkit-autofill,
 input:-webkit-autofill:hover,

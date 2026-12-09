@@ -137,7 +137,7 @@ export default function SavedWordsPage() {
                     show(t('Removed from saved words.'), 'info');
                   }}
                   aria-label={`${t('Remove')} ${word.korean}`}
-                  className="grid h-9 w-9 shrink-0 place-items-center rounded-xl border border-white/10 text-slate-500 transition hover:border-red-400/30 hover:bg-red-500/10 hover:text-red-300"
+                  className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-white/10 text-slate-500 transition hover:border-red-400/30 hover:bg-red-500/10 hover:text-red-300"
                 >
                   <Trash2 size={15} />
                 </button>
@@ -148,8 +148,11 @@ export default function SavedWordsPage() {
       </Card>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link to="/revision" className="font-semibold text-accent hover:underline">
-          {t('Practice these in Smart revision')}
+        <Link to="/saved-practice" className="font-semibold text-accent hover:underline">
+          Practice saved words
+        </Link>
+        <Link to="/revision" className="text-slate-400 hover:text-white">
+          {t('Smart revision')}
         </Link>
         <Link to="/lessons" className="text-slate-400 hover:text-white">
           {t('Browse lessons')}

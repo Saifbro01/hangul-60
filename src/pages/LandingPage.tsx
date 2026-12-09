@@ -71,7 +71,7 @@ export default function LandingPage() {
         </nav>
       </header>
 
-      <main className="relative z-10">
+      <main id="main-content" tabIndex={-1} className="relative z-10">
         {/* Hero */}
         <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-16 pt-10 md:px-8 md:pb-24 md:pt-16 lg:grid-cols-[1.08fr_.92fr]">
           <div>

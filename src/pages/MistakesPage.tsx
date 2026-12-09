@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Brain, CheckCircle2, RotateCcw, Search, Target, TrendingDown, Trophy } from 'lucide-react';
+import { ArrowRight, Brain, CheckCircle2, Download, RotateCcw, Search, Target, TrendingDown, Trophy } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
 import { Button, Card, EmptyState, ProgressBar, Tag } from '../components/ui';
 import { KoreanPlayer } from '../components/AudioControls';
@@ -8,6 +8,12 @@ import { ExercisePlayer } from '../components/ExercisePlayer';
 import { buildWordSession } from '../engine/curriculum';
 import { challengeSeed, mistakeWords, moduleWeakness, weakSkills } from '../engine/revision';
 import { localDateKey } from '../lib/localDate';
+import {
+  bookmarksToAnkiTsv,
+  bookmarksToCsv,
+  downloadTextFile,
+  savedWordsFilename,
+} from '../lib/vocabExport';
 import type { SessionResult } from '../engine/types';
 import type { Vocab } from '../types';
 
@@ -42,11 +48,32 @@ export default function MistakesPage() {
     [session],
   );
 
-  const startPractice = () => {
-    const words = mistakes.slice(0, 8).map((entry) => entry.word);
+  const startPractice = (source?: { word: Vocab; count: number }[]) => {
+    const pool = source ?? mistakes;
+    const words = pool.slice(0, 8).map((entry) => entry.word);
+    if (words.length === 0) return;
     setSession(words);
     setResult(null);
     setSessionKey((value) => value + 1);
+  };
+
+  const exportWords = mistakes.map((entry) => entry.word);
+  const today = localDateKey();
+
+  const exportCsv = () => {
+    downloadTextFile(
+      savedWordsFilename('mistakes', today),
+      `\uFEFF${bookmarksToCsv(exportWords)}`,
+      'text/csv',
+    );
+  };
+
+  const exportAnki = () => {
+    downloadTextFile(
+      savedWordsFilename('mistakes-anki', today),
+      bookmarksToAnkiTsv(exportWords),
+      'text/plain',
+    );
   };
 
   const finish = (sessionResult: SessionResult) => {
@@ -90,7 +117,7 @@ export default function MistakesPage() {
               </div>
               <ProgressBar value={percent} />
               <div className="flex flex-wrap justify-center gap-2">
-                <Button variant="secondary" onClick={startPractice}>
+                <Button variant="secondary" onClick={() => startPractice()}>
                   <RotateCcw size={16} /> Practice again
                 </Button>
                 <Button onClick={() => { setSession(null); setResult(null); }}>Back to notebook</Button>
@@ -154,14 +181,23 @@ export default function MistakesPage() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-lg font-semibold text-ivory">Mistake words</h2>
               {mistakes.length > 0 && (
-                <Button onClick={startPractice}>
-                  Practice 8 weakest <ArrowRight size={16} />
-                </Button>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button variant="secondary" onClick={exportCsv}>
+                    <Download size={15} /> CSV
+                  </Button>
+                  <Button variant="secondary" onClick={exportAnki}>
+                    <Download size={15} /> Anki
+                  </Button>
+                  <Button onClick={() => startPractice()}>
+                    Practice 8 weakest <ArrowRight size={16} />
+                  </Button>
+                </div>
               )}
             </div>
 
             <label className="flex items-center gap-2 rounded-xl border border-white/10 bg-charcoal px-4 py-2.5">
-              <Search size={16} className="text-slate-500" />
+              <Search size={16} className="text-slate-500" aria-hidden="true" />
+              <span className="sr-only">Search mistake words</span>
               <input
                 className="w-full bg-transparent text-sm outline-none placeholder:text-slate-500"
                 placeholder="Search by Korean, English or Bangla…"
@@ -169,6 +205,14 @@ export default function MistakesPage() {
                 onChange={(event) => setQuery(event.target.value)}
               />
             </label>
+
+            {query.trim() && filtered.length > 0 && (
+              <div className="flex justify-end">
+                <Button variant="secondary" onClick={() => startPractice(filtered)}>
+                  Practice matching words <ArrowRight size={15} />
+                </Button>
+              </div>
+            )}
 
             {mistakes.length === 0 ? (
               <EmptyState title="No mistakes recorded" text="Miss a few answers in a lesson quiz and they will appear here automatically." />

@@ -42,5 +42,5 @@ export function downloadTextFile(filename: string, contents: string, mime: strin
 }
 
 export function savedWordsFilename(prefix: string, today: string): string {
-  return `hangul60-${prefix}-${today}.${prefix === 'anki' ? 'txt' : 'csv'}`;
+  return `hangul60-${prefix}-${today}.${prefix.includes('anki') ? 'txt' : 'csv'}`;
 }

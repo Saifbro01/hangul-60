@@ -5,7 +5,7 @@
  * new deploy is picked up as soon as the device is online.
  */
 
-const CACHE = 'hangul60-v1';
+const CACHE = 'hangul60-v2';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -43,7 +43,7 @@ self.addEventListener('install', (event) => {
         // Offline at install time: the next controlled visit fills the cache.
       }
 
-      await self.skipWaiting();
+      // Do not activate over an open copy until the learner accepts the update.
     })(),
   );
 });
@@ -94,4 +94,8 @@ self.addEventListener('fetch', (event) => {
         }),
     ),
   );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

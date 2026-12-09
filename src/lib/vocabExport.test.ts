@@ -34,5 +34,6 @@ describe('vocabExport', () => {
   it('uses a sensible filename per format', () => {
     expect(savedWordsFilename('saved-words', '2026-12-09')).toBe('hangul60-saved-words-2026-12-09.csv');
     expect(savedWordsFilename('anki', '2026-12-09')).toBe('hangul60-anki-2026-12-09.txt');
+    expect(savedWordsFilename('mistakes-anki', '2026-12-09')).toBe('hangul60-mistakes-anki-2026-12-09.txt');
   });
 });

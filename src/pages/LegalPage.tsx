@@ -120,7 +120,7 @@ export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
       <div className="rule-grid" aria-hidden="true" />
-      <main className="relative z-10 mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
+      <main id="main-content" tabIndex={-1} className="relative z-10 mx-auto max-w-3xl px-4 py-8 md:px-8 md:py-12">
         <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-white">
           <ArrowLeft size={16} /> Back to home
         </Link>

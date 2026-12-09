@@ -296,6 +296,37 @@ const BN: Record<string, string> = {
   'Skip to dashboard': 'ড্যাশবোর্ডে যান',
   'You can change the language later in Settings. Nothing here changes your learning progress.':
     'ভাষা পরে Settings থেকে বদলাতে পারবেন। এখানে কিছুতেই আপনার শেখার অগ্রগতি বদলায় না।',
+
+  // Today’s plan
+  'Today’s plan': 'আজকের পরিকল্পনা',
+  'Saved-word practice': 'সেভ করা শব্দের অনুশীলন',
+  saved: 'সেভ করা',
+  'Progress preview': 'অগ্রগতির পূর্বদর্শন',
+  'Current progress': 'বর্তমান অগ্রগতি',
+  'If recommended lesson is complete': 'প্রস্তাবিত লেসন শেষ হলে',
+  'Estimated time': 'আনুমানিক সময়',
+  min: 'মিনিট',
+  'Roughly, for what remains in this plan; full lessons and short practices are estimates.':
+    'আনুমানিক, এই পরিকল্পনায় বাকি কাজের জন্য; পূর্ণ লেসন ও ছোট অনুশীলনের সময় অনুমান।',
+  'open tasks today': 'আজকের খোলা কাজ',
+  'completed now': 'এখন সম্পূর্ণ',
+  'Practice saved words': 'সেভ করা শব্দ অনুশীলন',
+  'Practice matching words': 'মিল পাওয়া শব্দ অনুশীলন',
+  'Practice 8 weakest': 'দুর্বল ৮টি অনুশীলন',
+
+  // Mistake review additions
+  'Search mistake words': 'ভুল করা শব্দে খোঁজুন',
+
+  // Accessibility
+  'Skip to main content': 'মূল কনটেন্টে যান',
+
+  // PWA polish
+  'A new version is ready': 'নতুন সংস্করণ তৈরি',
+  'Reload to get the latest lessons, practice and fixes. Your progress is not reset.':
+    'নতুন লেসন, অনুশীলন ও সংশোধন পেতে reload করুন। আপনার অগ্রগতি reset হয় না।',
+  Reload: 'Reload',
+  Dismiss: 'বাদ দিন',
+  'Dismiss update notice': 'আপডেট বার্তা বাদ দিন',
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {
