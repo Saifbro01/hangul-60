@@ -116,3 +116,35 @@ test('the installable app manifest and service worker are served', async ({ requ
   expect(sw.ok()).toBeTruthy();
   expect(await sw.text()).toContain('hangul60-v1');
 });
+
+
+test('new learners get an automatic start-here guide', async ({ page }) => {
+  await page.goto('/#/start', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: /Welcome/i })).toBeVisible();
+  await expect(page.getByText('Begin with Hangul')).toBeVisible();
+  await expect(page.getByText('Twenty minutes each')).toBeVisible();
+  await expect(page.getByText('One day at a time')).toBeVisible();
+
+  await page.getByRole('button', { name: 'বাংলা' }).click();
+  await expect(page.getByText('তিনটি ছোট ধাপ, আজই কোরিয়ান শেখা শুরু।')).toBeVisible();
+  await page.getByRole('button', { name: 'English' }).click();
+  await expect(page.getByText('Three small steps and you are learning Korean today.')).toBeVisible();
+
+  await page.getByRole('button', { name: /Start Day 1/i }).click();
+  await page.waitForURL(/\/#\/lesson\/1/);
+  await expect(page.locator('main')).toBeVisible();
+});
+
+test('lessons page marks the first unfinished day and has no locked lessons', async ({ page }) => {
+  await page.goto('/#/lessons', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: /All sixty/i })).toBeVisible();
+
+  // No lesson is locked; the first unfinished day is highlighted instead.
+  await expect(page.locator('svg.lucide-lock')).toHaveCount(0);
+  await expect(page.getByText('New here? Start with Day 1')).toBeVisible();
+  await expect(page.getByText('Start here', { exact: true }).first()).toBeVisible();
+
+  // Day 1 specifically carries the "Start here" marker.
+  const firstCard = page.locator('a', { has: page.locator('p', { hasText: 'Day 1' }) }).first();
+  await expect(firstCard.getByText('Start here', { exact: true })).toBeVisible();
+});

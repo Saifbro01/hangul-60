@@ -108,7 +108,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       }
       if (res.signedIn) {
         show('Your account is ready. Welcome!', 'success');
-        navigate('/dashboard', { replace: true });
+        navigate('/start', { replace: true });
         return;
       }
       // Email confirmation is on: the student must open the link first.
