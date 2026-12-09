@@ -24,8 +24,10 @@ import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
 import SavedWordsPage from './pages/SavedWordsPage';
 import LegalPage from './pages/LegalPage';
+import StartPage from './pages/StartPage';
 import SettingsPage from './pages/SettingsPage';
 import { ReminderWatcher } from './components/ReminderWatcher';
+import { NewUserRedirect } from './components/NewUserRedirect';
 import { Skeleton } from './components/ui';
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
@@ -64,6 +66,7 @@ export default function App() {
     <HashRouter>
       <ReminderWatcher />
       <RecoveryRedirect />
+      <NewUserRedirect />
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
@@ -74,6 +77,14 @@ export default function App() {
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/privacy" element={<LegalPage kind="privacy" />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
+        <Route
+          path="/start"
+          element={
+            <Protected>
+              <StartPage />
+            </Protected>
+          }
+        />
 
         <Route
           element={

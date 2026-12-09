@@ -134,7 +134,7 @@ export default function DashboardPage() {
               {currentLesson ? (
                 <Link to={`/lesson/${currentDay}`}>
                   <Button className="px-6 py-3">
-                    {t('Continue learning')} <ArrowRight size={16} />
+                    {doneCount === 0 ? t('Start Day 1') : t('Continue learning')} <ArrowRight size={16} />
                   </Button>
                 </Link>
               ) : (
@@ -217,15 +217,15 @@ export default function DashboardPage() {
 
       {/* Survival + Practice Lab */}
       <div className="grid gap-4 lg:grid-cols-2">
-        <Link to="/survival" className="group block rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+        <Link to="/survival" className="group block min-w-0 rounded-3xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
           <Card hover className="h-full overflow-hidden">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="min-w-0 flex-1">
                 <p className="eyebrow text-orange-200/80">Seoul · Busan · Everyday life</p>
                 <h2 className="mt-2 text-2xl font-semibold text-ivory">Survival Korean</h2>
                 <p className="mt-1 text-sm text-[#a9a295]">বাস্তব জীবনের ৮০টি দরকারি বাক্য অনুশীলন করুন।</p>
               </div>
-              <span className="grid h-10 w-10 place-items-center rounded-full border border-orange-300/20 bg-orange-400/10 text-orange-200 transition group-hover:translate-x-0.5">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-orange-300/20 bg-orange-400/10 text-orange-200 transition group-hover:translate-x-0.5">
                 <ArrowUpRight size={17} />
               </span>
             </div>

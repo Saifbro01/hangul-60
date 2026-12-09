@@ -1,18 +1,23 @@
 import { Link } from 'react-router-dom';
-import { CheckCircle2, Lock, Search } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Circle, Compass, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { LESSONS, MODULES } from '../data/lessons';
 import { lessonDescription, lessonTitle } from '../lib/lessonText';
-import { Card, Tag } from '../components/ui';
+import { completedDays } from '../utils/progressState';
+import { Button, Card, Tag } from '../components/ui';
 
 export default function LessonsPage() {
   const { state } = useProgress();
-  const { settings } = useSettings();
+  const { settings, t } = useSettings();
   const language = settings.language;
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
+
+  const completedSet = new Set(completedDays(state));
+  const completedCount = completedSet.size;
+  const nextDay = LESSONS.find((lesson) => !completedSet.has(lesson.day))?.day ?? null;
 
   return (
     <div className="space-y-6">
@@ -21,6 +26,29 @@ export default function LessonsPage() {
         <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">All sixty <span className="italic gold-text">lessons</span></h1>
         <p className="mt-2 text-sm text-slate-400">Work through the days in order. Each lesson takes about 60 minutes.</p>
       </div>
+
+      {completedCount === 0 && (
+        <Card className="flex flex-wrap items-center justify-between gap-3 border-accent/25 bg-accent/[.06]">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/[.1] text-accent">
+              <Compass size={18} />
+            </span>
+            <div className="min-w-0">
+              <p className="font-semibold text-ivory">{t('New here? Start with Day 1')}</p>
+              <p className="mt-1 max-w-xl text-sm leading-relaxed text-[#a9a295]">
+                {t(
+                  'No lesson is locked — you can open anything. But begin with Day 1. The next day is always highlighted as "Start here".',
+                )}
+              </p>
+            </div>
+          </div>
+          <Link to="/lesson/1">
+            <Button className="px-5 py-2.5">
+              {t('Start Day 1')} <ArrowRight size={15} />
+            </Button>
+          </Link>
+        </Card>
+      )}
 
       <Link
         to="/path"
@@ -71,19 +99,29 @@ export default function LessonsPage() {
                 {items.map((l) => {
                   const lp = state.lessons[String(l.day)];
                   const completed = lp?.completed ?? false;
+                  const isNext = l.day === nextDay;
                   return (
                     <Link key={l.day} to={`/lesson/${l.day}`} className="group">
-                      <Card className="h-full transition group-hover:-translate-y-0.5 group-hover:border-accent/40">
+                      <Card className={`h-full transition group-hover:-translate-y-0.5 group-hover:border-accent/40 ${isNext ? 'border-accent/40 bg-accent/[.04]' : ''}`}>
                         <div className="flex items-start justify-between gap-3">
-                          <div>
+                          <div className="min-w-0">
                             <p className="text-xs text-slate-500">Day {l.day}</p>
                             <p className="mt-1 font-semibold">{lessonTitle(l, language)}</p>
+                            {isNext && !completed && (
+                              <p className="mt-1.5">
+                                <Tag tone="success">{t('Start here')}</Tag>
+                              </p>
+                            )}
                             <p className="mt-1 text-sm text-slate-400">{lessonDescription(l, language)}</p>
                           </div>
                           {completed ? (
                             <CheckCircle2 className="shrink-0 text-success" size={22} />
+                          ) : isNext ? (
+                            <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-accent text-[#191307]" aria-hidden="true">
+                              <ArrowRight size={15} />
+                            </span>
                           ) : (
-                            <Lock className="shrink-0 text-slate-600" size={18} aria-hidden="true" />
+                            <Circle className="shrink-0 text-slate-700" size={18} aria-hidden="true" />
                           )}
                         </div>
                         <div className="mt-4 flex flex-wrap gap-2">

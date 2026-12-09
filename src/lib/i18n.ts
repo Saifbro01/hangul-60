@@ -274,6 +274,28 @@ const BN: Record<string, string> = {
     'সব ৬০ দিন শেষ। ফাইনাল পরীক্ষা দিন, তারপর সার্টিফিকেট খুলুন।',
   'Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.':
     'পড়া ২০ মিনিট · শোনা ২০ মিনিট · বলা ২০ মিনিট। দিনের শেষে একটি ছোট পরীক্ষা।',
+  'Start here': 'এখান থেকে শুরু',
+  'Start Day 1': 'Day ১ শুরু করুন',
+  'New here? Start with Day 1': 'নতুন? Day ১ দিয়ে শুরু করুন',
+  'No lesson is locked — you can open anything. But begin with Day 1. The next day is always highlighted as "Start here".':
+    'কোনো লেসন লক নেই — সবকিছু খুলতে পারবেন। তবে Day ১ দিয়ে শুরু করুন। পরের দিনটি সবসময় "Start here" চিহ্ন দিয়ে দেখানো হয়।',
+  'Welcome, {name}': 'স্বাগতম, {name}',
+  'Welcome to HANGUL 60': 'HANGUL 60-এ স্বাগতম',
+  'Three small steps and you are learning Korean today.': 'তিনটি ছোট ধাপ, আজই কোরিয়ান শেখা শুরু।',
+  'Choose your language': 'ভাষা বাছুন',
+  'Begin with Hangul': 'হাঙ্গুল দিয়ে শুরু',
+  'Day 1 teaches the first vowels. No previous Korean needed.':
+    'Day ১-এ প্রথম স্বরবর্ণ শেখানো হয়। আগে কোরিয়ান জানার দরকার নেই।',
+  'Twenty minutes each': 'প্রতিদিন বিশ মিনিট',
+  'Read, listen and speak for about 20 minutes each, then a short test.':
+    'পড়া, শোনা ও বলা — প্রতিটি প্রায় ২০ মিনিট, শেষে ছোট পরীক্ষা।',
+  'One day at a time': 'একদিনে একটি পাঠ',
+  'The dashboard always shows your next day. All lessons stay open if you want to look ahead.':
+    'ড্যাশবোর্ড সবসময় পরের দিন দেখাবে। সামনে দেখতে চাইলে সব লেসন খোলা থাকে।',
+  'Open the course map': 'কোর্স ম্যাপ খুলুন',
+  'Skip to dashboard': 'ড্যাশবোর্ডে যান',
+  'You can change the language later in Settings. Nothing here changes your learning progress.':
+    'ভাষা পরে Settings থেকে বদলাতে পারবেন। এখানে কিছুতেই আপনার শেখার অগ্রগতি বদলায় না।',
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {
