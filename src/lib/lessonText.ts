@@ -1,4 +1,5 @@
 import type { Language } from './i18n';
+import { banglaFor } from '../data/lessonBangla';
 import type { DialogueLine, LessonData, ListeningQuestion, QuizQuestion, WritingExercise } from '../types';
 import type { EngineStage, EngineUnit } from '../engine/types';
 
@@ -8,15 +9,19 @@ export function pick(bn: string | undefined, en: string, language: Language): st
 }
 
 export function lessonTitle(lesson: LessonData, language: Language): string {
-  return pick(lesson.titleBn, lesson.title, language);
+  return pick(lesson.titleBn ?? banglaFor(lesson.day)?.title, lesson.title, language);
 }
 
 export function lessonDescription(lesson: LessonData, language: Language): string {
-  return pick(lesson.descriptionBn, lesson.description, language);
+  return pick(lesson.descriptionBn ?? banglaFor(lesson.day)?.description, lesson.description, language);
 }
 
 export function lessonObjectives(lesson: LessonData, language: Language): string[] {
-  if (language === 'bn' && lesson.objectivesBn?.length) return lesson.objectivesBn;
+  if (language === 'bn') {
+    if (lesson.objectivesBn?.length) return lesson.objectivesBn;
+    const mapped = banglaFor(lesson.day)?.objectives;
+    if (mapped?.length) return mapped;
+  }
   return lesson.objectives;
 }
 
@@ -30,9 +35,10 @@ export function lessonHomework(
   lesson: LessonData,
   language: Language,
 ): { vocabulary: string; reading: string; listening: string; speaking: string } {
-  const homework = lesson.homeworkBn;
-  if (language === 'bn' && homework) {
-    return { ...homework };
+  if (language === 'bn') {
+    if (lesson.homeworkBn) return { ...lesson.homeworkBn };
+    const mapped = banglaFor(lesson.day)?.homework;
+    if (mapped) return { ...mapped };
   }
   return { ...lesson.homework };
 }

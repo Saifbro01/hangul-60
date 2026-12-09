@@ -17,9 +17,11 @@ import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { AdSlot } from '../components/AdSlot';
+import { RecommendedNext } from '../components/RecommendedNext';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Button, Card, EmptyState, ProgressBar, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, getLesson, findVocab } from '../data/lessons';
+import { lessonTitle } from '../lib/lessonText';
 import { SURVIVAL_SCENARIOS } from '../data/survival';
 import { currentStreak, localDateKey, recentLocalDateKeys } from '../lib/localDate';
 import {
@@ -38,7 +40,8 @@ import { challengeRecord, dueCards, mistakeCount, weakSkills } from '../engine/r
 export default function DashboardPage() {
   const { fullName, user, loading } = useAuth();
   const { state, sync } = useProgress();
-  const { t } = useSettings();
+  const { t, settings } = useSettings();
+  const language = settings.language;
 
   if (loading) {
     return (
@@ -121,10 +124,10 @@ export default function DashboardPage() {
             </p>
             <h2 className="mt-3 text-3xl font-semibold leading-tight text-ivory md:text-[2.4rem]">
               Day {currentDay}
-              {currentLesson ? <span className="block text-[#cdbfa4]"> {currentLesson.title}</span> : null}
+              {currentLesson ? <span className="block text-[#cdbfa4]"> {lessonTitle(currentLesson, language)}</span> : null}
             </h2>
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#a9a295]">
-              Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.
+              {t('Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.')}
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -162,6 +165,8 @@ export default function DashboardPage() {
         <Stat icon={Star} label={t('Total XP')} value={String(xp)} suffix="xp" />
         <Stat icon={Award} label={t('Badges')} value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
       </div>
+
+      <RecommendedNext />
 
       {/* Smart practice */}
       <section>

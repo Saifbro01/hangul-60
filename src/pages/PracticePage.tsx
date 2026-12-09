@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, BookOpenCheck, Brain, Compass, Flame, Keyboard, Target, type LucideIcon } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Keyboard, Target, type LucideIcon } from 'lucide-react';
 
 type PracticeItem = {
   to: string;
@@ -50,6 +50,14 @@ const ITEMS: PracticeItem[] = [
     meta: 'Weak words · insights',
     icon: Target,
     tone: 'border-amber-300/20 bg-amber-400/[.04] hover:border-amber-300/40 hover:bg-amber-400/[.08] text-amber-200',
+  },
+  {
+    to: '/saved',
+    title: 'Saved Words',
+    desc: 'Your bookmarked words in one list, with search, CSV export and Anki import.',
+    meta: 'Bookmarks · CSV · Anki',
+    icon: BookmarkCheck,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
     to: '/challenge',

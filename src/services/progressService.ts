@@ -146,6 +146,19 @@ export async function deleteRemoteProgress(userId: string): Promise<void> {
   }
 }
 
+/**
+ * Clears the personal fields of the profile row. RLS allows own-row updates but
+ * not deletes, so the login email itself is removed only by the project owner.
+ */
+export async function clearRemoteProfile(userId: string): Promise<void> {
+  const client = db();
+  const { error } = await client
+    .from('profiles')
+    .update({ full_name: '', email: null, avatar_url: null })
+    .eq('id', userId);
+  if (error) throw error;
+}
+
 /** Pushes only what differs between `prev` and `next`. */
 export async function pushChanges(userId: string, prev: ProgressState, next: ProgressState): Promise<void> {
   const client = db();

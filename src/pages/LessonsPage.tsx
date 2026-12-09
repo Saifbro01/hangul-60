@@ -2,11 +2,15 @@ import { Link } from 'react-router-dom';
 import { CheckCircle2, Lock, Search } from 'lucide-react';
 import { useState } from 'react';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { LESSONS, MODULES } from '../data/lessons';
+import { lessonDescription, lessonTitle } from '../lib/lessonText';
 import { Card, Tag } from '../components/ui';
 
 export default function LessonsPage() {
   const { state } = useProgress();
+  const { settings } = useSettings();
+  const language = settings.language;
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
 
@@ -44,6 +48,7 @@ export default function LessonsPage() {
           (l) =>
             !q ||
             l.title.toLowerCase().includes(q) ||
+            lessonTitle(l, language).toLowerCase().includes(q) ||
             l.vocabulary.some((v) => v.korean.includes(query.trim()) || v.english.toLowerCase().includes(q)),
         );
         return (
@@ -72,8 +77,8 @@ export default function LessonsPage() {
                         <div className="flex items-start justify-between gap-3">
                           <div>
                             <p className="text-xs text-slate-500">Day {l.day}</p>
-                            <p className="mt-1 font-semibold">{l.title}</p>
-                            <p className="mt-1 text-sm text-slate-400">{l.description}</p>
+                            <p className="mt-1 font-semibold">{lessonTitle(l, language)}</p>
+                            <p className="mt-1 text-sm text-slate-400">{lessonDescription(l, language)}</p>
                           </div>
                           {completed ? (
                             <CheckCircle2 className="shrink-0 text-success" size={22} />
