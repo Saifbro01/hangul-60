@@ -23,12 +23,3 @@ createRoot(document.getElementById('root')!).render(
     </ToastProvider>
   </StrictMode>,
 );
-
-// Offline support. Registered only in production builds so dev and tests stay untouched.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
-      // Registration can fail on unsupported browsers or blocked storage; the app still works.
-    });
-  });
-}

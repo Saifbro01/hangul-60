@@ -174,7 +174,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         ))}
       </div>
 
-      <main className="relative z-10 grid min-h-dvh place-items-center px-4 py-10 sm:py-14">
+      <main id="main-content" tabIndex={-1} className="relative z-10 grid min-h-dvh place-items-center px-4 py-10 sm:py-14">
         <div className="w-full max-w-md">
           <Link to="/" className="mb-7 flex items-center justify-center gap-2.5 font-extrabold tracking-tight">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-accent to-electric shadow-[0_8px_24px_rgba(124,58,237,0.45)]">

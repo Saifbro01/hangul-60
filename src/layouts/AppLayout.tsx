@@ -151,7 +151,7 @@ export default function AppLayout() {
                     key={to}
                     to={to}
                     className={({ isActive }) =>
-                      `group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 ${
+                      `group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 ${
                         isActive
                           ? 'bg-[linear-gradient(90deg,rgba(217,184,120,.14),rgba(217,184,120,.02))] text-[#f3e3bd]'
                           : 'text-[#918b7e] hover:bg-white/[.04] hover:text-[#e9e2d5]'
@@ -212,7 +212,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main className="relative z-10 pb-[calc(env(safe-area-inset-bottom)+7.5rem)] md:ml-[272px] md:pb-12">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pb-[calc(env(safe-area-inset-bottom)+7.5rem)] md:ml-[272px] md:pb-12">
         <div className="mx-auto max-w-6xl px-4 py-5 md:px-10 md:py-11">
           <div className="mb-5 flex items-center justify-between md:hidden">
             <Brand compact />

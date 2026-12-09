@@ -114,7 +114,7 @@ test('the installable app manifest and service worker are served', async ({ requ
 
   const sw = await request.get('/sw.js');
   expect(sw.ok()).toBeTruthy();
-  expect(await sw.text()).toContain('hangul60-v1');
+  expect(await sw.text()).toContain('hangul60-v2');
 });
 
 

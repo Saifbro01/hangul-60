@@ -313,7 +313,7 @@ export default function DashboardPage() {
             <p className="eyebrow">{t('The arc')}</p>
             <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Modules')}</h2>
           </div>
-          <Link to="/path" className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+          <Link to="/path" className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
             {t('Open the path')} <ArrowUpRight size={14} />
           </Link>
         </div>
@@ -379,7 +379,7 @@ export default function DashboardPage() {
               <p className="eyebrow">{t('Milestones')}</p>
               <h2 className="mt-2 text-xl font-semibold text-ivory">{t('Achievements')}</h2>
             </div>
-            <Link to="/achievements" className="text-[10px] font-semibold uppercase tracking-[.18em] text-accent hover:underline">
+            <Link to="/achievements" className="inline-flex min-h-11 items-center text-[10px] font-semibold uppercase tracking-[.18em] text-accent hover:underline">
               {t('View all achievements')}
             </Link>
           </div>
@@ -442,7 +442,7 @@ export default function DashboardPage() {
               ))}
             </ul>
           )}
-          <Link to="/revision" className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
+          <Link to="/revision" className="mt-4 inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-accent hover:underline">
             {t('Open smart revision')} <ArrowRight size={13} />
           </Link>
         </Card>
