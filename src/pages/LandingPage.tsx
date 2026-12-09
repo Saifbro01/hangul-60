@@ -29,7 +29,12 @@ const METHOD = [
 
 export default function LandingPage() {
   const { user } = useAuth();
-  const startHref = user || !isSupabaseConfigured ? '/dashboard' : '/login';
+  // Signed-out visitors on a cloud-enabled build must create an account first;
+  // the label says so explicitly instead of the vague "Start learning".
+  const signedOut = !user && isSupabaseConfigured;
+  const startHref = signedOut ? '/login' : '/dashboard';
+  const primaryLabel = signedOut ? 'Login or Signup' : user ? 'Continue learning' : 'Start learning';
+  const heroLabel = signedOut ? 'Login or Signup' : 'Begin Day 1';
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-ink">
@@ -37,13 +42,13 @@ export default function LandingPage() {
       <div className="rule-grid" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_50%_-10%,rgba(217,184,120,.16),transparent_62%)]" aria-hidden="true" />
 
-      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between px-5 py-6 md:px-8">
-        <Link to="/" className="flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-2xl border border-accent/35 bg-[radial-gradient(circle_at_30%_20%,rgba(217,184,120,.22),rgba(255,255,255,.02))] shadow-[inset_0_1px_0_rgba(255,255,255,.18)]">
+      <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-6 sm:px-5 md:px-8">
+        <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <span className="grid h-10 w-10 place-items-center rounded-2xl border border-accent/35 bg-[radial-gradient(circle_at_30%_20%,rgba(217,184,120,.22),rgba(255,255,255,.02))] shadow-[inset_0_1px_0_rgba(255,255,255,.18)] sm:h-11 sm:w-11">
             <span className="korean-display text-xl leading-none text-[#efd9a9]">ㅎ</span>
           </span>
           <span>
-            <span className="block font-display text-lg font-semibold tracking-[-.02em] text-ivory">
+            <span className="block whitespace-nowrap font-display text-[16px] font-semibold tracking-[-.02em] text-ivory sm:text-lg">
               Hangul <span className="text-accent">60</span>
             </span>
             <span className="mt-0.5 hidden text-[8px] font-bold uppercase tracking-[.42em] text-[#a89a7c] sm:block">Seoul · Atelier</span>
@@ -57,15 +62,9 @@ export default function LandingPage() {
           <a href="#curriculum" className="hidden px-3 py-2 text-[13px] font-semibold text-[#a9a295] transition hover:text-ivory sm:block">
             Curriculum
           </a>
-          {!user && isSupabaseConfigured && (
-            <Link to="/login" className="hidden px-3 py-2 text-[13px] font-semibold text-[#a9a295] transition hover:text-ivory sm:block">
-              Log in
-            </Link>
-          )}
           <Link to={startHref}>
-            <Button className="whitespace-nowrap px-4 py-2 text-[13px]">
-              <span className="sm:hidden">Start</span>
-              <span className="hidden sm:inline">Start learning</span>
+            <Button className="whitespace-nowrap px-3 py-2 text-[12px] sm:px-4 sm:text-[13px]">
+              {primaryLabel}
               <ArrowUpRight size={15} />
             </Button>
           </Link>
@@ -96,7 +95,7 @@ export default function LandingPage() {
             <div className="fade-up delay-3 mt-8 flex flex-wrap items-center gap-3">
               <Link to={startHref}>
                 <Button className="glow px-7 py-3.5 text-[15px]">
-                  Begin Day 1 <ArrowRight size={17} />
+                  {heroLabel} <ArrowRight size={17} />
                 </Button>
               </Link>
               <Link to="/lessons">
@@ -105,6 +104,12 @@ export default function LandingPage() {
                 </Button>
               </Link>
             </div>
+
+            {signedOut && (
+              <p className="fade-up delay-3 mt-3 text-[12px] text-[#8f897d]">
+                Free account · email and password · your progress is saved on every device.
+              </p>
+            )}
 
             <div className="fade-up delay-4 mt-10 flex flex-wrap items-center gap-x-7 gap-y-3 text-[12px] text-[#8f897d]">
               <span className="inline-flex items-center gap-2"><span className="h-px w-5 bg-accent/50" /> 60 guided days</span>
@@ -296,7 +301,7 @@ export default function LandingPage() {
               </div>
               <Link to={startHref} className="shrink-0">
                 <Button className="px-7 py-3.5 text-[15px]">
-                  Begin Day 1 <ArrowRight size={17} />
+                  {heroLabel} <ArrowRight size={17} />
                 </Button>
               </Link>
             </div>
