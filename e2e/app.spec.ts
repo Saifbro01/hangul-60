@@ -92,3 +92,27 @@ test('achievements page lists locked and unlockable milestones', async ({ page }
   const count = await page.locator('main ul > li').count();
   expect(count).toBeGreaterThanOrEqual(14);
 });
+
+test('saved words, privacy and terms pages render for guests', async ({ page }) => {
+  await page.goto('/#/saved', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: 'Saved words', exact: true })).toBeVisible();
+  await expect(page.getByText('No saved words yet')).toBeVisible();
+
+  await page.goto('/#/privacy', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: 'Privacy Policy', exact: true })).toBeVisible();
+
+  await page.goto('/#/terms', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByRole('heading', { name: 'Terms of Use', exact: true })).toBeVisible();
+});
+
+test('the installable app manifest and service worker are served', async ({ request }) => {
+  const manifest = await request.get('/manifest.webmanifest');
+  expect(manifest.ok()).toBeTruthy();
+  const json = await manifest.json();
+  expect(json.name).toContain('HANGUL 60');
+  expect(json.icons.length).toBeGreaterThanOrEqual(3);
+
+  const sw = await request.get('/sw.js');
+  expect(sw.ok()).toBeTruthy();
+  expect(await sw.text()).toContain('hangul60-v1');
+});

@@ -22,6 +22,8 @@ import ChallengePage from './pages/ChallengePage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
 import PracticePage from './pages/PracticePage';
+import SavedWordsPage from './pages/SavedWordsPage';
+import LegalPage from './pages/LegalPage';
 import SettingsPage from './pages/SettingsPage';
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { Skeleton } from './components/ui';
@@ -70,6 +72,8 @@ export default function App() {
         <Route path="/reset" element={<AuthPage mode="reset" />} />
         {/* Theme Customizer: public so guests and signed-in users both get Appearance settings. */}
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+        <Route path="/terms" element={<LegalPage kind="terms" />} />
 
         <Route
           element={
@@ -86,6 +90,7 @@ export default function App() {
           <Route path="/practice" element={<PracticePage />} />
           <Route path="/lesson/:day" element={<LessonPage />} />
           <Route path="/revision" element={<RevisionPage />} />
+          <Route path="/saved" element={<SavedWordsPage />} />
           <Route path="/mistakes" element={<MistakesPage />} />
           <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />

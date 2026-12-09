@@ -137,6 +137,13 @@ const BN: Record<string, string> = {
   'Listen': 'শুনুন',
   'Speak': 'বলুন',
 
+  // Dashboard plan
+  'Recommended next': 'এরপর আপনার জন্য',
+  'Start lesson': 'পাঠ শুরু করুন',
+  'cards due': 'কার্ড রিভিউ বাকি',
+  'Practice today': 'আজকের অনুশীলন',
+  'Final exam': 'চূড়ান্ত পরীক্ষা',
+
   // Achievements
   'Milestones on your Korean journey': 'কোরিয়ান যাত্রার মাইলস্টোন',
   'Every lesson, streak and saved word unlocks something here. Achievements are saved to your account when you are signed in.':
@@ -196,6 +203,77 @@ const BN: Record<string, string> = {
   'HANGUL 60 · Study time': 'HANGUL 60 · পড়ার সময়',
   "Today's Korean lesson is still waiting. Set aside 20 minutes.":
     'আজকের কোরিয়ান লেসন এখনো অপেক্ষা করছে। ২০ মিনিট সময় রাখুন।',
+
+  // Saved words
+  words: 'শব্দ',
+  Remove: 'মুছুন',
+  'Open saved words': 'সেভ করা শব্দ খুলুন',
+  'Every word you bookmark, with search and CSV or Anki export.':
+    'আপনার বুকমার্ক করা প্রতিটি শব্দ, সার্চ ও CSV বা Anki রপ্তানিসহ।',
+  'Every word you bookmark lands here. Export the list to Excel, Google Sheets or Anki.':
+    'আপনি যে শব্দ বুকমার্ক করেন সব এখানে জমা হয়। তালিকাটি Excel, Google Sheets বা Anki-তে রপ্তানি করুন।',
+  'Search Korean, Bangla or English': 'কোরিয়ান, বাংলা বা ইংরেজিতে খুঁজুন',
+  'No saved words yet': 'এখনো সেভ করা শব্দ নেই',
+  'Tap the bookmark icon on any word in a lesson, and it will appear here.':
+    'লেসনে যেকোনো শব্দের পাশে বুকমার্ক আইকনে চাপ দিন, সেটি এখানে দেখা যাবে।',
+  'Nothing matches that search': 'এই সার্চে কিছু মেলেনি',
+  'Try a different word or clear the search.': 'অন্য শব্দ দিয়ে দেখুন বা সার্চ মুছে দিন।',
+  'Removed from saved words.': 'সেভ করা শব্দ থেকে মুছে ফেলা হয়েছে।',
+  'Practice these in Smart revision': 'স্মার্ট রিভিশনে এগুলো অনুশীলন করুন',
+  'Browse lessons': 'লেসন দেখুন',
+
+  // Install app
+  'Install app': 'অ্যাপ ইনস্টল করুন',
+  'Add HANGUL 60 to your home screen and lessons keep working offline after the first visit.':
+    'HANGUL 60 হোম স্ক্রিনে যোগ করুন; প্রথমবার খোলার পর লেসনগুলো অফলাইনেও চলবে।',
+  'Installed — open HANGUL 60 from your home screen.':
+    'ইনস্টল হয়েছে — হোম স্ক্রিন থেকে HANGUL 60 খুলুন।',
+  'On iPhone or iPad: open the Share menu in Safari, then choose "Add to Home Screen".':
+    'iPhone বা iPad-এ: Safari-র Share মেনু খুলে "Add to Home Screen" বেছে নিন।',
+  'In Chrome or Edge, use the install icon in the address bar — or the browser menu → Install app.':
+    'Chrome বা Edge-এ অ্যাড্রেস বারের ইনস্টল আইকন ব্যবহার করুন — অথবা ব্রাউজার মেনু → Install app।',
+
+  // Account
+  Account: 'অ্যাকাউন্ট',
+  'Password and personal data': 'পাসওয়ার্ড ও ব্যক্তিগত তথ্য',
+  'Change password': 'পাসওয়ার্ড বদলান',
+  'New password': 'নতুন পাসওয়ার্ড',
+  'Confirm new password': 'নতুন পাসওয়ার্ড আবার লিখুন',
+  'Update password': 'পাসওয়ার্ড আপডেট করুন',
+  'Password updated.': 'পাসওয়ার্ড আপডেট হয়েছে।',
+  'Use at least 8 characters for the new password.': 'নতুন পাসওয়ার্ডে অন্তত ৮টি অক্ষর দিন।',
+  'The two passwords do not match.': 'দুটি পাসওয়ার্ড মিলছে না।',
+  'Saving…': 'সেভ হচ্ছে…',
+  'Sign out': 'সাইন আউট',
+  'Signed in — your progress syncs to this account.':
+    'সাইন ইন করা আছে — আপনার অগ্রগতি এই অ্যাকাউন্টে সিঙ্ক হয়।',
+  'Delete my data': 'আমার ডেটা মুছুন',
+  'Delete my data…': 'আমার ডেটা মুছুন…',
+  'Delete failed': 'মুছে ফেলা যায়নি',
+  'unknown error': 'অজানা ত্রুটি',
+  'Deleting…': 'মুছে ফেলা হচ্ছে…',
+  'Yes, delete everything': 'হ্যাঁ, সব মুছে ফেলুন',
+  'Confirm deleting all data': 'সব ডেটা মুছে ফেলার নিশ্চিতকরণ',
+  'Delete all learning data and profile details? This cannot be undone.':
+    'সব শেখার ডেটা ও প্রোফাইলের তথ্য মুছে ফেলবেন? এটি ফিরিয়ে আনা যাবে না।',
+  'Removes lesson progress, quiz attempts, bookmarks and study history from this device and your account, and clears your profile name and avatar. Your email login stays until the project owner removes it.':
+    'এই ডিভাইস ও আপনার অ্যাকাউন্ট থেকে লেসনের অগ্রগতি, কুইজের প্রচেষ্টা, বুকমার্ক ও পড়ার ইতিহাস মুছে দেয় এবং প্রোফাইলের নাম ও অ্যাভাটার খালি করে। প্রজেক্ট মালিক মুছে না দেওয়া পর্যন্ত আপনার ইমেইল লগইন থেকে যাবে।',
+  'To remove the email login itself, open a request at': 'ইমেইল লগইন নিজে মুছতে চাইলে এখানে অনুরোধ খুলুন:',
+  'Your learning data and profile details have been deleted.':
+    'আপনার শেখার ডেটা ও প্রোফাইলের তথ্য মুছে ফেলা হয়েছে।',
+
+  // Legal and misc
+  Cancel: 'বাতিল',
+  Certificate: 'সার্টিফিকেট',
+  Open: 'খুলুন',
+  'Privacy Policy': 'গোপনীয়তা নীতি',
+  'Terms of Use': 'ব্যবহারের শর্তাবলি',
+  'Privacy and terms': 'গোপনীয়তা ও শর্তাবলি',
+  'What we store, and the rules for using HANGUL 60': 'আমরা কী সংরক্ষণ করি এবং HANGUL 60 ব্যবহারের নিয়ম',
+  'All 60 days are finished. Take the final exam, then open your certificate.':
+    'সব ৬০ দিন শেষ। ফাইনাল পরীক্ষা দিন, তারপর সার্টিফিকেট খুলুন।',
+  'Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.':
+    'পড়া ২০ মিনিট · শোনা ২০ মিনিট · বলা ২০ মিনিট। দিনের শেষে একটি ছোট পরীক্ষা।',
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

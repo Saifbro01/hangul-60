@@ -1,10 +1,13 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, BellRing, Languages, Palette, Volume2 } from 'lucide-react';
+import { ArrowLeft, Award, BellRing, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
 import { Card } from '../components/ui';
 import { AppearanceSection } from '../components/theme/AppearanceSection';
 import { AudioSection } from '../components/settings/AudioSection';
 import { LanguageSection } from '../components/settings/LanguageSection';
 import { NotificationsSection } from '../components/settings/NotificationsSection';
+import { AccountSection } from '../components/settings/AccountSection';
+import { InstallSection } from '../components/settings/InstallSection';
+import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
 
 /**
@@ -13,6 +16,7 @@ import { useSettings } from '../contexts/SettingsContext';
  */
 export default function SettingsPage() {
   const { t } = useSettings();
+  const { configured, user } = useAuth();
   return (
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
@@ -43,6 +47,16 @@ export default function SettingsPage() {
           </Card>
 
           <Card className="p-6 md:p-7">
+            <InstallSection />
+          </Card>
+
+          {configured && user && (
+            <Card className="p-6 md:p-7">
+              <AccountSection />
+            </Card>
+          )}
+
+          <Card className="p-6 md:p-7">
             <div className="space-y-4">
               <div className="flex items-start gap-3">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
@@ -70,6 +84,22 @@ export default function SettingsPage() {
             <Link to="/achievements" className="text-sm font-semibold text-accent hover:underline">
               {t('View achievements')}
             </Link>
+          </Card>
+
+          <Card className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-accent">
+                <ShieldCheck size={17} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ivory">{t('Privacy and terms')}</p>
+                <p className="text-xs text-slate-400">{t('What we store, and the rules for using HANGUL 60')}</p>
+              </div>
+            </div>
+            <div className="flex gap-4 text-sm font-semibold">
+              <Link to="/privacy" className="text-accent hover:underline">{t('Privacy Policy')}</Link>
+              <Link to="/terms" className="text-accent hover:underline">{t('Terms of Use')}</Link>
+            </div>
           </Card>
 
           <div className="flex flex-wrap gap-3 text-sm">

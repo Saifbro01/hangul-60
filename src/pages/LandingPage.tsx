@@ -325,6 +325,11 @@ export default function LandingPage() {
             <Sparkles size={13} className="text-accent/70" /> HANGUL 60 · Seoul Atelier
           </span>
           <span>Made for Saif and every absolute beginner.</span>
+          <span className="flex items-center gap-3">
+            <Link to="/privacy" className="transition hover:text-ivory">Privacy</Link>
+            <span aria-hidden="true" className="text-[#4a463e]">·</span>
+            <Link to="/terms" className="transition hover:text-ivory">Terms</Link>
+          </span>
         </div>
       </footer>
     </div>

@@ -5,6 +5,7 @@ import {
   BookOpen,
   BookOpenCheck,
   Bookmark,
+  BookmarkCheck,
   Compass,
   Flame,
   Home,
@@ -46,6 +47,7 @@ const NAV_GROUPS = [
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
+      { to: '/saved', label: 'Saved words', icon: BookmarkCheck },
     ],
   },
   {

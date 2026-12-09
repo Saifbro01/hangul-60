@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { LessonData } from '../types';
+import { LESSONS } from '../data/lessons';
+import { LESSON_BN } from '../data/lessonBangla';
 import {
   lessonChallenge,
   lessonDescription,
@@ -86,5 +88,18 @@ describe('lessonText', () => {
     expect(
       quizPrompt({ id: 'q1', kind: 'mcq', prompt: 'What?', promptBn: 'কী?', options: ['a'], answer: 0, wordKorean: '아' }, 'bn'),
     ).toBe('কী?');
+  });
+
+  it('has Bangla metadata for every lesson from Day 3 to Day 60', () => {
+    const mapped = LESSONS.filter((lesson) => lesson.day >= 3);
+    expect(mapped).toHaveLength(58);
+    expect(Object.keys(LESSON_BN)).toHaveLength(58);
+    for (const lesson of mapped) {
+      expect(lessonTitle(lesson, 'bn')).not.toBe(lesson.title);
+      expect(lessonDescription(lesson, 'bn')).not.toBe(lesson.description);
+      expect(lessonObjectives(lesson, 'bn')).toHaveLength(lesson.objectives.length);
+      expect(lessonHomework(lesson, 'bn').vocabulary).not.toBe(lesson.homework.vocabulary);
+      expect(lessonTitle(lesson, 'en')).toBe(lesson.title);
+    }
   });
 });

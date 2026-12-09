@@ -306,6 +306,18 @@ export default function AuthPage({ mode }: { mode: Mode }) {
               </form>
             )}
           </div>
+
+          <p className="mt-6 text-center text-[11px] leading-relaxed text-slate-500">
+            By continuing you agree to the{' '}
+            <Link to="/terms" className="underline transition hover:text-slate-300">
+              Terms of Use
+            </Link>{' '}
+            and{' '}
+            <Link to="/privacy" className="underline transition hover:text-slate-300">
+              Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
       </main>
     </div>
