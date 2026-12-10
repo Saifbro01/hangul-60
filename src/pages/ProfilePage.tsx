@@ -223,70 +223,74 @@ export default function ProfilePage() {
         </Card>
       )}
 
-      <Card className="space-y-3">
-        <div>
-          <h2 className="font-bold">{t('Settings')}</h2>
-          <p className="text-sm text-slate-400">{t('Audio, language, notifications and appearance. Saved on this device; never touches your progress.')}</p>
-        </div>
-        <Link to="/settings" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-          {t('Open settings')}
-        </Link>
-      </Card>
+      <div className="grid gap-4 md:grid-cols-2">
+        <Card className="flex h-full flex-col gap-3">
+          <div>
+            <h2 className="font-bold">{t('Settings')}</h2>
+            <p className="mt-1 text-sm text-slate-400">{t('Audio, language, notifications and appearance. Saved on this device; never touches your progress.')}</p>
+          </div>
+          <Link to="/settings" className="mt-auto inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            {t('Open settings')}
+          </Link>
+        </Card>
 
-      <Card className="space-y-3">
-        <div>
-          <h2 className="font-bold">{t('Saved words')}</h2>
-          <p className="text-sm text-slate-400">
-            {t('Every word you bookmark, with search and CSV or Anki export.')}
-          </p>
-        </div>
-        <Link to="/saved" className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
-          {t('Open saved words')}
-        </Link>
-      </Card>
+        <Card className="flex h-full flex-col gap-3">
+          <div>
+            <h2 className="font-bold">{t('Saved words')}</h2>
+            <p className="mt-1 text-sm text-slate-400">
+              {t('Every word you bookmark, with search and CSV or Anki export.')}
+            </p>
+          </div>
+          <Link to="/saved" className="mt-auto inline-flex min-h-10 w-fit items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+            {t('Open saved words')}
+          </Link>
+        </Card>
+      </div>
 
-      <Card className="space-y-4">
-        <div>
-          <h2 className="font-bold">Your progress file</h2>
-          <p className="text-sm text-slate-400">Export a backup as JSON, or restore from one. Imported files are checked before use.</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={exportJson}>
-            <Download size={16} /> Export JSON
-          </Button>
-          <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-            <Upload size={16} /> Import JSON
-          </Button>
-          <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
-        </div>
-      </Card>
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <Card className="space-y-4">
+          <div>
+            <h2 className="font-bold">Your progress file</h2>
+            <p className="text-sm text-slate-400">Export a backup as JSON, or restore from one. Imported files are checked before use.</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Button variant="secondary" onClick={exportJson}>
+              <Download size={16} /> Export JSON
+            </Button>
+            <Button variant="secondary" onClick={() => fileRef.current?.click()}>
+              <Upload size={16} /> Import JSON
+            </Button>
+            <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
+          </div>
+        </Card>
+
+        <Card className="space-y-4 border-red-500/20">
+          <div>
+            <h2 className="font-bold text-red-300">Reset progress</h2>
+            <p className="text-sm text-slate-400">
+              This deletes all lesson progress, test scores, bookmarks and study history
+              {configured && user ? ' on this device and in your account' : ' on this device'}. It cannot be undone.
+            </p>
+          </div>
+          {!confirmReset ? (
+            <Button variant="danger" onClick={() => setConfirmReset(true)}>
+              <Trash2 size={16} /> Reset progress…
+            </Button>
+          ) : (
+            <div role="alertdialog" aria-labelledby="reset-title" className="space-y-3 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
+              <p id="reset-title" className="font-semibold">Are you sure you want to delete all progress?</p>
+              <div className="flex gap-3">
+                <Button variant="danger" onClick={doReset} disabled={resetting}>
+                  {resetting ? 'Resetting…' : 'Yes, reset everything'}
+                </Button>
+                <Button variant="secondary" onClick={() => setConfirmReset(false)}>Cancel</Button>
+              </div>
+            </div>
+          )}
+        </Card>
+      </div>
 
       <AdSlot placement="profile" className="mx-auto max-w-3xl" />
-
-      <Card className="space-y-4 border-red-500/20">
-        <div>
-          <h2 className="font-bold text-red-300">Reset progress</h2>
-          <p className="text-sm text-slate-400">
-            This deletes all lesson progress, test scores, bookmarks and study history
-            {configured && user ? ' on this device and in your account' : ' on this device'}. It cannot be undone.
-          </p>
-        </div>
-        {!confirmReset ? (
-          <Button variant="danger" onClick={() => setConfirmReset(true)}>
-            <Trash2 size={16} /> Reset progress…
-          </Button>
-        ) : (
-          <div role="alertdialog" aria-labelledby="reset-title" className="space-y-3 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
-            <p id="reset-title" className="font-semibold">Are you sure you want to delete all progress?</p>
-            <div className="flex gap-3">
-              <Button variant="danger" onClick={doReset} disabled={resetting}>
-                {resetting ? 'Resetting…' : 'Yes, reset everything'}
-              </Button>
-              <Button variant="secondary" onClick={() => setConfirmReset(false)}>Cancel</Button>
-            </div>
-          </div>
-        )}
-      </Card>
 
       {configured && user && (
         <Card className="flex flex-wrap items-center justify-between gap-3">

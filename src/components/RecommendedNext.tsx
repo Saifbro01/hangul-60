@@ -3,7 +3,7 @@ import { ArrowRight, BookmarkCheck, Brain, Clock3, Compass, Flame, GraduationCap
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Button, Card, ProgressBar } from '../components/ui';
-import { LESSONS, getLesson } from '../data/lessons';
+import { LESSONS, MODULES, getLesson } from '../data/lessons';
 import { lessonDescription, lessonTitle } from '../lib/lessonText';
 import { localDateKey } from '../lib/localDate';
 import { completedDays, TOTAL_LESSONS } from '../utils/progressState';
@@ -11,8 +11,9 @@ import { challengeRecord, dueCards } from '../engine/revision';
 import { buildTodayPlan } from '../lib/todayPlan';
 
 /**
- * Glanceable plan for today. Reads progress only; rendering this card never
- * changes lesson progress, reviews, challenge scores or saved words.
+ * The single "today" card: the next lesson, the three short actions and a
+ * read-only progress/time preview. It never changes lesson progress, reviews,
+ * challenge scores or saved words.
  */
 export function RecommendedNext() {
   const { state } = useProgress();
@@ -25,6 +26,8 @@ export function RecommendedNext() {
   const due = dueCards(state, todayKey).length;
   const challenge = challengeRecord(state, todayKey);
   const savedCount = state.bookmarks.length;
+  const percent = (done.size / TOTAL_LESSONS) * 100;
+  const currentModule = next ? MODULES.find((m) => next.day >= m.days[0] && next.day <= m.days[1]) : null;
 
   const plan = buildTodayPlan({
     completedLessons: done.size,
@@ -36,29 +39,43 @@ export function RecommendedNext() {
   });
 
   return (
-    <Card className="relative overflow-hidden">
-      <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-accent/[.08] blur-3xl" aria-hidden="true" />
-      <div className="relative grid gap-5 md:grid-cols-[1.6fr_1fr] md:items-start">
+    <Card className="relative overflow-hidden p-0">
+      <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-accent/[.12] blur-3xl" aria-hidden="true" />
+      <div className="relative grid gap-8 p-6 md:grid-cols-[1.4fr_auto] md:items-center md:p-9">
         <div>
-          <p className="eyebrow flex items-center gap-2">
-            <Compass size={12} /> {t('Today’s plan')}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            <p className="eyebrow flex items-center gap-2">
+              <Compass size={12} />
+              {t('Today’s plan')}
+            </p>
+            {currentModule ? (
+              <span className="text-[9px] font-bold uppercase tracking-[.2em] text-[#7e796e]">
+                · Module {String(currentModule.number).padStart(2, '0')}
+              </span>
+            ) : null}
+          </div>
 
           <section aria-labelledby="recommended-next-title" className="mt-3">
             <p className="eyebrow text-[9px] tracking-[.18em] text-[#8f897d]">{t('Recommended next')}</p>
             {lesson ? (
               <>
-                <div className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <span className="stat-number text-2xl text-accent">Day {lesson.day}</span>
-                  <h2 id="recommended-next-title" className="text-xl font-semibold text-ivory">{lessonTitle(lesson, language)}</h2>
-                </div>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#a9a295]">
+                <h2
+                  id="recommended-next-title"
+                  className="mt-2 text-3xl font-semibold leading-tight text-ivory md:text-[2.4rem]"
+                >
+                  <span className="stat-number text-accent">{t('Day {day}', { day: lesson.day })}</span>
+                  <span className="mt-1 block text-[#cdbfa4]">{lessonTitle(lesson, language)}</span>
+                </h2>
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#a9a295]">
                   {lessonDescription(lesson, language)}
                 </p>
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                <p className="mt-2 text-xs text-[#8f897d]">
+                  {t('Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.')}
+                </p>
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link to={`/lesson/${lesson.day}`}>
-                    <Button className="px-5 py-2.5">
-                      {t('Start lesson')} <ArrowRight size={15} />
+                    <Button className="px-6 py-3">
+                      {done.size === 0 ? t('Start Day 1') : t('Continue learning')} <ArrowRight size={16} />
                     </Button>
                   </Link>
                   <Link to="/path" className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-accent hover:underline">
@@ -68,13 +85,13 @@ export function RecommendedNext() {
               </>
             ) : (
               <>
-                <h2 id="recommended-next-title" className="mt-2 flex items-center gap-2 text-xl font-semibold text-ivory">
+                <h2 id="recommended-next-title" className="mt-2 flex items-center gap-2 text-2xl font-semibold text-ivory">
                   <GraduationCap size={20} className="text-accent" /> {t('Course complete')}
                 </h2>
-                <p className="mt-2 max-w-xl text-sm leading-relaxed text-[#a9a295]">
+                <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#a9a295]">
                   {t('All 60 days are finished. Take the final exam, then open your certificate.')}
                 </p>
-                <div className="mt-4 flex flex-wrap items-center gap-3">
+                <div className="mt-5 flex flex-wrap items-center gap-3">
                   <Link to="/final">
                     <Button className="px-5 py-2.5">
                       {t('Final exam')} <ArrowRight size={15} />
@@ -87,66 +104,104 @@ export function RecommendedNext() {
               </>
             )}
           </section>
+
+          <div className="mt-6 grid gap-2 sm:grid-cols-3">
+            <Link
+              to="/revision"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-2.5 transition hover:border-accent/30 hover:bg-white/[.05]"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#e3dccd]">
+                <Brain size={15} className="shrink-0 text-accent" />
+                <span className="truncate">{t('Smart revision')}</span>
+              </span>
+              <span className="shrink-0 text-[11px] font-semibold text-[#8f897d]">{due} {t('due')}</span>
+            </Link>
+            <Link
+              to="/challenge"
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-2.5 transition hover:border-accent/30 hover:bg-white/[.05]"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#e3dccd]">
+                <Flame size={15} className="shrink-0 text-orange-300" />
+                <span className="truncate">{t('Daily challenge')}</span>
+              </span>
+              <span className={`shrink-0 text-[11px] font-semibold ${challenge ? 'text-jade' : 'text-[#8f897d]'}`}>
+                {challenge ? `${challenge.score}/${challenge.total}` : t('Open')}
+              </span>
+            </Link>
+            <Link
+              to={savedCount > 0 ? '/saved-practice' : '/saved'}
+              aria-label={t('Saved-word practice')}
+              className="flex items-center justify-between gap-2 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-2.5 transition hover:border-accent/30 hover:bg-white/[.05]"
+            >
+              <span className="flex min-w-0 items-center gap-2 text-[13px] font-semibold text-[#e3dccd]">
+                <BookmarkCheck size={15} className="shrink-0 text-accent" />
+                <span className="truncate">{t('Saved words')}</span>
+              </span>
+              <span className="shrink-0 text-[11px] font-semibold text-[#8f897d]">{savedCount} {t('saved')}</span>
+            </Link>
+          </div>
         </div>
 
-        <div className="space-y-2">
-          <Link
-            to="/revision"
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-3 transition hover:border-accent/30 hover:bg-white/[.05]"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-[#e3dccd]">
-              <Brain size={16} className="text-accent" /> {t('Smart revision')}
-            </span>
-            <span className="text-[11px] font-semibold text-[#8f897d]">
-              {due} {t('cards due')}
-            </span>
-          </Link>
-          <Link
-            to="/challenge"
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-3 transition hover:border-accent/30 hover:bg-white/[.05]"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-[#e3dccd]">
-              <Flame size={16} className="text-orange-300" /> {t('Daily challenge')}
-            </span>
-            <span className={`text-[11px] font-semibold ${challenge ? 'text-jade' : 'text-[#8f897d]'}`}>
-              {challenge ? `${challenge.score}/${challenge.total}` : t('Open')}
-            </span>
-          </Link>
-          <Link
-            to={savedCount > 0 ? '/saved-practice' : '/saved'}
-            className="flex items-center justify-between gap-3 rounded-xl border border-white/[.07] bg-white/[.025] px-3.5 py-3 transition hover:border-accent/30 hover:bg-white/[.05]"
-          >
-            <span className="flex items-center gap-2.5 text-sm font-semibold text-[#e3dccd]">
-              <BookmarkCheck size={16} className="text-accent" /> {t('Saved-word practice')}
-            </span>
-            <span className="text-[11px] font-semibold text-[#8f897d]">
-              {savedCount} {t('saved')}
-            </span>
-          </Link>
-        </div>
+        <ProgressRing percent={percent} done={done.size} />
       </div>
 
-      <div className="relative mt-5 border-t border-white/[.06] pt-4">
-        <div className="grid items-center gap-4 md:grid-cols-[1fr_auto]">
-          <div className="rounded-2xl border border-white/[.06] bg-black/[.12] p-3.5">
-            <p className="eyebrow mb-3 text-[9px] tracking-[.16em]">{t('Progress preview')}</p>
-            <ProgressBar value={plan.currentPercent} label={t('Current progress')} />
-            <p className="mt-2.5 text-[11px] leading-relaxed text-[#8f897d]">
-              <span className="font-semibold text-[#a9a295]">{t('If recommended lesson is complete')}:</span>{' '}
-              {plan.projectedCompletedLessons} / {TOTAL_LESSONS}
-            </p>
-          </div>
-          <div className="rounded-2xl border border-white/[.06] bg-black/[.12] px-4 py-3">
-            <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#a9a295]">
-              <Clock3 size={14} className="text-accent" /> {t('Estimated time')}
-            </p>
-            <p className="mt-2 text-xl font-semibold text-ivory">
-              {plan.estimatedMinutes > 0 ? `~${plan.estimatedMinutes}` : '0'} <span className="text-xs font-medium text-[#8f897d]">{t('min')}</span>
-            </p>
-            <p className="mt-1 text-[10px] text-[#8f897d]">{plan.activeTasks} {t('open tasks today')}</p>
-          </div>
+      <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/[.07] px-6 py-4 md:px-9">
+        <div className="min-w-[min(100%,240px)] flex-1">
+          <p className="eyebrow mb-2 text-[9px] tracking-[.16em]">{t('Progress preview')}</p>
+          <ProgressBar value={plan.currentPercent} label={t('Current progress')} />
+          <p className="mt-2 text-[11px] leading-relaxed text-[#8f897d]">
+            <span className="font-semibold text-[#a9a295]">{t('If recommended lesson is complete')}:</span>{' '}
+            {plan.projectedCompletedLessons} / {TOTAL_LESSONS}
+          </p>
+        </div>
+        <div className="flex items-center gap-2.5">
+          <Clock3 size={16} className="text-accent" aria-hidden="true" />
+          <p className="text-[11px] font-semibold uppercase tracking-[.14em] text-[#a9a295]">{t('Estimated time')}</p>
+          <p className="text-lg font-semibold text-ivory">
+            {plan.estimatedMinutes > 0 ? `~${plan.estimatedMinutes}` : '0'}{' '}
+            <span className="text-xs font-medium text-[#8f897d]">{t('min')}</span>
+          </p>
+          <span className="text-[11px] text-[#8f897d]">
+            · {plan.activeTasks} {t('open tasks today')}
+          </span>
         </div>
       </div>
     </Card>
+  );
+}
+
+function ProgressRing({ percent, done }: { percent: number; done: number }) {
+  const radius = 62;
+  const circumference = 2 * Math.PI * radius;
+  const clamped = Math.max(0, Math.min(100, percent));
+  return (
+    <div className="relative mx-auto hidden h-40 w-40 place-items-center md:grid md:h-44 md:w-44">
+      <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90" aria-hidden="true">
+        <circle cx="80" cy="80" r={radius} fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="2" />
+        <circle cx="80" cy="80" r={radius - 10} fill="none" stroke="rgba(233,206,160,.08)" strokeWidth="1" />
+        <circle
+          cx="80"
+          cy="80"
+          r={radius}
+          fill="none"
+          stroke="url(#dash-ring)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeDasharray={circumference}
+          strokeDashoffset={circumference * (1 - clamped / 100)}
+        />
+        <defs>
+          <linearGradient id="dash-ring" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#f6e8c8" />
+            <stop offset="55%" stopColor="#d9b878" />
+            <stop offset="100%" stopColor="#9c7842" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <div className="absolute text-center">
+        <p className="stat-number text-4xl leading-none text-ivory">{Math.round(clamped)}%</p>
+        <p className="mt-1.5 text-[9px] font-bold uppercase tracking-[.24em] text-[#8f897d]">{done} of {TOTAL_LESSONS} days</p>
+      </div>
+    </div>
   );
 }

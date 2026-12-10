@@ -95,6 +95,9 @@ const BN: Record<string, string> = {
 
   // Dashboard
   'Good morning': 'শুভ সকাল',
+  'Day {day} of {total}': 'দিন {day} / {total}',
+  'Day {day}': 'দিন {day}',
+  'Day {day} login streak': 'দিন {day} স্ট্রিক',
   'Good afternoon': 'শুভ অপরাহ্ন',
   'Good evening': 'শুভ সন্ধ্যা',
   'Syncing your progress…': 'আপনার অগ্রগতি সিঙ্ক হচ্ছে…',
@@ -275,8 +278,8 @@ const BN: Record<string, string> = {
   'Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.':
     'পড়া ২০ মিনিট · শোনা ২০ মিনিট · বলা ২০ মিনিট। দিনের শেষে একটি ছোট পরীক্ষা।',
   'Start here': 'এখান থেকে শুরু',
-  'Start Day 1': 'Day ১ শুরু করুন',
-  'New here? Start with Day 1': 'নতুন? Day ১ দিয়ে শুরু করুন',
+  'Start Day 1': 'দিন ১ দিয়ে শুরু করুন',
+  'New here? Start with Day 1': 'নতুন? দিন ১ দিয়ে শুরু করুন',
   'No lesson is locked — you can open anything. But begin with Day 1. The next day is always highlighted as "Start here".':
     'কোনো লেসন লক নেই — সবকিছু খুলতে পারবেন। তবে Day ১ দিয়ে শুরু করুন। পরের দিনটি সবসময় "Start here" চিহ্ন দিয়ে দেখানো হয়।',
   'Welcome, {name}': 'স্বাগতম, {name}',
@@ -327,6 +330,50 @@ const BN: Record<string, string> = {
   Reload: 'Reload',
   Dismiss: 'বাদ দিন',
   'Dismiss update notice': 'আপডেট বার্তা বাদ দিন',
+
+  // Cleaner dashboard, lessons and practice
+  'Weakest skill': 'সবচেয়ে দুর্বল দক্ষতা',
+  due: 'বাকি',
+  'Fix what you miss': 'ভুলগুলো শুধরে নিন',
+  '80 useful phrases for real life.': 'বাস্তব জীবনের ৮০টি দারকারি বাক্য।',
+  'Two focused labs for reading and typing.': 'পড়া ও টাইপিংয়ের দুটি ফোকাসড ল্যাব।',
+  'Syllable sprint, vocabulary and short passages.': 'সিলেবল স্প্রিন্ট, শব্দভাণ্ডার ও ছোট প্যাসেজ।',
+  'Korean 2-set keyboard and key sequences.': 'কোরিয়ান ২-সেট কিবোর্ড ও কী সিকোয়েন্স।',
+  'The full course': 'পুরো কোর্স',
+  'Work through the days in order. Each lesson takes about 60 minutes.':
+    'দিনগুলো ক্রমানুসারে শেষ করুন। প্রতিটি লেসনে প্রায় ৬০ মিনিট লাগে।',
+  "No lesson is locked - you can open anything. Begin with Day 1; the next day is marked \"Start here\".":
+    'কোনো লেসন লক নেই — যেকোনোটি খুলতে পারেন। Day 1 দিয়ে শুরু করুন; পরের দিনটি "Start here" চিহ্নিত।',
+  'Try the guided learning path': 'গাইডেড লার্নিং পাথ দেখুন',
+  'Four stages, eight units and mixed practice.': 'চারটি ধাপ, আটটি ইউনিট ও মিশ্র অনুশীলন।',
+  'Search lessons by title or Korean word…': 'শিরোনাম বা কোরিয়ান শব্দ দিয়ে লেসন খুঁজুন…',
+  'Search lessons': 'লেসন খুঁজুন',
+  done: 'সম্পূর্ণ',
+  Completed: 'সম্পূর্ণ',
+  Now: 'এখন',
+  'No lessons match your search.': 'আপনার খোঁজে কোনো লেসন মেলেনি।',
+  'Every lesson stays open. The next day is always marked.': 'সব লেসন খোলা থাকে। পরের দিনটি সবসময় চিহ্নিত।',
+  'Practise what you learn': 'যা শেখেন, তা অনুশীলন করুন',
+  'Fix what you miss, then build reading, typing and real-life Korean.':
+    'ভুলগুলো শুধরে নিন, তারপর পড়া, টাইপিং ও বাস্তব কোরিয়ান দক্ষতা বাড়ান।',
+  'Fix & review': 'ভুল শুধরে নিন',
+  Labs: 'ল্যাব',
+  'Mistake Notebook': 'ভুলের নোটবুক',
+  'Cards that return exactly when you are about to forget.': 'যে কার্ডগুলো ভুলে যাওয়ার ঠিক আগে ফিরে আসে।',
+  'Wrong answers and weak skills collected in one place.': 'ভুল উত্তর আর দুর্বল দক্ষতা এক জায়গায়।',
+  "Eight mixed questions from today's date.": 'আজকের তারিখ থেকে আটটি মিশ্র প্রশ্ন।',
+  'Real-life Seoul and Busan phrases with quick quizzes.': 'বাস্তব সিউল ও বুসানের বাক্য, সাথে ছোট কুইজ।',
+  'Build reading speed with sprints and short passages.': 'স্প্রিন্ট ও ছোট প্যাসেজে পড়ার গতি বাড়ান।',
+  'Bookmarked words with search, CSV and Anki export.': 'বুকমার্ক করা শব্দ, খোঁজা, CSV ও Anki এক্সপোর্ট সহ।',
+  'Due cards · schedule': 'বাকি কার্ড · সময়সূচি',
+  'Weak words · insights': 'দুর্বল শব্দ · বিশ্লেষণ',
+  '8 questions · daily': '৮টি প্রশ্ন · প্রতিদিন',
+  '10 scenarios · 80 phrases': '১০ দৃশ্য · ৮০ বাক্য',
+  'Sprint · words · passages': 'স্প্রিন্ট · শব্দ · প্যাসেজ',
+  '2-set keyboard drills': '২-সেট কিবোর্ড ড্রিল',
+  'Bookmarks · CSV · Anki': 'বুকমার্ক · CSV · Anki',
+  'Want the full 60-day course?': 'পুরো ৬০ দিনের কোর্স চান?',
+  'Go back to Lessons and continue where you left off.': 'Lessons-এ ফিরে যেখানে ছিলেন সেখান থেকেই চালিয়ে যান।',
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {
