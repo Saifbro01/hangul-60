@@ -127,32 +127,23 @@ export function RecommendedNext() {
       </div>
 
       <div className="relative mt-5 border-t border-white/[.06] pt-4">
-        <div className="grid gap-5 md:grid-cols-2">
+        <div className="grid items-center gap-4 md:grid-cols-[1fr_auto]">
           <div className="rounded-2xl border border-white/[.06] bg-black/[.12] p-3.5">
-            <p className="mb-3 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#a9a295]">
-              <span>{t('Progress preview')}</span>
+            <p className="eyebrow mb-3 text-[9px] tracking-[.16em]">{t('Progress preview')}</p>
+            <ProgressBar value={plan.currentPercent} label={t('Current progress')} />
+            <p className="mt-2.5 text-[11px] leading-relaxed text-[#8f897d]">
+              <span className="font-semibold text-[#a9a295]">{t('If recommended lesson is complete')}:</span>{' '}
+              {plan.projectedCompletedLessons} / {TOTAL_LESSONS}
             </p>
-            <div className="space-y-4">
-              <ProgressBar value={plan.currentPercent} label={t('Current progress')} />
-              <ProgressBar value={plan.projectedPercent} label={t('If recommended lesson is complete')} />
-              <p className="text-[11px] leading-relaxed text-[#8f897d]">
-                {plan.projectedCompletedLessons} / {TOTAL_LESSONS} {t('days')} · {done.size} / {TOTAL_LESSONS} {t('completed now')}
-              </p>
-            </div>
           </div>
-          <div className="flex flex-col justify-center rounded-2xl border border-white/[.06] bg-black/[.12] p-4">
+          <div className="rounded-2xl border border-white/[.06] bg-black/[.12] px-4 py-3">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.16em] text-[#a9a295]">
               <Clock3 size={14} className="text-accent" /> {t('Estimated time')}
             </p>
-            <p className="mt-3 text-3xl font-semibold text-ivory">
-              {plan.estimatedMinutes > 0 ? `~${plan.estimatedMinutes}` : '0'} <span className="text-sm font-medium text-[#8f897d]">{t('min')}</span>
+            <p className="mt-2 text-xl font-semibold text-ivory">
+              {plan.estimatedMinutes > 0 ? `~${plan.estimatedMinutes}` : '0'} <span className="text-xs font-medium text-[#8f897d]">{t('min')}</span>
             </p>
-            <p className="mt-2 text-xs leading-relaxed text-[#8f897d]">
-              {t('Roughly, for what remains in this plan; full lessons and short practices are estimates.')}
-            </p>
-            <p className="mt-3 text-[11px] text-[#a9a295]">
-              {plan.activeTasks} {t('open tasks today')}
-            </p>
+            <p className="mt-1 text-[10px] text-[#8f897d]">{plan.activeTasks} {t('open tasks today')}</p>
           </div>
         </div>
       </div>
