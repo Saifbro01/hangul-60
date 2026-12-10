@@ -7,6 +7,7 @@ import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
 import { emptyReviewCard, scheduleReview } from '../engine/revision';
+import { translate } from '../lib/i18n';
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -96,7 +97,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       const streak = currentStreak(new Set(next.loginDays), today);
       if (loginToastShown.current !== token) {
         loginToastShown.current = token;
-        show(`Day ${streak} login streak 🔥`, 'success');
+        let language: 'en' | 'bn' = 'en';
+        try {
+          const stored = JSON.parse(localStorage.getItem('hangul60:settings') || '{}') as { language?: string };
+          language = stored.language === 'bn' ? 'bn' : 'en';
+        } catch {
+          language = 'en';
+        }
+        show(`${translate(language, 'Day {day} login streak', { day: streak })} 🔥`, 'success');
       }
       return next;
     });
