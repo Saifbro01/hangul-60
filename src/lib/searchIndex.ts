@@ -1,0 +1,145 @@
+// Search index for the quick search palette.
+//
+// Built once from the 60 lessons (titles, descriptions, vocabulary) and a short
+// list of pages. Everything is read-only; selecting a result only navigates.
+
+import type { LessonData } from '../types';
+import { LESSONS, MODULES } from '../data/lessons';
+import { translate } from './i18n';
+
+export type SearchKind = 'lesson' | 'word' | 'page';
+
+export interface SearchEntry {
+  id: string;
+  kind: SearchKind;
+  /** English title. Page titles double as translation keys. */
+  title: string;
+  /** Secondary line. Also doubles as a translation key where translated. */
+  subtitle: string;
+  /** Bangla secondary line for content entries (lessons and words). */
+  subtitleBn?: string;
+  to: string;
+  /** Everything searchable for this entry, lower-cased on use. */
+  haystack: string;
+}
+
+const PAGES: { id: string; title: string; subtitle: string; to: string; keywords?: string }[] = [
+  { id: 'page-dashboard', title: 'Dashboard', subtitle: 'Today’s plan and progress', to: '/dashboard', keywords: 'home today streak plan' },
+  { id: 'page-path', title: 'Learning path', subtitle: 'All eight modules at a glance', to: '/path', keywords: 'modules roadmap' },
+  { id: 'page-lessons', title: 'All lessons', subtitle: 'Browse all 60 days', to: '/lessons', keywords: 'course days list' },
+  { id: 'page-practice', title: 'Practice Lab', subtitle: 'Every practice mode in one place', to: '/practice', keywords: 'exercises labs training' },
+  { id: 'page-revision', title: 'Smart revision', subtitle: 'Spaced-repetition cards', to: '/revision', keywords: 'srs cards due flashcards' },
+  { id: 'page-saved', title: 'Saved words', subtitle: 'Bookmarks, CSV and Anki export', to: '/saved', keywords: 'bookmarks vocabulary export' },
+  { id: 'page-mistakes', title: 'Mistake Notebook', subtitle: 'Wrong answers and weak skills', to: '/mistakes', keywords: 'errors weak review' },
+  { id: 'page-challenge', title: 'Daily challenge', subtitle: 'Eight mixed questions today', to: '/challenge', keywords: 'quiz daily streak' },
+  { id: 'page-reading', title: 'Reading lab', subtitle: 'Sprints and short passages', to: '/reading', keywords: 'speed reading hangul' },
+  { id: 'page-typing', title: 'Typing trainer', subtitle: '2-set keyboard drills', to: '/typing', keywords: 'keyboard wpm typing' },
+  { id: 'page-listening', title: 'Listening lab', subtitle: 'Minimal-pair ear training', to: '/listening', keywords: 'audio ear sounds pronunciation' },
+  { id: 'page-survival', title: 'Survival Korean', subtitle: 'Real-life Seoul and Busan phrases', to: '/survival', keywords: 'travel phrases scenarios' },
+  { id: 'page-achievements', title: 'Achievements', subtitle: 'Badges and milestones', to: '/achievements', keywords: 'badges rewards' },
+  { id: 'page-profile', title: 'Profile', subtitle: 'Your account, week and progress file', to: '/profile', keywords: 'account stats week' },
+  { id: 'page-final', title: 'Final exam', subtitle: 'Thirty questions to finish the course', to: '/final', keywords: 'test certificate exam' },
+  { id: 'page-certificate', title: 'Certificate', subtitle: 'Print or save your certificate', to: '/certificate', keywords: 'print pdf completion' },
+  { id: 'page-settings', title: 'Settings', subtitle: 'Audio, language, reminders and appearance', to: '/settings', keywords: 'theme dark light sound notifications' },
+  { id: 'page-start', title: 'Start here', subtitle: 'First-day guide', to: '/start', keywords: 'onboarding beginner guide' },
+];
+
+function moduleTitle(module: number): string {
+  return MODULES.find((item) => item.number === module)?.title ?? `Module ${module}`;
+}
+
+export function buildSearchIndex(lessons: LessonData[] = LESSONS): SearchEntry[] {
+  const entries: SearchEntry[] = PAGES.map((page) => ({
+    id: page.id,
+    kind: 'page',
+    title: page.title,
+    subtitle: page.subtitle,
+    to: page.to,
+    haystack: [
+      page.title,
+      page.subtitle,
+      page.keywords ?? '',
+      // Bangla mode users can search page names in Bangla.
+      translate('bn', page.title),
+      translate('bn', page.subtitle),
+    ].join(' '),
+  }));
+
+  // The same word can appear in several lessons; index it once, at its first day.
+  const seenWords = new Set<string>();
+
+  for (const lesson of lessons) {
+    const module = moduleTitle(lesson.module);
+    const vocabulary = lesson.vocabulary;
+    const words = vocabulary.map((word) => `${word.korean} ${word.romanization} ${word.english} ${word.bangla}`).join(' ');
+    entries.push({
+      id: `lesson-${lesson.day}`,
+      kind: 'lesson',
+      title: `Day ${lesson.day} · ${lesson.title}`,
+      subtitle: `Module ${lesson.module} · ${module}`,
+      subtitleBn: `মডিউল ${lesson.module} · ${lesson.titleBn ?? lesson.title}`,
+      to: `/learn/${lesson.day}`,
+      haystack: [
+        `day ${lesson.day}`,
+        lesson.title,
+        lesson.titleBn ?? '',
+        lesson.description,
+        lesson.descriptionBn ?? '',
+        lesson.objectives.join(' '),
+        lesson.objectivesBn?.join(' ') ?? '',
+        words,
+      ].join(' '),
+    });
+
+    for (const word of vocabulary) {
+      if (seenWords.has(word.korean)) continue;
+      seenWords.add(word.korean);
+      entries.push({
+        id: `word-${lesson.day}-${word.korean}`,
+        kind: 'word',
+        title: word.korean,
+        subtitle: `${word.romanization} · ${word.english}`,
+        subtitleBn: `${word.romanization} · ${word.bangla}`,
+        to: `/learn/${lesson.day}`,
+        haystack: [
+          word.korean,
+          word.romanization,
+          word.english,
+          word.bangla,
+          `day ${lesson.day}`,
+          lesson.title,
+          lesson.titleBn ?? '',
+        ].join(' '),
+      });
+    }
+  }
+
+  return entries;
+}
+
+export const SEARCH_INDEX = buildSearchIndex();
+
+export const QUICK_LINKS: SearchEntry[] = SEARCH_INDEX.filter((entry) => entry.kind === 'page').slice(0, 7);
+
+/**
+ * Substring search with a simple relevance order: exact title, title prefix,
+ * title contains, then a match somewhere in the haystack. Stable for equal
+ * scores, so results do not jump around while typing.
+ */
+export function searchEntries(entries: SearchEntry[], query: string, limit = 10): SearchEntry[] {
+  const needle = query.trim().toLowerCase();
+  if (!needle) return [];
+
+  const scored: { entry: SearchEntry; rank: number; at: number }[] = [];
+  for (const entry of entries) {
+    const title = entry.title.toLowerCase();
+    const inTitle = title.indexOf(needle);
+    const inAll = entry.haystack.toLowerCase().indexOf(needle);
+    if (inTitle === -1 && inAll === -1) continue;
+    const rank = title === needle ? 0 : title.startsWith(needle) ? 1 : inTitle >= 0 ? 2 : 3;
+    scored.push({ entry, rank, at: inTitle >= 0 ? inTitle : inAll });
+  }
+
+  scored.sort((a, b) => a.rank - b.rank || a.at - b.at || a.entry.title.length - b.entry.title.length);
+  return scored.slice(0, Math.max(1, limit)).map((item) => item.entry);
+}

@@ -65,7 +65,7 @@ test('keyboard skip link, named controls, responsive widths and reduced motion',
 
   for (const width of [320, 390, 1366]) {
     await page.setViewportSize({ width, height: width === 1366 ? 900 : 844 });
-    for (const route of ['/', '/dashboard', '/lessons', '/mistakes', '/saved', '/saved-practice', '/settings']) {
+    for (const route of ['/', '/dashboard', '/lessons', '/mistakes', '/saved', '/saved-practice', '/settings', '/listening', '/profile']) {
       await page.goto(`/#${route}`, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('main')).toBeVisible();
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

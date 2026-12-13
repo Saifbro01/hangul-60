@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react';
+import { type CSSProperties, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Award,
@@ -13,6 +13,7 @@ import {
   LogOut,
   RefreshCw,
   Route,
+  Search,
   Target,
   User,
   Wifi,
@@ -23,6 +24,7 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { AdConsentBanner } from '../components/AdConsentBanner';
+import { CommandPalette } from '../components/CommandPalette';
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
 import { useAvatar } from '../hooks/useAvatar';
@@ -63,7 +65,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];
@@ -116,6 +118,26 @@ export default function AppLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const { show } = useToast();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Ctrl/Cmd + K opens quick search from anywhere in the app.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setSearchOpen((value) => !value);
+      } else if (event.key === 'Escape') {
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // A navigation should always leave the palette closed.
+  useEffect(() => {
+    setSearchOpen(false);
+  }, [location.pathname]);
 
   const handleSignOut = async () => {
     await signOut();
@@ -140,6 +162,16 @@ export default function AppLayout() {
 
       <aside className="fixed inset-y-0 left-0 z-20 hidden w-[272px] flex-col border-r border-[rgba(233,206,160,.09)] bg-[linear-gradient(180deg,rgba(14,14,19,.94),rgba(6,6,9,.97))] p-6 md:flex">
         <Brand />
+
+        <button
+          type="button"
+          onClick={() => setSearchOpen(true)}
+          className="mt-6 flex min-h-10 w-full items-center gap-2 rounded-xl border border-white/10 bg-white/[.03] px-3 py-2 text-left text-xs font-semibold text-[#8f897d] transition hover:border-accent/35 hover:text-[#d9d2c3] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
+          <Search size={15} className="shrink-0 text-accent" aria-hidden="true" />
+          <span className="flex-1">{t('Search')}</span>
+          <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#7c766a]">⌘K</kbd>
+        </button>
 
         <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label="Main">
           {NAV_GROUPS.map((group) => (
@@ -216,7 +248,15 @@ export default function AppLayout() {
         <div className="mx-auto max-w-6xl px-4 py-5 md:px-10 md:py-11">
           <div className="mb-5 flex items-center justify-between md:hidden">
             <Brand compact />
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label={t('Search lessons, words and pages')}
+                className="grid h-9 w-9 place-items-center rounded-full border border-[rgba(233,206,160,.16)] bg-white/[.03] text-[#efd9a9] transition hover:border-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              >
+                <Search size={16} aria-hidden="true" />
+              </button>
               <span className="inline-flex items-center gap-1.5 rounded-full border border-[rgba(233,206,160,.16)] bg-white/[.03] px-2.5 py-1.5 text-[11px] font-bold text-[#efd9a9]">
                 <Flame size={13} /> {streak}
               </span>
@@ -242,6 +282,8 @@ export default function AppLayout() {
           ))}
         </div>
       </nav>
+
+      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }
