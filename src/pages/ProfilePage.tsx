@@ -6,6 +6,7 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { AdSlot } from '../components/AdSlot';
+import { WeekRecap } from '../components/WeekRecap';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
@@ -114,6 +115,8 @@ export default function ProfilePage() {
         <p className="eyebrow">{t('Your account')}</p>
         <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">{t('Profile')}</h1>
       </div>
+
+      <WeekRecap />
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>

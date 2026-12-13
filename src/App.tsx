@@ -21,6 +21,7 @@ import MistakesPage from './pages/MistakesPage';
 import ChallengePage from './pages/ChallengePage';
 import ReadingLabPage from './pages/ReadingLabPage';
 import TypingPage from './pages/TypingPage';
+import ListeningLabPage from './pages/ListeningLabPage';
 import PracticePage from './pages/PracticePage';
 import SavedWordsPage from './pages/SavedWordsPage';
 import SavedWordsPracticePage from './pages/SavedWordsPracticePage';
@@ -120,6 +121,7 @@ export default function App() {
           <Route path="/survival" element={<SurvivalPage />} />
           <Route path="/reading" element={<ReadingLabPage />} />
           <Route path="/typing" element={<TypingPage />} />
+          <Route path="/listening" element={<ListeningLabPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
