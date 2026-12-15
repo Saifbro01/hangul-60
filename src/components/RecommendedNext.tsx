@@ -73,7 +73,7 @@ export function RecommendedNext() {
                   {t('Reading 20 min · Listening 20 min · Speaking 20 min. A short test closes the day.')}
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link to={`/lesson/${lesson.day}`}>
+                  <Link to={`/learn/${lesson.day}`}>
                     <Button className="px-6 py-3">
                       {done.size === 0 ? t('Start Day 1') : t('Continue learning')} <ArrowRight size={16} />
                     </Button>
