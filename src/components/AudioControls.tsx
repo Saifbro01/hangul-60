@@ -19,7 +19,7 @@ export function KoreanPlayer({
   onPlay?: () => void;
 }) {
   const audio = useKoreanAudio();
-  const { settings } = useSettings();
+  const { settings, t } = useSettings();
   const spoken = useRef(false);
   const speakRef = useRef(audio.speak);
   speakRef.current = audio.speak;
@@ -44,7 +44,7 @@ export function KoreanPlayer({
   }, [text, autoPlay, settings.audio.autoPlay, audio.supported]);
 
   if (!audio.supported) {
-    return <p className="text-xs text-slate-500">Audio playback is not supported in this browser.</p>;
+    return <p className="text-xs text-slate-500">{t('Audio playback is not supported in this browser.')}</p>;
   }
   const play = () => {
     onPlay?.();
@@ -52,24 +52,24 @@ export function KoreanPlayer({
   };
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <Button variant="secondary" className={compact ? 'min-h-11 min-w-11 px-3 py-1.5' : 'min-h-11'} onClick={play} aria-label={`Play ${text}`}>
-        <Volume2 size={16} /> {audio.speaking ? 'Playing…' : 'Play'}
+      <Button variant="secondary" className={compact ? 'min-h-11 min-w-11 px-3 py-1.5' : 'min-h-11'} onClick={play} aria-label={t('Play {text}', { text })}>
+        <Volume2 size={16} /> {audio.speaking ? t('Playing…') : t('Play')}
       </Button>
       {audio.speaking && !audio.paused && (
-        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.pause} aria-label="Pause">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.pause} aria-label={t('Pause')}>
           <Pause size={16} />
         </Button>
       )}
       {audio.speaking && audio.paused && (
-        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.resume} aria-label="Resume">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.resume} aria-label={t('Resume')}>
           <Play size={16} />
         </Button>
       )}
-      <Button variant="ghost" className="min-h-11 min-w-11" onClick={play} aria-label="Replay">
+      <Button variant="ghost" className="min-h-11 min-w-11" onClick={play} aria-label={t('Replay')}>
         <RotateCcw size={16} />
       </Button>
       {audio.speaking && (
-        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.cancel} aria-label="Stop">
+        <Button variant="ghost" className="min-h-11 min-w-11" onClick={audio.cancel} aria-label={t('Stop')}>
           <Square size={14} />
         </Button>
       )}
@@ -81,6 +81,7 @@ export function KoreanPlayer({
 /** Full audio panel: speed mode and voice selection, plus a player. */
 export function AudioPanel({ text }: { text: string }) {
   const audio = useKoreanAudio();
+  const { t } = useSettings();
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap gap-2">
@@ -91,14 +92,14 @@ export function AudioPanel({ text }: { text: string }) {
             className="px-3 py-1.5 text-xs"
             onClick={() => audio.setMode(m)}
           >
-            {m === 'normal' ? 'Normal speed' : 'Slow practice'}
+            {m === 'normal' ? t('Normal speed') : t('Slow practice')}
           </Button>
         ))}
       </div>
 
       {audio.supported && audio.voices.length > 1 && (
         <label className="block text-xs text-slate-400">
-          Korean voice
+          {t('Korean voice')}
           <select
             className="mt-1 block w-full rounded-lg border border-white/10 bg-ink px-3 py-2 text-sm text-slate-100"
             value={audio.voice?.name ?? ''}
@@ -115,8 +116,7 @@ export function AudioPanel({ text }: { text: string }) {
 
       {audio.supported && !audio.hasKoreanVoice && (
         <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-          No Korean voice is installed on this device, so the app plays online audio instead (needs internet). For
-          offline audio, install a Korean speech voice in your system settings.
+          {t('No Korean voice is installed on this device, so the app plays online audio instead (needs internet). For offline audio, install a Korean speech voice in your system settings.')}
         </p>
       )}
 

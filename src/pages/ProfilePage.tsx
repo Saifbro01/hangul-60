@@ -29,7 +29,7 @@ export default function ProfilePage() {
 
   const handleSignOut = async () => {
     await signOut();
-    show('You have been signed out.', 'info');
+    show(t('You have been signed out.'), 'info');
     navigate('/');
   };
   const [name, setName] = useState(fullName);
@@ -59,8 +59,8 @@ export default function ProfilePage() {
       return;
     }
     setName(trimmedName);
-    setSavedNote(`Saved. Your display name is now "${trimmedName}".`);
-    show('Profile updated.', 'success');
+    setSavedNote(t('Saved. Your display name is now {name}.', { name: trimmedName }));
+    show(t('Profile updated.'), 'success');
   };
 
   const exportJson = () => {
@@ -71,7 +71,7 @@ export default function ProfilePage() {
     a.download = `hangul-60-progress-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    show('Progress exported.', 'success');
+    show(t('Progress exported.'), 'success');
   };
 
   const importJson = async (e: ChangeEvent<HTMLInputElement>) => {
@@ -79,7 +79,7 @@ export default function ProfilePage() {
     e.target.value = '';
     if (!file) return;
     if (file.size > 2 * 1024 * 1024) {
-      show('That file is too large to be a progress file.', 'error');
+      show(t('That file is too large to be a progress file.'), 'error');
       return;
     }
     try {
@@ -89,9 +89,9 @@ export default function ProfilePage() {
         return;
       }
       replaceState(parsed);
-      show('Progress imported.', 'success');
+      show(t('Progress imported.'), 'success');
     } catch {
-      show('The file is not valid JSON.', 'error');
+      show(t('The file is not valid JSON.'), 'error');
     }
   };
 
@@ -100,9 +100,9 @@ export default function ProfilePage() {
     try {
       if (configured && user) await deleteRemoteProgress(user.id);
       resetState();
-      show('Progress has been reset.', 'info');
+      show(t('Progress has been reset.'), 'info');
     } catch (err) {
-      show(`Reset failed: ${err instanceof Error ? err.message : 'unknown error'}`, 'error');
+      show(t('Reset failed: {message}', { message: err instanceof Error ? err.message : t('unknown error') }), 'error');
     } finally {
       setResetting(false);
       setConfirmReset(false);
@@ -120,18 +120,18 @@ export default function ProfilePage() {
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-bold">Final exam and certificate</h2>
+          <h2 className="font-bold">{t('Final exam and certificate')}</h2>
           <p className="text-sm text-slate-400">
             {passedFinal(state)
-              ? 'You have passed the final exam. Your certificate is ready.'
+              ? t('You have passed the final exam. Your certificate is ready.')
               : courseComplete(state)
-                ? 'All 60 lessons are complete. Take the final exam to earn your certificate.'
-                : `Complete all ${TOTAL_LESSONS} lessons to unlock the final exam (${done} of ${TOTAL_LESSONS} done).`}
+                ? t('All 60 lessons are complete. Take the final exam to earn your certificate.')
+                : t('Complete all {total} lessons to unlock the final exam ({done} of {total} done).', { total: TOTAL_LESSONS, done })}
           </p>
         </div>
         <div className="flex gap-3">
-          <Link to="/final" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">Final exam</Link>
-          <Link to="/certificate" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">Certificate</Link>
+          <Link to="/final" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">{t('Final exam')}</Link>
+          <Link to="/certificate" className="rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold hover:bg-white/5">{t('Certificate')}</Link>
         </div>
       </Card>
 
@@ -142,23 +142,23 @@ export default function ProfilePage() {
             <div className="min-w-0">
               <p className="truncate text-xl font-bold">{displayName}</p>
               <p className="truncate text-sm text-slate-400">
-                {configured && user ? user.email : 'Guest — progress is saved on this device only'}
+                {configured && user ? user.email : t('Guest — progress is saved on this device only')}
               </p>
             </div>
           </div>
           {!(configured && user) && (
-            <Link to="/login" className="text-sm font-semibold text-accent hover:underline">Sign in to save to your account</Link>
+            <Link to="/login" className="text-sm font-semibold text-accent hover:underline">{t('Sign in to save to your account')}</Link>
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Stat icon={<BookOpen size={18} />} label="Lessons done" value={`${done} / ${TOTAL_LESSONS}`} />
-          <Stat icon={<Zap size={18} />} label="Total XP" value={String(xp)} />
-          <Stat icon={<Bookmark size={18} />} label="Saved words" value={String(state.bookmarks.length)} />
+          <Stat icon={<BookOpen size={18} />} label={t('Lessons done')} value={`${done} / ${TOTAL_LESSONS}`} />
+          <Stat icon={<Zap size={18} />} label={t('Total XP')} value={String(xp)} />
+          <Stat icon={<Bookmark size={18} />} label={t('Saved words')} value={String(state.bookmarks.length)} />
           <Stat icon={<Award size={18} />} label={t('Badges')} value={`${unlocked} / ${badges.length}`} />
         </div>
 
-        <ProgressBar value={percent} label="Course progress" />
+        <ProgressBar value={percent} label={t('Course progress')} />
 
         <div>
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -177,7 +177,7 @@ export default function ProfilePage() {
               >
                 <CheckCircle2 size={16} className={b.unlocked ? 'text-accent' : 'text-slate-600'} />
                 {b.title}
-                <span className="ml-auto text-xs">{b.unlocked ? 'Unlocked' : 'Locked'}</span>
+                <span className="ml-auto text-xs">{b.unlocked ? t('Unlocked') : t('Locked')}</span>
               </li>
             ))}
           </ul>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
         <Card>
           <form onSubmit={saveName} className="space-y-3">
             <label className="block text-sm">
-              <span className="text-slate-300">Display name</span>
+              <span className="text-slate-300">{t('Display name')}</span>
               <input
                 className="mt-1.5 w-full rounded-xl border border-white/10 bg-ink px-4 py-2.5 outline-none focus:border-accent"
                 value={name}
@@ -220,7 +220,7 @@ export default function ProfilePage() {
               <p role="status" className="rounded-lg bg-accent/10 px-3 py-2 text-sm text-accent">{savedNote}</p>
             )}
             <Button type="submit" disabled={saving || !trimmedName || nameUnchanged}>
-              {saving ? 'Saving…' : nameUnchanged && savedNote ? 'Saved' : 'Save profile'}
+              {saving ? t('Saving…') : nameUnchanged && savedNote ? t('Saved') : t('Save profile')}
             </Button>
           </form>
         </Card>
@@ -253,15 +253,15 @@ export default function ProfilePage() {
       <div className="grid items-start gap-4 md:grid-cols-2">
         <Card className="space-y-4">
           <div>
-            <h2 className="font-bold">Your progress file</h2>
-            <p className="text-sm text-slate-400">Export a backup as JSON, or restore from one. Imported files are checked before use.</p>
+            <h2 className="font-bold">{t('Your progress file')}</h2>
+            <p className="text-sm text-slate-400">{t('Export a backup as JSON, or restore from one. Imported files are checked before use.')}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <Button variant="secondary" onClick={exportJson}>
-              <Download size={16} /> Export JSON
+              <Download size={16} /> {t('Export JSON')}
             </Button>
             <Button variant="secondary" onClick={() => fileRef.current?.click()}>
-              <Upload size={16} /> Import JSON
+              <Upload size={16} /> {t('Import JSON')}
             </Button>
             <input ref={fileRef} type="file" accept="application/json,.json" className="hidden" onChange={importJson} />
           </div>
@@ -269,24 +269,25 @@ export default function ProfilePage() {
 
         <Card className="space-y-4 border-red-500/20">
           <div>
-            <h2 className="font-bold text-red-300">Reset progress</h2>
+            <h2 className="font-bold text-red-300">{t('Reset progress')}</h2>
             <p className="text-sm text-slate-400">
-              This deletes all lesson progress, test scores, bookmarks and study history
-              {configured && user ? ' on this device and in your account' : ' on this device'}. It cannot be undone.
+              {t('This deletes all lesson progress, test scores, bookmarks and study history')}
+              {configured && user ? t(' on this device and in your account') : t(' on this device')}
+              {t('. It cannot be undone.')}
             </p>
           </div>
           {!confirmReset ? (
             <Button variant="danger" onClick={() => setConfirmReset(true)}>
-              <Trash2 size={16} /> Reset progress…
+              <Trash2 size={16} /> {t('Reset progress…')}
             </Button>
           ) : (
             <div role="alertdialog" aria-labelledby="reset-title" className="space-y-3 rounded-xl border border-red-500/40 bg-red-500/10 p-4">
-              <p id="reset-title" className="font-semibold">Are you sure you want to delete all progress?</p>
+              <p id="reset-title" className="font-semibold">{t('Are you sure you want to delete all progress?')}</p>
               <div className="flex gap-3">
                 <Button variant="danger" onClick={doReset} disabled={resetting}>
-                  {resetting ? 'Resetting…' : 'Yes, reset everything'}
+                  {resetting ? t('Resetting…') : t('Yes, reset everything')}
                 </Button>
-                <Button variant="secondary" onClick={() => setConfirmReset(false)}>Cancel</Button>
+                <Button variant="secondary" onClick={() => setConfirmReset(false)}>{t('Cancel')}</Button>
               </div>
             </div>
           )}
@@ -298,11 +299,11 @@ export default function ProfilePage() {
       {configured && user && (
         <Card className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="font-bold">Sign out</h2>
-            <p className="text-sm text-slate-400">Your progress stays in your account. Sign in again to continue.</p>
+            <h2 className="font-bold">{t('Sign out')}</h2>
+            <p className="text-sm text-slate-400">{t('Your progress stays in your account. Sign in again to continue.')}</p>
           </div>
           <Button variant="secondary" onClick={handleSignOut}>
-            <LogOut size={16} /> Sign out
+            <LogOut size={16} /> {t('Sign out')}
           </Button>
         </Card>
       )}
