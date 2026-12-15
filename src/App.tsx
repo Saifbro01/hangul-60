@@ -1,39 +1,53 @@
-import { useEffect } from 'react';
+import { Suspense, lazy, useEffect } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
 import AppLayout from './layouts/AppLayout';
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
-import DashboardPage from './pages/DashboardPage';
-import LessonsPage from './pages/LessonsPage';
-import LessonPage from './pages/LessonPage';
-import RevisionPage from './pages/RevisionPage';
-import ProfilePage from './pages/ProfilePage';
-import AvatarPage from './pages/AvatarPage';
-import AchievementsPage from './pages/AchievementsPage';
-import FinalExamPage from './pages/FinalExamPage';
-import CertificatePage from './pages/CertificatePage';
-import SurvivalPage from './pages/SurvivalPage';
-import LearnPathPage from './pages/LearnPathPage';
-import LessonEnginePage from './pages/LessonEnginePage';
-import CheckpointPage from './pages/CheckpointPage';
-import MistakesPage from './pages/MistakesPage';
-import ChallengePage from './pages/ChallengePage';
-import ReadingLabPage from './pages/ReadingLabPage';
-import TypingPage from './pages/TypingPage';
-import ListeningLabPage from './pages/ListeningLabPage';
-import PracticePage from './pages/PracticePage';
-import SavedWordsPage from './pages/SavedWordsPage';
-import SavedWordsPracticePage from './pages/SavedWordsPracticePage';
-import LegalPage from './pages/LegalPage';
-import StartPage from './pages/StartPage';
-import SettingsPage from './pages/SettingsPage';
+
+// Every other page loads on demand, so the first paint only pays for the
+// landing/auth shell instead of all 60 lessons and every practice lab.
+const DashboardPage = lazy(() => import('./pages/DashboardPage'));
+const LessonsPage = lazy(() => import('./pages/LessonsPage'));
+const LessonPage = lazy(() => import('./pages/LessonPage'));
+const RevisionPage = lazy(() => import('./pages/RevisionPage'));
+const ProfilePage = lazy(() => import('./pages/ProfilePage'));
+const AvatarPage = lazy(() => import('./pages/AvatarPage'));
+const AchievementsPage = lazy(() => import('./pages/AchievementsPage'));
+const FinalExamPage = lazy(() => import('./pages/FinalExamPage'));
+const CertificatePage = lazy(() => import('./pages/CertificatePage'));
+const SurvivalPage = lazy(() => import('./pages/SurvivalPage'));
+const LearnPathPage = lazy(() => import('./pages/LearnPathPage'));
+const LessonEnginePage = lazy(() => import('./pages/LessonEnginePage'));
+const CheckpointPage = lazy(() => import('./pages/CheckpointPage'));
+const MistakesPage = lazy(() => import('./pages/MistakesPage'));
+const ChallengePage = lazy(() => import('./pages/ChallengePage'));
+const ReadingLabPage = lazy(() => import('./pages/ReadingLabPage'));
+const TypingPage = lazy(() => import('./pages/TypingPage'));
+const ListeningLabPage = lazy(() => import('./pages/ListeningLabPage'));
+const PracticePage = lazy(() => import('./pages/PracticePage'));
+const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
+const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage'));
+const LegalPage = lazy(() => import('./pages/LegalPage'));
+const StartPage = lazy(() => import('./pages/StartPage'));
+const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
 import { SkipLink } from './components/SkipLink';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { Skeleton } from './components/ui';
+
+/** Shown while a lazily loaded page chunk arrives. */
+function PageFallback() {
+  return (
+    <div className="mx-auto max-w-5xl space-y-4" role="status" aria-label="Loading">
+      <Skeleton className="h-10 w-1/2" />
+      <Skeleton className="h-32 w-full" />
+      <Skeleton className="h-32 w-full" />
+    </div>
+  );
+}
 
 /** Dashboard and lesson pages need a signed-in student when cloud accounts are configured. */
 function Protected({ children }: { children: JSX.Element }) {
@@ -75,6 +89,7 @@ export default function App() {
       <RecoveryRedirect />
       <NewUserRedirect />
       <PWAUpdatePrompt />
+      <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/login" element={<AuthPage mode="login" />} />
@@ -126,6 +141,7 @@ export default function App() {
 
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </HashRouter>
   );
 }

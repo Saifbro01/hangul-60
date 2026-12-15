@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
-import { emptyReviewCard, scheduleReview } from '../engine/revision';
+import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
