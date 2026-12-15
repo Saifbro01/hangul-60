@@ -178,7 +178,7 @@ export default function AppLayout() {
           <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#7c766a]">⌘K</kbd>
         </button>
 
-        <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label="Main">
+        <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label={t('Main')}>
           {NAV_GROUPS.map((group) => (
             <div key={group.label}>
               <p className="eyebrow mb-2 px-3 text-[9px] tracking-[.32em] text-[#8b7f66]">{t(group.label)}</p>
@@ -239,7 +239,7 @@ export default function AppLayout() {
             {configured && user && (
               <button
                 onClick={handleSignOut}
-                aria-label="Sign out"
+                aria-label={t('Sign out')}
                 className="grid h-8 w-8 place-items-center rounded-full text-[#8f897d] transition hover:bg-white/[.06] hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <LogOut size={15} />
@@ -276,7 +276,7 @@ export default function AppLayout() {
 
       <AdConsentBanner />
 
-      <nav className="mobile-dock md:hidden" aria-label="Primary">
+      <nav className="mobile-dock md:hidden" aria-label={t('Primary')}>
         <div className="mobile-dock__inner">
           <span className="mobile-dock__pill" style={dockStyle} aria-hidden="true" />
           {MOBILE_NAV.map(({ to, label, icon: Icon }, i) => (

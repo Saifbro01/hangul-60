@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useAvatar } from '../hooks/useAvatar';
 import { Avatar, AvatarPicker } from '../components/Avatar';
 import { Card, useToast } from '../components/ui';
@@ -11,6 +12,7 @@ import { Card, useToast } from '../components/ui';
  */
 export default function AvatarPage() {
   const { user, fullName } = useAuth();
+  const { t } = useSettings();
   const { show } = useToast();
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
   const avatar = useAvatar(displayName);
@@ -18,7 +20,7 @@ export default function AvatarPage() {
   const choose = async (id: string | null) => {
     const error = await avatar.choose(id);
     if (error) show(error, 'error');
-    else show(id ? 'Avatar updated.' : 'Switched back to your initials.', 'success');
+    else show(id ? t('Avatar updated.') : t('Switched back to your initials.'), 'success');
   };
 
   return (
@@ -28,14 +30,14 @@ export default function AvatarPage() {
           to="/profile"
           className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 transition hover:text-white"
         >
-          <ArrowLeft size={16} /> Profile
+          <ArrowLeft size={16} /> {t('Profile')}
         </Link>
-        <p className="eyebrow mt-3">Profile</p>
+        <p className="eyebrow mt-3">{t('Profile')}</p>
         <h1 className="mt-2 text-[2.2rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">
-          Change Avatar or Set Avatar
+          {t('Change Avatar or Set Avatar')}
         </h1>
         <p className="mt-2 text-sm text-slate-400">
-          Pick one of the pre-designed avatars. It appears on your profile and in the app sidebar.
+          {t('Pick one of the pre-designed avatars. It appears on your profile and in the app sidebar.')}
         </p>
       </div>
 
@@ -45,12 +47,12 @@ export default function AvatarPage() {
           <div className="min-w-0">
             <p className="truncate text-lg font-bold">{displayName}</p>
             <p className="text-sm text-slate-400">
-              {avatar.preset ? `Avatar: ${avatar.preset.label}` : 'Using your initials'}
+              {avatar.preset ? t('Avatar: {label}', { label: avatar.preset.label }) : t('Using your initials')}
             </p>
             <p className="mt-0.5 text-xs text-slate-500">
               {avatar.signedIn
-                ? 'Changes save to your account automatically.'
-                : 'Changes save on this device automatically.'}
+                ? t('Changes save to your account automatically.')
+                : t('Changes save on this device automatically.')}
             </p>
           </div>
         </div>
@@ -58,7 +60,7 @@ export default function AvatarPage() {
           to="/profile"
           className="inline-flex min-h-10 items-center gap-2 rounded-full border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         >
-          Done <ArrowRight size={15} />
+          {t('Done')} <ArrowRight size={15} />
         </Link>
       </Card>
 

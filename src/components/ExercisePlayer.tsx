@@ -38,7 +38,7 @@ function answerText(exercise: Exercise): string {
 export function ExercisePlayer({
   exercises,
   onComplete,
-  completeLabel = 'Finish session',
+  completeLabel,
 }: {
   exercises: Exercise[];
   onComplete: (result: SessionResult) => void;
@@ -63,7 +63,7 @@ export function ExercisePlayer({
   const [score, setScore] = useState(0);
   const [wrong, setWrong] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
-  const { settings } = useSettings();
+  const { settings, t } = useSettings();
   const language = settings.language as Language;
 
   const rightPairs = useMemo(
@@ -92,7 +92,7 @@ export function ExercisePlayer({
   if (!current) {
     return (
       <Card>
-        <p className="text-sm text-slate-400">No exercises are available for this lesson yet.</p>
+        <p className="text-sm text-slate-400">{t('No exercises are available for this lesson yet.')}</p>
       </Card>
     );
   }
@@ -180,7 +180,7 @@ export function ExercisePlayer({
     } else {
       setMatchingMistakes((value) => value + 1);
       setMatchingLeft(null);
-      setMatchingMessage('Not a match. Try again.');
+      setMatchingMessage(t('Not a match. Try again.'));
     }
   };
 
@@ -196,9 +196,9 @@ export function ExercisePlayer({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <Tag tone="accent">{TYPE_LABEL[current.type]}</Tag>
+        <Tag tone="accent">{t(TYPE_LABEL[current.type])}</Tag>
         <span className="text-xs text-slate-400">
-          Question {index + 1} of {total}
+          {t('Question {n} of {total}', { n: index + 1, total })}
         </span>
       </div>
       <ProgressBar value={progress} />
@@ -340,8 +340,9 @@ export function ExercisePlayer({
               </div>
             </div>
             <p className="text-xs text-slate-400">
-              {matched.length} of {current.pairs.length} pairs matched
-              {matchingLeft ? ' · now choose its meaning' : ''}
+              {matchingLeft
+                ? t('{done} of {total} pairs matched · now choose its meaning', { done: matched.length, total: current.pairs.length })
+                : t('{done} of {total} pairs matched', { done: matched.length, total: current.pairs.length })}
             </p>
             {matchingMessage && <p className="text-xs text-red-300" role="status">{matchingMessage}</p>}
           </div>
@@ -351,7 +352,7 @@ export function ExercisePlayer({
           <div className="space-y-3">
             <div className="min-h-14 rounded-xl border border-dashed border-white/15 bg-white/[.02] p-3">
               {picked.length === 0 ? (
-                <p className="text-sm text-slate-500">Tap the words below in the correct order.</p>
+                <p className="text-sm text-slate-500">{t('Tap the words below in the correct order.')}</p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {picked.map((tokenIndex) => (
@@ -387,7 +388,7 @@ export function ExercisePlayer({
         {current.type === 'typing' && (
           <div className="space-y-3">
             <label className="block text-sm font-medium text-slate-300">
-              Your answer
+              {t('Your answer')}
               <input
                 ref={inputRef}
                 value={input}
@@ -412,7 +413,7 @@ export function ExercisePlayer({
               <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                 {hintShown ? (
                   <span>
-                    Hint: <span className="text-accent">{current.hint}</span>
+                    {t('Hint:')} <span className="text-accent">{current.hint}</span>
                   </span>
                 ) : (
                   <button
@@ -420,7 +421,7 @@ export function ExercisePlayer({
                     onClick={() => setHintShown(true)}
                     className="inline-flex items-center gap-1 rounded-lg border border-white/10 px-2.5 py-1.5 font-medium text-slate-300 hover:bg-white/5"
                   >
-                    <Lightbulb size={14} /> Show hint
+                    <Lightbulb size={14} /> {t('Show hint')}
                   </button>
                 )}
               </div>
@@ -438,17 +439,17 @@ export function ExercisePlayer({
           >
             <p className="flex items-center gap-2 font-bold">
               {correct ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
-              {correct ? 'Correct' : 'Not quite'}
+              {correct ? t('Correct') : t('Not quite')}
             </p>
             {!correct && (
               <p className="mt-1 text-slate-200">
-                Correct answer: <span className="korean font-semibold">{answerText(current)}</span>
+                {t('Correct answer:')} <span className="korean font-semibold">{answerText(current)}</span>
               </p>
             )}
             {current.explanation && (
               <div className="mt-2 space-y-1 text-slate-300">
-                <p>{current.explanation.en}</p>
-                <p className="text-slate-400">{current.explanation.bn}</p>
+                <p>{language === 'bn' ? current.explanation.bn : current.explanation.en}</p>
+                <p className="text-slate-400">{language === 'bn' ? current.explanation.en : current.explanation.bn}</p>
               </div>
             )}
           </div>
@@ -456,17 +457,17 @@ export function ExercisePlayer({
 
         <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
           <p className="text-xs text-slate-500">
-            Score {score} / {total}
+            {t('Score {score} / {total}', { score, total })}
           </p>
           {checked ? (
             <Button onClick={next}>
-              {index + 1 === total ? completeLabel : 'Next question'} <ArrowRight size={16} />
+              {index + 1 === total ? completeLabel ?? t('Finish session') : t('Next question')} <ArrowRight size={16} />
             </Button>
           ) : current.type === 'matching' ? (
-            <p className="text-xs font-medium text-slate-400">Match all pairs to continue</p>
+            <p className="text-xs font-medium text-slate-400">{t('Match all pairs to continue')}</p>
           ) : (
             <Button onClick={check} disabled={!hasAnswer}>
-              <Check size={16} /> Check answer
+              <Check size={16} /> {t('Check answer')}
             </Button>
           )}
         </div>

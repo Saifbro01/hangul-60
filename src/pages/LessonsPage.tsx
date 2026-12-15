@@ -30,7 +30,7 @@ export default function LessonsPage() {
       <div>
         <p className="eyebrow">{t('The full course')}</p>
         <h1 className="mt-2 text-[2.1rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">
-          All sixty <span className="italic gold-text">lessons</span>
+          {language === 'bn' ? t('All sixty lessons') : <>All sixty <span className="italic gold-text">lessons</span></>}
         </h1>
         <p className="mt-2 max-w-xl text-sm text-[#a9a295]">
           {t('Work through the days in order. Each lesson takes about 60 minutes.')}
