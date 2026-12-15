@@ -146,7 +146,7 @@ export default function AppLayout() {
 
   const handleSignOut = async () => {
     await signOut();
-    show('You have been signed out.', 'info');
+    show(t('You have been signed out.'), 'info');
     navigate('/');
   };
 

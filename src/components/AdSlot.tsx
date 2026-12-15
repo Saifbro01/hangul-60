@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSettings } from '../contexts/SettingsContext';
 import {
   ADS_CONSENT_EVENT,
   ADSENSE_CLIENT,
@@ -36,6 +37,7 @@ function injectAdSenseScript(client: string): void {
  * practice/exercise/quiz areas.
  */
 export function AdSlot({ placement, className = '' }: { placement: AdPlacement; className?: string }) {
+  const { t } = useSettings();
   const slot = slotIdFor(placement);
   const [granted, setGranted] = useState(adsConsentGranted);
 
@@ -59,7 +61,7 @@ export function AdSlot({ placement, className = '' }: { placement: AdPlacement; 
 
   return (
     <div className={`ad-slot my-4 rounded-xl border border-white/[.06] bg-white/[.02] p-3 ${className}`}>
-      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#7e796e]">Advertisement</p>
+      <p className="mb-2 text-[10px] font-semibold uppercase tracking-[.18em] text-[#7e796e]">{t('Advertisement')}</p>
       <ins
         className="adsbygoogle"
         style={{ display: 'block', minHeight: '90px' }}
