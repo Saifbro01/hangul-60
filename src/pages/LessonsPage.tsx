@@ -45,7 +45,7 @@ export default function LessonsPage() {
               {t('No lesson is locked - you can open anything. Begin with Day 1; the next day is marked "Start here".')}
             </p>
           </div>
-          <Link to="/lesson/1">
+          <Link to="/learn/1">
             <Button className="px-5 py-2.5">
               {t('Start Day 1')} <ArrowRight size={15} />
             </Button>
@@ -141,7 +141,7 @@ export default function LessonsPage() {
                         return (
                           <Link
                             key={l.day}
-                            to={`/lesson/${l.day}`}
+                            to={`/learn/${l.day}`}
                             className={`group flex min-h-14 items-center gap-3 rounded-xl border px-3.5 py-2.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
                               isNext
                                 ? 'border-accent/35 bg-accent/[.06] hover:bg-accent/[.1]'

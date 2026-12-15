@@ -131,7 +131,7 @@ test('new learners get an automatic start-here guide', async ({ page }) => {
   await expect(page.getByText('Three small steps and you are learning Korean today.')).toBeVisible();
 
   await page.getByRole('button', { name: /Start Day 1/i }).click();
-  await page.waitForURL(/\/#\/lesson\/1/);
+  await page.waitForURL(/\/#\/learn\/1/);
   await expect(page.locator('main')).toBeVisible();
 });
 

@@ -132,7 +132,7 @@ export default function StartPage() {
         </ol>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Button onClick={() => go('/lesson/1')} className="px-7 py-3 text-base">
+          <Button onClick={() => go('/learn/1')} className="px-7 py-3 text-base">
             {t('Start Day 1')} <ArrowRight size={17} />
           </Button>
           <Link

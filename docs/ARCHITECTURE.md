@@ -41,9 +41,12 @@ _Last updated: December 2026 (60 lessons complete; see README for the feature li
   Certificate / audio chrome are translated, but several lab and lesson pages
   (Typing, Reading, Survival, Revision, Mistakes, the legacy `LessonPage`,
   Auth, Appearance settings) still contain hardcoded English strings.
-- **Two lesson views:** `/learn/:day` (guided exercises) and `/lesson/:day`
-  (full tabbed lesson) coexist and are entered from different places. They
-  share progress flags; converging them is a planned cleanup, not done yet.
+- **Two lesson views, one entry:** every lesson link (dashboard, lessons list,
+  learning path, checkpoints, search, start guide) now enters the guided
+  `/learn/:day` flow; the full tabbed lesson at `/lesson/:day` is stage two,
+  linked from inside the guided flow. The two page implementations still
+  coexist (sharing progress flags); merging them into one component is a
+  larger cleanup that is not done yet.
 - **Auth account deletion:** browser-side wipe clears all student-owned rows
   (including achievements) and profile fields, but the Auth user and its email
   remain until the owner deletes it in Supabase.

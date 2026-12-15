@@ -38,8 +38,9 @@ Known limits, honestly:
   student-owned row it is allowed to touch and clears the profile fields.
 - Some lab/lesson pages still show English UI strings in Bangla mode; lesson
   content itself is fully in Bangla.
-- There are two lesson views by design/entry point: `/learn/:day` (guided
-  exercises) and `/lesson/:day` (full tabbed lesson).
+- Every lesson entry point (dashboard, lessons list, learning path, search,
+  start guide) opens the guided flow at `/learn/:day`; the full tabbed lesson
+  at `/lesson/:day` is stage two, linked from inside that flow.
 
 ## Run it locally
 
