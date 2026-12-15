@@ -140,6 +140,7 @@ export async function deleteRemoteProgress(userId: string): Promise<void> {
     'review_cards',
     'skill_stats',
     'daily_challenges',
+    'achievements',
   ]) {
     const { error } = await client.from(table).delete().eq('user_id', userId);
     if (error && !isMissingTable(error)) throw error;
