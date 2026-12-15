@@ -7,6 +7,7 @@ import { ProgressProvider } from './contexts/ProgressContext';
 import { ToastProvider } from './components/ui';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { SettingsProvider } from './contexts/SettingsContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -15,7 +16,9 @@ createRoot(document.getElementById('root')!).render(
         <SettingsProvider>
           <ProgressProvider>
             <ThemeProvider>
-              <App />
+              <ErrorBoundary>
+                <App />
+              </ErrorBoundary>
             </ThemeProvider>
           </ProgressProvider>
         </SettingsProvider>
