@@ -1,51 +1,67 @@
-# HANGUL 60 — Architecture and upgrade notes
+# HANGUL 60 - Architecture and known gaps
 
-## 1. Current architecture (before this change)
+_Last updated: December 2026 (60 lessons complete; see README for the feature list)._
+
+## Current architecture
 
 | Layer | What it does | Key files |
 |---|---|---|
-| Routing | `HashRouter` (works on GitHub Pages without a 404 fallback). Public routes: `/`, `/login`, `/signup`, `/forgot`, `/reset`. Protected routes sit under `AppLayout`. | `src/App.tsx` |
-| Auth | Supabase email/password, email verification, password recovery. Profile row is created by a database trigger. | `src/contexts/AuthContext.tsx`, `supabase/migrations/0001_init.sql` |
-| Progress | Local-first. Progress is kept in `localStorage` under `hangul60:progress:<userId or guest>`. When a student is signed in, it is merged with the cloud copy and only changed rows are pushed. | `src/contexts/ProgressContext.tsx`, `src/services/progressService.ts`, `src/utils/progressState.ts` |
-| Course content | Typed lesson objects in code. The database `lessons` table only holds the catalogue (id, day, module, title, published flag), because `user_progress.lesson_id` needs a foreign key to it. | `src/data/lessons/*`, `src/types/index.ts` |
-| Daily test | Generated from each lesson's vocabulary (10 multiple-choice + 5 listening). Not stored as questions. | `buildQuiz()` in `src/data/lessons/index.ts` |
-| Audio | `speechSynthesis` for Korean TTS with normal/slow rate and voice choice. Speech recognition is text-match only. | `src/services/koreanAudio.ts`, `src/services/speechRecognition.ts`, `src/utils/speechFeedback.ts` |
-| Revision | Bookmarks plus words missed in tests, shown as flashcards. | `src/pages/RevisionPage.tsx` |
-| Deploy | GitHub Actions builds with `VITE_SUPABASE_*` secrets and publishes `dist/` to GitHub Pages. `vite.config` uses `base: './'`. | `.github/workflows/deploy.yml` |
+| Routing | `HashRouter` (works on both GitHub Pages and Cloudflare Pages without a 404 fallback). Landing and auth load eagerly; every other page is a lazy chunk behind a skeleton fallback. Public routes: `/`, `/login`, `/signup`, `/forgot`, `/reset`, `/settings`, `/privacy`, `/terms`. The rest sit under `AppLayout` inside a `Protected` wrapper. | `src/App.tsx` |
+| Error handling | A top-level `ErrorBoundary` turns render crashes into a recovery panel instead of a blank screen. | `src/components/ErrorBoundary.tsx`, `src/main.tsx` |
+| Auth | Supabase email/password, email verification, password recovery. A profile row is created by a database trigger. | `src/contexts/AuthContext.tsx`, `supabase/migrations/0001_init.sql` |
+| Progress | Local-first in `localStorage` (`hangul60:progress:<userId\|guest>`). Signed-in state merges with the cloud copy (flags OR-ed, best quiz wins, attempts/bookmarks deduped, daily minutes/XP max-ed, review cards by latest review) and only changed rows are pushed. Daily login streaks ride on `daily_activity` rows. | `src/contexts/ProgressContext.tsx`, `src/services/progressService.ts`, `src/utils/progressState.ts` |
+| Course content | Typed lesson objects in code (`src/data/lessons/*`, Bangla in `src/data/lessonBn/*`). The database `lessons` table is only the catalogue (id = day number) that progress foreign keys point at. Module list + pass mark live in the lightweight `src/data/courseMeta.ts` so landing/progress code doesn't download every lesson body. | `src/data/lessons/index.ts`, `src/data/courseMeta.ts`, `src/lib/lessonText.ts` |
+| Tests | Daily test is generated from lesson vocabulary (10 MCQ + 5 listening); checkpoints and the 30-question final sample across modules. Nothing is stored as fixed questions. | `buildQuiz()`, `buildFinalExam()` in `src/data/lessons/index.ts` |
+| Revision | SM-2 style scheduling (`src/engine/reviewSchedule.ts`); decks combine due cards, mistakes, bookmarks and course vocabulary (`src/engine/revision.ts`, `curriculum.ts`). | `src/pages/RevisionPage.tsx` |
+| Audio | Device Korean voice (`speechSynthesis`) → signed-in Supabase Edge Function `tts` → browser-direct public endpoint. The Edge Function verifies the caller\'s Supabase session (anon key alone is rejected), rate-limits per user, and only allows production/localhost CORS origins. Slow mode scales the chosen rate down. | `src/services/koreanAudio.ts`, `supabase/functions/tts/index.ts` |
+| Speech check | `SpeechRecognition` (ko-KR) with text-match feedback; unsupported browsers fall back to self-marking. Nothing is recorded or uploaded. | `src/services/speechRecognition.ts`, `src/components/SpeakingPanel.tsx` |
+| Search | Ctrl/Cmd+K palette over pages, all 60 lessons and unique vocabulary (English + Bangla), lazy-loaded with its index. | `src/components/CommandPalette.tsx`, `src/lib/searchIndex.ts` |
+| Weekly insights | Profile recap (12-week heatmap, 7-day review forecast, last-7-days totals) computed read-only from saved progress. | `src/lib/weekly.ts`, `src/components/WeekRecap.tsx` |
+| PWA | Manifest with screenshots/shortcuts; service worker runtime-caches the shell and hashed assets (navigations network-first), with an update prompt. Hashed `/assets/*` also get one-year immutable caching via `public/_headers` on Cloudflare. | `public/sw.js`, `public/manifest.webmanifest` |
+| Deploy | Canonical production is **Cloudflare Pages** from `main` (`hangul60.pages.dev`). A GitHub Pages workflow exists for the `github.io` mirror; keep only one canonical. `vite.config` uses `base: './'`. | `.github/workflows/deploy.yml`, `public/_headers` |
 
-### Database (before)
-- `lessons.module_number` had `check (module_number between 1 and 6)`.
-- Seed rows: lessons 1–10, all module 1.
-- Student tables are protected by RLS (`auth.uid()` checks).
+### Invariants that breaking changes must preserve
 
-## 2. Potential breaking changes and how this change avoids them
+- Lesson **ids equal day numbers** (1–60) and day ranges follow the `module`
+  field on each lesson, which is the source of truth. Renumbering would detach
+  existing progress rows (`user_progress.lesson_id` FK).
+- `lessons.module_number` check constraint is `1..8` (migration `0003`).
+- Progress JSON in storage/cloud merges field-wise as described above;
+  `ProgressState.version` stays `1` unless a migration of the shape is done
+  deliberately (old saved states omit newer optional keys).
+- The `service_role` key must never appear in the frontend bundle or repo;
+  RLS (`auth.uid()` policies) is the security boundary.
+- The in-app data wipe can only delete rows RLS lets the browser touch.
+  Deleting the Auth user itself still needs a service-role/Edge Function step
+  by the project owner.
 
-| Risk | Mitigation in this change |
-|---|---|
-| Renumbering lessons would detach existing progress. | Lesson ids are equal to day numbers and are **not changed**. Days 1–10 keep their ids and content. |
-| Old module 1–6 constraint would reject module 7–8 rows. | Migration `0003` drops and re-adds the constraint with `1..8`. |
-| Days 11–20 rows missing in `lessons` would break progress saves (foreign key). | Migration `0003` inserts rows 11–20 with `ON CONFLICT DO NOTHING`. |
-| Changing Days 8–10 module number could affect old saved data. | Progress is stored per lesson id, not per module, so it is unaffected. Only the grouping changes. |
-| New lesson fields could break existing lesson objects. | New `LessonData` fields (`examples`, `realLife`, `listeningQuestions`, `writing`) are **optional**. Days 1–10 still type-check. |
-| Hard-coded `/10` lesson counts would show wrong module progress. | Dashboard now uses each module's real day range. |
-| Local storage state from older versions. | `ProgressState` version stays `1`. No new keys were added, so existing local data loads unchanged. |
+## Known gaps (tracked, not hidden)
 
-## 3. Scope of this change
+- **Bangla UI completion:** lesson content is fully Bangla, and Profile /
+  Certificate / audio chrome are translated, but several lab and lesson pages
+  (Typing, Reading, Survival, Revision, Mistakes, the legacy `LessonPage`,
+  Auth, Appearance settings) still contain hardcoded English strings.
+- **Two lesson views:** `/learn/:day` (guided exercises) and `/lesson/:day`
+  (full tabbed lesson) coexist and are entered from different places. They
+  share progress flags; converging them is a planned cleanup, not done yet.
+- **Auth account deletion:** browser-side wipe clears all student-owned rows
+  (including achievements) and profile fields, but the Auth user and its email
+  remain until the owner deletes it in Supabase.
+- **CSP is Report-Only** in `public/_headers`. Review violations in the
+  Cloudflare dashboard, then promote to an enforcing `Content-Security-Policy`.
+- **Deploy duplication:** both Cloudflare Pages and the GitHub Pages workflow
+  can publish from `main`, and the secondary "Workers Builds" check reports a
+  pre-existing failure on PRs. Pick one canonical deploy.
+- **CI gate:** workflows run typecheck + build (now via `npm ci` from the
+  committed lockfile). Unit/e2e suites are run locally; adding them to CI is
+  recommended once runner time is acceptable.
 
-- Syllabus: 8 modules, 60 days. Module ranges follow the agreed plan (1–7, 8–14, 15–21, 22–28, 29–35, 36–42, 43–49, 50–60).
-- Days 1–10: kept as they were. Days 8–10 are moved into Module 2. Days 1–7 stay in Module 1.
-- Days 11–20 are written in this change (Module 2 Days 11–14, Module 3 Days 15–20).
-- Days 21–60 are not written yet and are shown as "coming soon".
+## Verification
 
-## 4. Known gaps (to fix in later batches)
-
-- Days 1–10 do not yet have `examples`, `realLife`, `listeningQuestions` or `writing`. Their sections are hidden until they are added.
-- The current Day 10 lesson (introductions) does not match the agreed syllabus title (Sino-Korean numbers). Content was kept because of the preservation rule.
-- Vocabulary has one Bangla field used as the pronunciation guide. A separate Bangla meaning field has not been added yet.
-- Daily routine is shown on the dashboard, but per-activity tracking is not stored yet.
-- Final examination, TOPIK mock test and the graduation certificate are not built yet.
-
-## 5. Verification
-
-- CI workflow `.github/workflows/ci.yml` runs `npm run typecheck` and `npm run build` on each pull request.
-- Local npm installs are blocked in the authoring environment, so the first real check is the CI run on this branch.
+- `npm run typecheck` — TypeScript, no emit.
+- `npm test` — Vitest unit suites (progress/plan math, revision scheduling,
+  search, weekly insights, exports, i18n, contrast).
+- `npm run test:e2e` — Playwright against a guest-mode dev server
+  (accessibility, responsive widths, reduced motion, main flows).
+- `npm run build` — production build; entry chunk is landing/auth only,
+  lesson pages and data load as separate chunks.
