@@ -181,7 +181,7 @@ export default function DashboardPage() {
                 <BookOpenCheck size={22} className="text-jade" />
                 <ArrowRight size={15} className="text-jade transition group-hover:translate-x-1" />
               </div>
-              <h3 className="mt-3 text-base font-semibold text-ivory">Reading Lab</h3>
+              <h3 className="mt-3 text-base font-semibold text-ivory">{t('Reading lab')}</h3>
               <p className="mt-1 text-[11px] leading-relaxed text-[#8f897d]">{t('Syllable sprint, vocabulary and short passages.')}</p>
             </Link>
             <Link to="/typing" className="group rounded-2xl border border-accent/20 bg-accent/[.05] p-4 transition hover:bg-accent/[.1]">
@@ -189,7 +189,7 @@ export default function DashboardPage() {
                 <Keyboard size={22} className="text-accent" />
                 <ArrowRight size={15} className="text-accent transition group-hover:translate-x-1" />
               </div>
-              <h3 className="mt-3 text-base font-semibold text-ivory">Typing Trainer</h3>
+              <h3 className="mt-3 text-base font-semibold text-ivory">{t('Typing trainer')}</h3>
               <p className="mt-1 text-[11px] leading-relaxed text-[#8f897d]">{t('Korean 2-set keyboard and key sequences.')}</p>
             </Link>
           </div>

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, Lock } from 'lucide-react';
 import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { Button, Card } from '../components/ui';
 import { PASS_PERCENT, buildFinalExam } from '../data/lessons';
 import { TOTAL_LESSONS, completedDays, courseComplete, passedFinal } from '../utils/progressState';
@@ -13,6 +14,7 @@ interface Result {
 
 export default function FinalExamPage() {
   const { state, recordFinal } = useProgress();
+  const { t } = useSettings();
   const questions = useMemo(() => buildFinalExam(), []);
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [result, setResult] = useState<Result | null>(null);
@@ -25,15 +27,15 @@ export default function FinalExamPage() {
   if (!unlocked) {
     return (
       <div className="space-y-6">
-        <h1 className="text-3xl font-extrabold">Final exam</h1>
+        <h1 className="text-3xl font-extrabold">{t('Final exam')}</h1>
         <Card className="flex items-start gap-4">
           <Lock className="mt-1 shrink-0 text-slate-400" />
           <div className="space-y-2">
-            <p className="font-bold">The final exam is locked.</p>
+            <p className="font-bold">{t('The final exam is locked.')}</p>
             <p className="text-slate-300">
-              Complete all {TOTAL_LESSONS} lessons first. You have finished {done} of {TOTAL_LESSONS}.
+              {t('Complete all {total} lessons first. You have finished {done} of {total}.', { total: TOTAL_LESSONS, done })}
             </p>
-            <Link to="/lessons" className="text-sm font-semibold text-accent hover:underline">Go to lessons</Link>
+            <Link to="/lessons" className="text-sm font-semibold text-accent hover:underline">{t('Go to lessons')}</Link>
           </div>
         </Card>
       </div>
@@ -63,16 +65,16 @@ export default function FinalExamPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-extrabold">Final exam</h1>
+        <h1 className="text-3xl font-extrabold">{t('Final exam')}</h1>
         <p className="text-slate-400">
-          {questions.length} questions from all {TOTAL_LESSONS} lessons. Pass mark: {PASS_PERCENT}%.
+          {t('{count} questions from all {total} lessons. Pass mark: {pass}%.', { count: questions.length, total: TOTAL_LESSONS, pass: PASS_PERCENT })}
         </p>
       </div>
 
       {passed && !result && (
         <Card className="flex flex-wrap items-center justify-between gap-3 border-accent/40">
-          <p className="flex items-center gap-2 font-semibold"><Award size={18} /> You have already passed the final exam.</p>
-          <Link to="/certificate" className="text-sm font-semibold text-accent hover:underline">View certificate</Link>
+          <p className="flex items-center gap-2 font-semibold"><Award size={18} /> {t('You have already passed the final exam.')}</p>
+          <Link to="/certificate" className="text-sm font-semibold text-accent hover:underline">{t('View certificate')}</Link>
         </Card>
       )}
 
@@ -83,16 +85,16 @@ export default function FinalExamPage() {
           </p>
           <p className="text-slate-300">
             {didPass
-              ? 'Congratulations, you passed the final exam. Your certificate is ready.'
-              : `You need ${PASS_PERCENT}% to pass. Review the lessons and try again.`}
+              ? t('Congratulations, you passed the final exam. Your certificate is ready.')
+              : t('You need {pass}% to pass. Review the lessons and try again.', { pass: PASS_PERCENT })}
           </p>
           <div className="flex flex-wrap gap-3">
             {didPass && (
               <Link to="/certificate">
-                <Button>View certificate</Button>
+                <Button>{t('View certificate')}</Button>
               </Link>
             )}
-            <Button variant="secondary" onClick={retry}>Try again</Button>
+            <Button variant="secondary" onClick={retry}>{t('Try again')}</Button>
           </div>
         </Card>
       )}
@@ -102,7 +104,7 @@ export default function FinalExamPage() {
           <div className="space-y-4">
             {questions.map((q, idx) => (
               <Card key={q.id} className="space-y-3">
-                <p className="text-xs text-slate-500">Question {idx + 1}</p>
+                <p className="text-xs text-slate-500">{t('Question {n}', { n: idx + 1 })}</p>
                 <p className="font-semibold">
                   {q.prompt.includes('"') ? (
                     <>
@@ -137,9 +139,9 @@ export default function FinalExamPage() {
 
           <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
             <p className="text-xs text-slate-500">
-              {Object.keys(picked).length} of {questions.length} answered. You can submit once every question has an answer.
+              {t('{done} of {total} answered. You can submit once every question has an answer.', { done: Object.keys(picked).length, total: questions.length })}
             </p>
-            <Button onClick={submit} disabled={!answeredAll}>Submit final exam</Button>
+            <Button onClick={submit} disabled={!answeredAll}>{t('Submit final exam')}</Button>
           </div>
         </>
       )}

@@ -29,6 +29,7 @@ function StageTab({ stage, active, onClick, language }: { stage: EngineStage; ac
 
 function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) {
   const { state } = useProgress();
+  const { t } = useSettings();
   const progress = unitProgress(state, unit);
   const checkpoint = readCheckpointScore(unit.module);
 
@@ -37,18 +38,18 @@ function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) 
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[.16em] text-violet-300/80">
-            Module {unit.module} · Days {unit.days[0]}–{unit.days[1]}
+            {t('Module {n} · Days {from}–{to}', { n: unit.module, from: unit.days[0], to: unit.days[1] })}
           </p>
           <h3 className="mt-1 text-lg font-bold text-white">{unit.title}</h3>
         </div>
         {progress.unlocked ? (
-          <Tag tone="success">Unit complete</Tag>
+          <Tag tone="success">{t('Unit complete')}</Tag>
         ) : (
-          <Tag tone="muted">{progress.done}/{progress.total} lessons</Tag>
+          <Tag tone="muted">{t('{done}/{total} lessons', { done: progress.done, total: progress.total })}</Tag>
         )}
       </div>
 
-      <ProgressBar value={progress.percent} label={`${progress.done} of ${progress.total} lessons complete`} />
+      <ProgressBar value={progress.percent} label={t('{done} of {total} lessons complete', { done: progress.done, total: progress.total })} />
 
       <div className="grid grid-cols-1 gap-2">
         {unit.lessons.map((lesson) => {
@@ -81,9 +82,11 @@ function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) 
             <p className="text-xs text-slate-400">
               {progress.unlocked
                 ? checkpoint
-                  ? `Best ${checkpoint.best}/${checkpoint.total} · ${checkpoint.attempts} attempt${checkpoint.attempts === 1 ? '' : 's'}`
-                  : 'Unlocked · not attempted yet'
-                : `Finish all ${progress.total} lessons to unlock`}
+                  ? checkpoint.attempts === 1
+                    ? t('Best {best}/{total} · {n} attempt', { best: checkpoint.best, total: checkpoint.total, n: checkpoint.attempts })
+                    : t('Best {best}/{total} · {n} attempts', { best: checkpoint.best, total: checkpoint.total, n: checkpoint.attempts })
+                  : t('Unlocked · not attempted yet')
+                : t('Finish all {total} lessons to unlock', { total: progress.total })}
             </p>
           </div>
         </div>
@@ -92,7 +95,7 @@ function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) 
             to={`/checkpoint/${unit.module}`}
             className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-gradient-to-r from-accent to-electric px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-accent/20 transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
-            Start checkpoint <ArrowRight size={15} />
+            {t('Start checkpoint')} <ArrowRight size={15} />
           </Link>
         )}
       </div>
@@ -102,7 +105,7 @@ function UnitCard({ unit, language }: { unit: EngineUnit; language: Language }) 
 
 export default function LearnPathPage() {
   const { state } = useProgress();
-  const { settings } = useSettings();
+  const { settings, t } = useSettings();
   const language = settings.language;
   const [activeStage, setActiveStage] = useState(STAGES[0].id);
   const stage = STAGES.find((item) => item.id === activeStage) ?? STAGES[0];
@@ -119,33 +122,33 @@ export default function LearnPathPage() {
         <div className="pointer-events-none absolute -bottom-20 left-1/4 h-44 w-44 rounded-full bg-electric/10 blur-3xl" aria-hidden="true" />
         <div className="relative">
           <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[.18em] text-violet-200/80">
-            <Sparkles size={14} /> Universal learning engine
+            <Sparkles size={14} /> {t('Universal learning engine')}
           </p>
-          <h1 className="mt-1 text-3xl font-extrabold text-gradient">Learning Path</h1>
+          <h1 className="mt-1 text-3xl font-extrabold text-gradient">{t('Learning Path')}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-            Four stages, eight units and 60 days. Every lesson mixes listening, matching, translation, sentence order and typing.
+            {t('Four stages, eight units and 60 days. Every lesson mixes listening, matching, translation, sentence order and typing.')}
           </p>
           <div className="mt-4 max-w-md">
-            <ProgressBar value={percent} label={`${done} of ${allLessons.length} lessons complete`} />
+            <ProgressBar value={percent} label={t('{done} of {total} lessons complete', { done, total: allLessons.length })} />
           </div>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               to="/lessons"
               className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <BookOpen size={16} /> Classic lesson view
+              <BookOpen size={16} /> {t('Classic lesson view')}
             </Link>
             <Link
               to="/practice"
               className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white/10 bg-white/[.04] px-4 py-2 text-sm font-semibold text-slate-200 transition hover:bg-white/[.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
-              <Trophy size={16} /> Practice hub
+              <Trophy size={16} /> {t('Practice hub')}
             </Link>
           </div>
         </div>
       </header>
 
-      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Learning stages">
+      <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t('Learning stages')}>
         {STAGES.map((item) => (
           <StageTab key={item.id} stage={item} active={item.id === stage.id} onClick={() => setActiveStage(item.id)} language={language} />
         ))}
@@ -159,7 +162,7 @@ export default function LearnPathPage() {
           <p className="mt-1 text-sm text-slate-400">{stageDescription(stage, language)}</p>
         </div>
         <span className="text-xs font-semibold text-slate-400">
-          {stageStats.done}/{stageStats.total} lessons · {stageStats.percent}%
+          {t('{done}/{total} lessons · {percent}%', { done: stageStats.done, total: stageStats.total, percent: stageStats.percent })}
         </span>
       </div>
 

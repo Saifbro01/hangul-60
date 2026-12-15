@@ -2,6 +2,7 @@ import { useState, type CSSProperties, type FormEvent, type ReactNode } from 're
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff, Loader2, MailCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useSettings } from '../contexts/SettingsContext';
 import { useToast } from '../components/ui';
 import '../styles/auth.css';
 
@@ -62,6 +63,7 @@ function friendlyError(message: string): string {
 
 export default function AuthPage({ mode }: { mode: Mode }) {
   const auth = useAuth();
+  const { t } = useSettings();
   const navigate = useNavigate();
   const { show } = useToast();
   const [email, setEmail] = useState('');
@@ -74,7 +76,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
   if (auth.user && mode !== 'reset' && !sentTo) return <Navigate to="/dashboard" replace />;
 
-  const fail = (message: string) => setError(friendlyError(message));
+  const fail = (message: string) => setError(t(friendlyError(message)));
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
@@ -89,14 +91,14 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         fail(err);
         return;
       }
-      show('Welcome back!', 'success');
+      show(t('Welcome back!'), 'success');
       navigate('/dashboard', { replace: true });
       return;
     }
 
     if (mode === 'signup') {
       if (password.length < 8) {
-        setError('Password must be at least 8 characters.');
+        setError(t('Password must be at least 8 characters.'));
         return;
       }
       setBusy(true);
@@ -107,7 +109,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
         return;
       }
       if (res.signedIn) {
-        show('Your account is ready. Welcome!', 'success');
+        show(t('Your account is ready. Welcome!'), 'success');
         navigate('/start', { replace: true });
         return;
       }
@@ -130,7 +132,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
     // reset: set the new password for the signed-in recovery session.
     if (password.length < 8) {
-      setError('Password must be at least 8 characters.');
+      setError(t('Password must be at least 8 characters.'));
       return;
     }
     setBusy(true);
@@ -140,7 +142,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
       fail(err);
       return;
     }
-    show('Your password has been updated.', 'success');
+    show(t('Your password has been updated.'), 'success');
     navigate('/dashboard', { replace: true });
   };
 
@@ -186,13 +188,12 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           <div className="auth-card auth-card-in rounded-3xl p-6 sm:p-8">
             {!auth.configured && (
               <div className="mb-6 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4 text-sm text-amber-100">
-                <p className="font-semibold">Cloud accounts are not connected yet.</p>
+                <p className="font-semibold">{t('Cloud accounts are not connected yet.')}</p>
                 <p className="mt-1 text-amber-200/80">
-                  Add your Supabase keys as described in the README. Until then you can study as a guest; progress is saved
-                  on this device.
+                  {t('Add your Supabase keys as described in the README. Until then you can study as a guest; progress is saved on this device.')}
                 </p>
                 <Link to="/dashboard" className="auth-link mt-3 inline-block font-semibold underline">
-                  Continue as guest
+                  {t('Continue as guest')}
                 </Link>
               </div>
             )}
@@ -202,32 +203,32 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                 <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-accent/30 to-electric/30 text-white">
                   <MailCheck size={26} aria-hidden="true" />
                 </div>
-                <h1 className="text-2xl font-extrabold">Check your email</h1>
+                <h1 className="text-2xl font-extrabold">{t('Check your email')}</h1>
                 <p className="text-sm leading-relaxed text-slate-400">
                   {mode === 'forgot'
-                    ? `We sent a password reset link to ${sentTo}. Open it on this device to choose a new password.`
-                    : `We sent a verification link to ${sentTo}. Open it to activate your account, then log in.`}
+                    ? t('We sent a password reset link to {email}. Open it on this device to choose a new password.', { email: sentTo })
+                    : t('We sent a verification link to {email}. Open it to activate your account, then log in.', { email: sentTo })}
                 </p>
                 <Link to="/login" className="auth-link inline-block text-sm font-semibold hover:underline">
-                  Back to log in
+                  {t('Back to log in')}
                 </Link>
               </div>
             ) : (
               <form key={mode} onSubmit={submit} className="auth-switch space-y-5" noValidate>
                 <header className="space-y-1.5">
                   <p className="korean text-sm font-bold text-accent">{copy.korean}</p>
-                  <h1 className="text-2xl font-extrabold tracking-tight">{copy.title}</h1>
-                  <p className="text-sm leading-relaxed text-slate-400">{copy.sub}</p>
+                  <h1 className="text-2xl font-extrabold tracking-tight">{t(copy.title)}</h1>
+                  <p className="text-sm leading-relaxed text-slate-400">{t(copy.sub)}</p>
                 </header>
 
                 {mode === 'signup' && (
-                  <Field id="auth-name" label="Full name" value={name} onChange={setName} autoComplete="name" />
+                  <Field id="auth-name" label={t('Full name')} value={name} onChange={setName} autoComplete="name" />
                 )}
 
                 {(mode === 'login' || mode === 'signup' || mode === 'forgot') && (
                   <Field
                     id="auth-email"
-                    label="Email"
+                    label={t('Email')}
                     type="email"
                     value={email}
                     onChange={setEmail}
@@ -240,18 +241,18 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                 {(mode === 'login' || mode === 'signup' || mode === 'reset') && (
                   <Field
                     id="auth-password"
-                    label={mode === 'reset' ? 'New password' : 'Password'}
+                    label={mode === 'reset' ? t('New password') : t('Password')}
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={setPassword}
                     autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
                     required
-                    hint={mode === 'signup' || mode === 'reset' ? 'At least 8 characters.' : undefined}
+                    hint={mode === 'signup' || mode === 'reset' ? t('At least 8 characters.') : undefined}
                     trailing={
                       <button
                         type="button"
                         onClick={() => setShowPassword((s) => !s)}
-                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        aria-label={showPassword ? t('Hide password') : t('Show password')}
                         aria-pressed={showPassword}
                         className="absolute right-1.5 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-lg text-slate-400 transition hover:bg-white/5 hover:text-white"
                       >
@@ -264,7 +265,7 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                 {mode === 'login' && (
                   <div className="-mt-2 text-right text-xs">
                     <Link to="/forgot" className="auth-link hover:underline">
-                      Forgot password?
+                      {t('Forgot password?')}
                     </Link>
                   </div>
                 )}
@@ -280,26 +281,26 @@ export default function AuthPage({ mode }: { mode: Mode }) {
 
                 <button type="submit" className="auth-btn" disabled={busy || !auth.configured}>
                   {busy && <Loader2 size={18} className="animate-spin" aria-hidden="true" />}
-                  {busy ? 'Please wait…' : copy.submit}
+                  {busy ? t('Please wait…') : t(copy.submit)}
                 </button>
 
                 <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 pt-1 text-sm text-slate-400">
                   {mode === 'login' && (
                     <>
-                      <span>New here?</span>
+                      <span>{t('New here?')}</span>
                       <Link to="/signup" className="auth-link font-semibold hover:underline">
-                        Create account
+                        {t('Create account')}
                       </Link>
                     </>
                   )}
                   {mode === 'signup' && (
                     <Link to="/login" className="auth-link font-semibold hover:underline">
-                      I already have an account
+                      {t('I already have an account')}
                     </Link>
                   )}
                   {mode === 'forgot' && (
                     <Link to="/login" className="auth-link font-semibold hover:underline">
-                      Back to log in
+                      {t('Back to log in')}
                     </Link>
                   )}
                 </div>
@@ -308,13 +309,13 @@ export default function AuthPage({ mode }: { mode: Mode }) {
           </div>
 
           <p className="mt-6 text-center text-[11px] leading-relaxed text-slate-500">
-            By continuing you agree to the{' '}
+            {t('By continuing you agree to the')}{' '}
             <Link to="/terms" className="underline transition hover:text-slate-300">
-              Terms of Use
+              {t('Terms of Use')}
             </Link>{' '}
-            and{' '}
+            {t('and')}{' '}
             <Link to="/privacy" className="underline transition hover:text-slate-300">
-              Privacy Policy
+              {t('Privacy Policy')}
             </Link>
             .
           </p>

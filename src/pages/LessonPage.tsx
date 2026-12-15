@@ -41,7 +41,7 @@ export default function LessonPage() {
   const dayNum = Number(day);
   const lesson = getLesson(dayNum);
   const { state, setFlag, recordQuiz, toggleBookmark, addStudyMinute, setLastLesson } = useProgress();
-  const { settings } = useSettings();
+  const { settings, t } = useSettings();
   const language = settings.language;
   const { show } = useToast();
   const [tab, setTab] = useState<Tab>('reading');
@@ -64,8 +64,8 @@ export default function LessonPage() {
   if (!lesson) {
     return (
       <EmptyState
-        title="This lesson is not available yet"
-        text="Only published lessons can be opened. The rest of the course is being prepared."
+        title={t('This lesson is not available yet')}
+        text={t('Only published lessons can be opened. The rest of the course is being prepared.')}
       />
     );
   }
@@ -80,38 +80,38 @@ export default function LessonPage() {
     <div className="space-y-6">
       <div>
         <Link to="/lessons" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
-          <ChevronLeft size={16} /> All lessons
+          <ChevronLeft size={16} /> {t('All lessons')}
         </Link>
         <p className="eyebrow mt-3">
-          Day {lesson.day} · Module {lesson.module}
+          {t('Day {day} · Module {module}', { day: lesson.day, module: lesson.module })}
         </p>
         <h1 className="mt-2 text-[2.3rem] font-semibold leading-tight text-ivory">{lessonTitle(lesson, language)}</h1>
         <p className="mt-2 text-slate-400">{lessonDescription(lesson, language)}</p>
       </div>
 
       <Card className="space-y-4">
-        <ProgressBar value={percent} label={lp.completed ? 'Lesson complete' : 'Lesson progress'} />
+        <ProgressBar value={percent} label={lp.completed ? t('Lesson complete') : t('Lesson progress')} />
         <div className="flex flex-wrap gap-2 text-xs">
-          <StepChip done={lp.reading} label="Reading" />
-          <StepChip done={lp.listening} label="Listening" />
-          <StepChip done={lp.speaking} label="Speaking" />
-          <StepChip done={(lp.quizBest ?? 0) >= PASS_PERCENT} label={`Test ≥ ${PASS_PERCENT}%`} />
+          <StepChip done={lp.reading} label={t('Reading')} />
+          <StepChip done={lp.listening} label={t('Listening')} />
+          <StepChip done={lp.speaking} label={t('Speaking')} />
+          <StepChip done={(lp.quizBest ?? 0) >= PASS_PERCENT} label={t('Test ≥ {pass}%', { pass: PASS_PERCENT })} />
         </div>
       </Card>
 
       {/* Tabs */}
       <div role="tablist" className="flex min-w-0 max-w-full gap-1 overflow-x-auto rounded-xl border border-white/10 bg-charcoal/60 p-1">
-        {TABS.map((t) => (
+        {TABS.map((item) => (
           <button
-            key={t.id}
+            key={item.id}
             role="tab"
-            aria-selected={tab === t.id}
-            onClick={() => setTab(t.id)}
+            aria-selected={tab === item.id}
+            onClick={() => setTab(item.id)}
             className={`shrink-0 rounded-lg px-4 py-2 text-sm font-medium transition ${
-              tab === t.id ? 'bg-accent/20 font-semibold text-[#f3e3bd] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]' : 'text-slate-400 hover:text-ivory'
+              tab === item.id ? 'bg-accent/20 font-semibold text-[#f3e3bd] shadow-[inset_0_1px_0_rgba(255,255,255,.08)]' : 'text-slate-400 hover:text-ivory'
             }`}
           >
-            {t.label}
+            {t(item.label)}
           </button>
         ))}
       </div>
@@ -139,7 +139,7 @@ export default function LessonPage() {
             recordQuiz(dayNum, score, total, wrong);
             const pct = Math.round((score / total) * 100);
             show(
-              pct >= PASS_PERCENT ? `Test passed: ${pct}%` : `Score ${pct}%. Review and try again.`,
+              pct >= PASS_PERCENT ? t('Test passed: {n}%', { n: pct }) : t('Score {n}%. Review and try again.', { n: pct }),
               pct >= PASS_PERCENT ? 'success' : 'info',
             );
           }}
@@ -150,12 +150,12 @@ export default function LessonPage() {
       <div className="flex flex-wrap justify-between gap-3 pt-4">
         {prev ? (
           <Link to={`/lesson/${prev.day}`}>
-            <Button variant="secondary">← Day {prev.day}</Button>
+            <Button variant="secondary">← {t('Day {day}', { day: prev.day })}</Button>
           </Link>
         ) : <span />}
         {next ? (
           <Link to={`/lesson/${next.day}`}>
-            <Button variant="secondary">Day {next.day} →</Button>
+            <Button variant="secondary">{t('Day {day}', { day: next.day })} →</Button>
           </Link>
         ) : <span />}
       </div>
@@ -187,10 +187,11 @@ function ReadingTab({
   bookmarks: { korean: string }[];
   toggleBookmark: (v: LessonData['vocabulary'][number]) => void;
 }) {
+  const { t } = useSettings();
   return (
     <div className="space-y-5">
       <Card className="space-y-3">
-        <h2 className="font-bold">Grammar explanation</h2>
+        <h2 className="font-bold">{t('Grammar explanation')}</h2>
         <p className="text-slate-200">{lessonExplain(lesson, language)}</p>
         <ul className="list-disc space-y-1 pl-5 text-sm text-slate-400">
           {lessonObjectives(lesson, language).map((o) => (
@@ -201,7 +202,7 @@ function ReadingTab({
 
       {lesson.examples && lesson.examples.length > 0 && (
         <Card className="space-y-3">
-          <h2 className="font-bold">Example sentences</h2>
+          <h2 className="font-bold">{t('Example sentences')}</h2>
           {lesson.examples.map((ex) => (
             <div key={ex.korean} className="rounded-xl bg-ink/60 p-4">
               <p className="korean text-xl font-semibold text-ivory">{ex.korean}</p>
@@ -217,7 +218,7 @@ function ReadingTab({
 
       {lessonRealLife(lesson, language).length > 0 && (
         <Card className="space-y-2">
-          <h2 className="font-bold">Real-life usage</h2>
+          <h2 className="font-bold">{t('Real-life usage')}</h2>
           <ul className="list-disc space-y-1 pl-5 text-sm text-slate-300">
             {lessonRealLife(lesson, language).map((r) => (
               <li key={r}>{r}</li>
@@ -227,7 +228,7 @@ function ReadingTab({
       )}
 
       <div>
-        <h2 className="mb-3 font-bold">Vocabulary (listen, then tap the bookmark for difficult words)</h2>
+        <h2 className="mb-3 font-bold">{t('Vocabulary (listen, then tap the bookmark for difficult words)')}</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {lesson.vocabulary.map((v) => {
             const saved = bookmarks.some((b) => b.korean === v.korean);
@@ -244,7 +245,7 @@ function ReadingTab({
                 </div>
                 <button
                   onClick={() => toggleBookmark(v)}
-                  aria-label={saved ? 'Remove bookmark' : 'Bookmark this word'}
+                  aria-label={saved ? t('Remove bookmark') : t('Bookmark this word')}
                   className="tap-target inline-flex items-center justify-center rounded-lg p-2 text-slate-400 hover:bg-white/5 hover:text-white"
                 >
                   {saved ? <BookmarkCheck size={20} className="text-accent" /> : <Bookmark size={20} />}
@@ -256,9 +257,9 @@ function ReadingTab({
       </div>
 
       <Card className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-slate-300">Finished the reading? Mark it complete to earn XP.</p>
+        <p className="text-sm text-slate-300">{t('Finished the reading? Mark it complete to earn XP.')}</p>
         <Button onClick={onDone} disabled={done}>
-          {done ? '✓ Reading complete' : 'Mark reading complete'}
+          {done ? t('✓ Reading complete') : t('Mark reading complete')}
         </Button>
       </Card>
     </div>
@@ -267,12 +268,13 @@ function ReadingTab({
 
 /* ---------- Listening ---------- */
 function ListeningTab({ lesson, language, done, onDone }: { lesson: LessonData; language: Language; done: boolean; onDone: () => void }) {
+  const { t } = useSettings();
   const [heard, setHeard] = useState(false);
   return (
     <div className="space-y-5">
       <Card className="space-y-4">
-        <h2 className="font-bold">Listen to the dialogue</h2>
-        <p className="text-sm text-slate-400">Use slow practice first, then normal speed. Repeat each line out loud.</p>
+        <h2 className="font-bold">{t('Listen to the dialogue')}</h2>
+        <p className="text-sm text-slate-400">{t('Use slow practice first, then normal speed. Repeat each line out loud.')}</p>
         <AudioPanel text={lesson.dialogue[0]?.korean ?? ''} />
       </Card>
 
@@ -298,10 +300,10 @@ function ListeningTab({ lesson, language, done, onDone }: { lesson: LessonData; 
 
       <Card className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
         <p className="text-sm text-slate-300">
-          {heard || done ? 'Good. Mark listening complete when you are done.' : 'Play at least one line to unlock this step.'}
+          {heard || done ? t('Good. Mark listening complete when you are done.') : t('Play at least one line to unlock this step.')}
         </p>
         <Button onClick={onDone} disabled={done || !heard}>
-          {done ? '✓ Listening complete' : 'Mark listening complete'}
+          {done ? t('✓ Listening complete') : t('Mark listening complete')}
         </Button>
       </Card>
     </div>
@@ -316,12 +318,13 @@ function ListeningQuestions({
   questions: NonNullable<LessonData['listeningQuestions']>;
   language: Language;
 }) {
+  const { t } = useSettings();
   const [picked, setPicked] = useState<Record<number, number>>({});
   return (
     <Card className="space-y-5">
       <div>
-        <h2 className="font-bold">Listening comprehension</h2>
-        <p className="text-xs text-slate-400">Play the audio, then choose the answer.</p>
+        <h2 className="font-bold">{t('Listening comprehension')}</h2>
+        <p className="text-xs text-slate-400">{t('Play the audio, then choose the answer.')}</p>
       </div>
       {questions.map((q, qi) => {
         const choice = picked[qi];
@@ -358,7 +361,7 @@ function ListeningQuestions({
             </div>
             {choice !== undefined && (
               <p className={`text-sm ${choice === q.answer ? 'text-jade' : 'text-amber-300'}`}>
-                {choice === q.answer ? 'Correct.' : `Not quite. The answer is: ${q.options[q.answer]}`}
+                {choice === q.answer ? t('Correct.') : t('Not quite. The answer is: {answer}', { answer: q.options[q.answer] })}
               </p>
             )}
           </div>
@@ -370,6 +373,7 @@ function ListeningQuestions({
 
 /* ---------- Speaking ---------- */
 function SpeakingTab({ lesson, language, done, onDone }: { lesson: LessonData; language: Language; done: boolean; onDone: () => void }) {
+  const { t } = useSettings();
   const [attempted, setAttempted] = useState(false);
   const [practised, setPractised] = useState(false);
   const drills = useMemo(() => lesson.vocabulary.slice(0, 6), [lesson]);
@@ -377,7 +381,7 @@ function SpeakingTab({ lesson, language, done, onDone }: { lesson: LessonData; l
   return (
     <div className="space-y-5">
       <Card className="space-y-4">
-        <h2 className="font-bold">Repeat after the model</h2>
+        <h2 className="font-bold">{t('Repeat after the model')}</h2>
         <div className="grid gap-3 md:grid-cols-2">
           {drills.map((v) => (
             <div key={v.korean} className="rounded-xl bg-ink/60 p-4">
@@ -393,7 +397,7 @@ function SpeakingTab({ lesson, language, done, onDone }: { lesson: LessonData; l
 
       <Card className="space-y-2">
         <p className="text-xs uppercase tracking-wider text-slate-400">
-          Roleplay · {lessonRoleplay(lesson, language).scenario}
+          {t('Roleplay')} · {lessonRoleplay(lesson, language).scenario}
         </p>
         <p className="text-slate-200">{lessonRoleplay(lesson, language).prompt}</p>
       </Card>
@@ -407,14 +411,14 @@ function SpeakingTab({ lesson, language, done, onDone }: { lesson: LessonData; l
       <Card className="flex flex-col gap-4">
         <label className="flex items-start gap-2 text-sm text-slate-300">
           <input type="checkbox" className="mt-1" checked={practised} onChange={(e) => setPractised(e.target.checked)} />
-          I practised every drill and the challenge out loud. (Use this if speech recognition is not available.)
+          {t('I practised every drill and the challenge out loud. (Use this if speech recognition is not available.)')}
         </label>
         <div className="flex flex-col items-start gap-3 md:flex-row md:items-center md:justify-between">
           <p className="text-xs text-slate-500">
-            The speech check only compares text. It does not score your pronunciation.
+            {t('The speech check only compares text. It does not score your pronunciation.')}
           </p>
           <Button onClick={onDone} disabled={done || !(attempted || practised)}>
-            {done ? '✓ Speaking complete' : 'Mark speaking complete'}
+            {done ? t('✓ Speaking complete') : t('Mark speaking complete')}
           </Button>
         </div>
       </Card>
@@ -434,6 +438,7 @@ function TestTab({
   bestPercent: number | null;
   onSubmit: (score: number, total: number, wrong: string[]) => void;
 }) {
+  const { t } = useSettings();
   const questions: QuizQuestion[] = useMemo(() => buildQuiz(lesson), [lesson]);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [result, setResult] = useState<{ score: number; total: number; wrong: string[] } | null>(null);
@@ -456,12 +461,12 @@ function TestTab({
     <div className="space-y-5">
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="font-bold">Daily test</h2>
+          <h2 className="font-bold">{t('Daily test')}</h2>
           <p className="text-sm text-slate-400">
-            10 questions + 5 listening questions. Pass mark: {PASS_PERCENT}%. Speaking challenge is in the Speaking tab.
+            {t('10 questions + 5 listening questions. Pass mark: {pass}%. Speaking challenge is in the Speaking tab.', { pass: PASS_PERCENT })}
           </p>
         </div>
-        {bestPercent !== null && <Tag tone={bestPercent >= PASS_PERCENT ? 'success' : 'muted'}>Best: {bestPercent}%</Tag>}
+        {bestPercent !== null && <Tag tone={bestPercent >= PASS_PERCENT ? 'success' : 'muted'}>{t('Best: {n}%', { n: bestPercent })}</Tag>}
       </Card>
 
       {questions.map((q, i) => {
@@ -469,7 +474,7 @@ function TestTab({
         const isCorrect = result && chosen === q.answer;
         return (
           <Card key={q.id} className="space-y-3">
-            <p className="text-xs text-slate-500">Question {i + 1} · {q.kind === 'listening' ? 'Listening' : 'Multiple choice'}</p>
+            <p className="text-xs text-slate-500">{t('Question {n} · {kind}', { n: i + 1, kind: q.kind === 'listening' ? t('Listening') : t('Multiple choice') })}</p>
             <p className="font-semibold">{quizPrompt(q, language)}</p>
             {quizInstruction(q, language) && <p className="text-xs text-slate-400">{quizInstruction(q, language)}</p>}
             {q.kind === 'listening' && q.speak && <KoreanPlayer text={q.speak} compact />}
@@ -500,7 +505,7 @@ function TestTab({
             </div>
             {result && (
               <p className={`text-sm ${isCorrect ? 'text-jade' : 'text-amber-300'}`}>
-                {isCorrect ? 'Correct.' : `Answer: ${q.options[q.answer]}`}
+                {isCorrect ? t('Correct.') : t('Answer: {answer}', { answer: q.options[q.answer] })}
               </p>
             )}
           </Card>
@@ -509,7 +514,7 @@ function TestTab({
 
       {!result ? (
         <Button className="w-full py-3" onClick={submit} disabled={!answeredAll}>
-          {answeredAll ? 'Submit test' : `Answer all questions (${Object.keys(answers).length}/${questions.length})`}
+          {answeredAll ? t('Submit test') : t('Answer all questions ({done}/{total})', { done: Object.keys(answers).length, total: questions.length })}
         </Button>
       ) : (
         <Card className="space-y-3 text-center">
@@ -517,12 +522,12 @@ function TestTab({
             {Math.round((result.score / result.total) * 100)}%
           </p>
           <p className="text-slate-300">
-            {result.score} of {result.total} correct.{' '}
+            {t('{score} of {total} correct.', { score: result.score, total: result.total })}{' '}
             {result.score / result.total >= PASS_PERCENT / 100
-              ? 'Passed. Your score is saved.'
-              : 'Not passed yet. Wrong words go into your revision list.'}
+              ? t('Passed. Your score is saved.')
+              : t('Not passed yet. Wrong words go into your revision list.')}
           </p>
-          <Button variant="secondary" onClick={retry}>Try again</Button>
+          <Button variant="secondary" onClick={retry}>{t('Try again')}</Button>
         </Card>
       )}
     </div>
@@ -531,6 +536,7 @@ function TestTab({
 
 /* ---------- Homework and writing ---------- */
 function HomeworkTab({ lesson, language }: { lesson: LessonData; language: Language }) {
+  const { t } = useSettings();
   const homework = lessonHomework(lesson, language);
   const writing = lessonWriting(lesson, language);
   const items = [
@@ -545,7 +551,7 @@ function HomeworkTab({ lesson, language }: { lesson: LessonData; language: Langu
       <div className="grid gap-3 md:grid-cols-2">
         {items.map((h) => (
           <Card key={h.title}>
-            <h2 className="font-bold">{h.title}</h2>
+            <h2 className="font-bold">{t(h.title)}</h2>
             <p className="mt-2 text-sm text-slate-300">{h.text}</p>
           </Card>
         ))}
@@ -556,6 +562,7 @@ function HomeworkTab({ lesson, language }: { lesson: LessonData; language: Langu
 
 /** Korean typing practice. Spaces and punctuation are ignored when checking. Nothing is saved. */
 function WritingPractice({ exercise, language }: { exercise: WritingExercise; language: string }) {
+  const { t } = useSettings();
   const [text, setText] = useState('');
   const [status, setStatus] = useState<'idle' | 'right' | 'wrong'>('idle');
   const [showHint, setShowHint] = useState(false);
@@ -569,14 +576,14 @@ function WritingPractice({ exercise, language }: { exercise: WritingExercise; la
   return (
     <Card className="space-y-4">
       <div>
-        <h2 className="font-bold">Writing practice</h2>
+        <h2 className="font-bold">{t('Writing practice')}</h2>
         <p className="mt-1 text-slate-200">{language === 'bn' && exercise.promptBn ? exercise.promptBn : exercise.prompt}</p>
       </div>
       <label className="block text-sm">
-        <span className="sr-only">Your Korean answer</span>
+        <span className="sr-only">{t('Your Korean answer')}</span>
         <input
           className="korean w-full rounded-xl border border-white/10 bg-ink px-4 py-3 text-lg outline-none focus:border-accent"
-          placeholder="Type in Korean (Hangul)…"
+          placeholder={t('Type in Korean (Hangul)…')}
           value={text}
           onChange={(e) => {
             setText(e.target.value);
@@ -587,20 +594,20 @@ function WritingPractice({ exercise, language }: { exercise: WritingExercise; la
         />
       </label>
       <div className="flex flex-wrap gap-2">
-        <Button onClick={check} disabled={text.trim().length === 0}>Check answer</Button>
+        <Button onClick={check} disabled={text.trim().length === 0}>{t('Check answer')}</Button>
         {exercise.hint && (
           <Button variant="ghost" onClick={() => setShowHint((s) => !s)}>
-            <Lightbulb size={16} /> {showHint ? 'Hide hint' : 'Hint'}
+            <Lightbulb size={16} /> {showHint ? t('Hide hint') : t('Hint')}
           </Button>
         )}
       </div>
       {showHint && (language === 'bn' && exercise.hintBn ? exercise.hintBn : exercise.hint) && (
         <p className="text-sm text-slate-400">{language === 'bn' && exercise.hintBn ? exercise.hintBn : exercise.hint}</p>
       )}
-      {status === 'right' && <p className="text-sm text-jade">Correct. Well done.</p>}
+      {status === 'right' && <p className="text-sm text-jade">{t('Correct. Well done.')}</p>}
       {status === 'wrong' && (
         <p className="text-sm text-amber-300">
-          Not quite. Check the word order and the endings, then try again. Example answer: {exercise.answers[0]}
+          {t('Not quite. Check the word order and the endings, then try again. Example answer: {answer}', { answer: exercise.answers[0] })}
         </p>
       )}
     </Card>
