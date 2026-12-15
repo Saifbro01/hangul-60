@@ -10,20 +10,13 @@ import { MODULE8 } from './module8';
 
 // The 60-day course has 8 modules. Only lessons that are fully written are listed in LESSONS.
 // Day ranges follow the `module` field on each lesson, which is the source of truth.
-export const MODULES = [
-  { number: 1, title: 'Hangul Mastery', days: [1, 7] as const },
-  { number: 2, title: 'Essential Vocabulary', days: [8, 14] as const },
-  { number: 3, title: 'Grammar Foundation', days: [15, 21] as const },
-  { number: 4, title: 'Everyday Communication', days: [22, 28] as const },
-  { number: 5, title: 'Verbs and Tenses', days: [29, 35] as const },
-  { number: 6, title: 'Real Life in Korea', days: [36, 42] as const },
-  { number: 7, title: 'Listening and Speaking', days: [43, 49] as const },
-  { number: 8, title: 'TOPIK I Foundation and Graduation', days: [50, 60] as const },
-];
+// MODULES and PASS_PERCENT live in courseMeta so light pages (landing, progress
+// helpers) can use them without downloading every lesson body; re-exported here
+// for existing importers.
+import { MODULES, PASS_PERCENT } from '../courseMeta';
+export { MODULES, PASS_PERCENT };
 
 export const LESSONS: LessonData[] = [...MODULE1, ...MODULE2, ...MODULE3, ...MODULE4, ...MODULE5, ...MODULE6, ...MODULE7, ...MODULE8];
-
-export const PASS_PERCENT = 70;
 
 export function getLesson(day: number): LessonData | null {
   return LESSONS.find((l) => l.day === day) ?? null;

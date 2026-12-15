@@ -4,7 +4,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Button, Tag } from '../components/ui';
 import { ShareButtons } from '../components/ShareButtons';
-import { LESSONS, MODULES } from '../data/lessons';
+import { MODULES, hasWrittenLesson } from '../data/courseMeta';
 
 const METHOD = [
   {
@@ -260,7 +260,7 @@ export default function LandingPage() {
 
           <div className="mt-9 overflow-hidden rounded-3xl border border-[rgba(233,206,160,.12)]">
             {MODULES.map((m, i) => {
-              const live = LESSONS.some((l) => l.module === m.number);
+              const live = hasWrittenLesson(m.days[0]);
               return (
                 <div
                   key={m.number}

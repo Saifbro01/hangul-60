@@ -1,6 +1,6 @@
 import type { LessonProgress, ProgressState, QuizAttempt, ReviewCard, Vocab } from '../types';
 import { currentStreak, localDateKey } from '../lib/localDate';
-import { LESSONS, PASS_PERCENT } from '../data/lessons';
+import { PASS_PERCENT } from '../data/courseMeta';
 
 export const TOTAL_LESSONS = 60;
 
@@ -65,8 +65,10 @@ export function completedDays(state: ProgressState): number[] {
 /** The first published lesson that is not complete yet. */
 export function currentLessonDay(state: ProgressState): number {
   const done = new Set(completedDays(state));
-  const next = LESSONS.find((l) => !done.has(l.day));
-  return next ? next.day : LESSONS[LESSONS.length - 1].day;
+  for (let day = 1; day <= TOTAL_LESSONS; day++) {
+    if (!done.has(day)) return day;
+  }
+  return TOTAL_LESSONS;
 }
 
 export function loginStreak(state: ProgressState, today = localDateKey()): number {

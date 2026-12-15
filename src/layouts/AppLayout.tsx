@@ -1,4 +1,4 @@
-import { type CSSProperties, useEffect, useState } from 'react';
+import { type CSSProperties, Suspense, lazy, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Award,
@@ -24,7 +24,12 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { AdConsentBanner } from '../components/AdConsentBanner';
-import { CommandPalette } from '../components/CommandPalette';
+
+// The palette (and its lesson search index) loads only when first opened,
+// so it stays out of the initial bundle.
+const CommandPalette = lazy(() =>
+  import('../components/CommandPalette').then((m) => ({ default: m.CommandPalette })),
+);
 import { useToast } from '../components/ui';
 import { loginStreak } from '../utils/progressState';
 import { useAvatar } from '../hooks/useAvatar';
@@ -283,7 +288,11 @@ export default function AppLayout() {
         </div>
       </nav>
 
-      <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+      {searchOpen && (
+        <Suspense fallback={null}>
+          <CommandPalette open={searchOpen} onClose={() => setSearchOpen(false)} />
+        </Suspense>
+      )}
     </div>
   );
 }

@@ -11,6 +11,8 @@ test.beforeEach(async ({ page }) => {
 
 test('Ctrl+K opens quick search and Enter opens the top result', async ({ page }) => {
   await page.goto('/#/dashboard', { waitUntil: 'domcontentloaded' });
+  // Wait for the app shell to mount before sending the shortcut.
+  await expect(page.getByText('Today’s plan', { exact: true })).toBeVisible();
 
   await page.keyboard.press('Control+k');
   const dialog = page.getByRole('dialog', { name: 'Search lessons, words and pages' });
