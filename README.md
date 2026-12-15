@@ -1,122 +1,145 @@
-# HANGUL 60 — Zero to Korean Conversation
+# HANGUL 60 - Zero to Korean Conversation
 
 A 60-day Korean learning web app for absolute beginners (Bangla + English + Korean).
-Each lesson: Reading 20 min · Listening 20 min · Speaking 20 min, then a daily test.
+Production: https://hangul60.pages.dev
 
-Built with React, TypeScript, Vite, Tailwind CSS, Supabase (Auth + PostgreSQL + RLS) and GitHub Pages.
+Each lesson: reading, listening, speaking, then a daily test (pass at 70%+).
+All 60 lessons are written (8 modules), each with vocabulary, dialogue, examples,
+listening questions, a speaking challenge and homework - in English and Bangla.
 
-## Current status
+Built with React, TypeScript, Vite, Tailwind CSS and Supabase (Auth + PostgreSQL + RLS).
+
+## What's inside
 
 | Area | Status |
 |---|---|
-| Module 1 — Days 1–10 (Hangul Fundamentals) | ✅ Written: reading, listening, speaking, 10 MCQ + 5 listening test, homework |
-| Module 2 (Days 8–14) and Module 3 (Days 15–20) | ✅ Written. Days 8–10 kept as before; Days 11–20 new. Days 21 onward are "Coming soon". |
-| Days 21–60 | ⏳ Not written yet. Shown as "Coming soon". Nothing is faked. |
-| Sign up / log in / log out / verify email / forgot & reset password | ✅ Implemented (needs Supabase setup below) |
-| Google sign-in | ⛔ Not added. It needs an OAuth setup that is not in the free-only scope yet. |
-| Protected dashboard, profile editing | ✅ Implemented |
-| Lesson progress, quiz attempts, bookmarks, daily study time sync to Supabase | ✅ Implemented (local-first, synced when signed in) |
-| Cross-device progress load | ✅ On login, local and cloud progress are merged |
-| Export / import (validated) / reset with confirmation | ✅ Implemented |
-| Korean text-to-speech (speed, pause, resume, replay, voice choice) | ✅ Implemented, falls back with a message if no Korean voice |
-| Speech recognition check (text match only) | ✅ Implemented, with unsupported-browser fallback |
-| Spaced revision (missed words + bookmarks, flashcards) | ✅ Implemented |
-| Final examination and course completion certificate | ⛔ Not built yet |
-| Automated tests | ⛔ Not written yet |
+| 60 lessons, 8 modules (Hangul → TOPIK I foundations) | Written, English + Bangla text |
+| Daily test per lesson (10 MCQ + 5 listening), module checkpoints | Implemented |
+| Final exam (30 questions) + printable certificate | Implemented |
+| Today's plan, streaks, XP, badges/achievements | Implemented |
+| Smart revision (SM-2 style scheduling), mistake notebook, daily challenge | Implemented |
+| Practice labs: survival phrases, reading sprint/passages, typing trainer, listening (minimal pairs) | Implemented |
+| Saved words with practice sessions, CSV + Anki export (also mistake exports) | Implemented |
+| Quick search (Ctrl/Cmd+K) over lessons, vocabulary and pages | Implemented |
+| Profile weekly recap: 12-week heatmap, review forecast, last-7-days totals | Implemented |
+| Korean TTS (device voice → signed-in Edge Function → browser fallback), speed/voice settings | Implemented |
+| Speech-recognition speaking check with manual fallback | Implemented |
+| Themes (6 presets + custom colours), avatars, Bangla/English UI, reminders | Implemented |
+| PWA: installable, offline cache, update prompt | Implemented |
+| Sign up / log in / verify email / forgot & reset password | Implemented (needs Supabase setup below) |
+| Progress sync: local-first, merged with cloud on login, changed rows only | Implemented |
+| Export / import (validated) / reset with confirmation | Implemented |
+| Optional AdSense slots (off unless configured and consented) | Implemented |
 
-> **Honesty note:** This version has been written but **not compiled or run in the environment where it was built**
-> (package installation was blocked there). Run `npm install && npm run build` first and fix any errors that appear.
-> Then follow the test checklist at the bottom of this file.
+Known limits, honestly:
 
-## 1. Run it locally
+- Full auth-user deletion cannot be done from the browser (needs a service-role
+  key or a dedicated Edge Function). The in-app data wipe deletes every
+  student-owned row it is allowed to touch and clears the profile fields.
+- Some lab/lesson pages still show English UI strings in Bangla mode; lesson
+  content itself is fully in Bangla.
+- There are two lesson views by design/entry point: `/learn/:day` (guided
+  exercises) and `/lesson/:day` (full tabbed lesson).
+
+## Run it locally
 
 ```bash
-npm install
+npm ci
 cp .env.example .env.local     # then fill in your Supabase URL and anon key
 npm run dev
 ```
 
-Without Supabase keys the app still runs as a **guest**, and progress is saved in the browser.
+Without Supabase keys the app runs as a **guest** and progress is saved in the browser.
 
-## 2. Create the Supabase project (free tier)
+Checks:
 
-1. Go to <https://supabase.com>, create a project named `hangul-60`.
-2. **SQL Editor → New query**: paste the contents of `supabase/migrations/0001_init.sql` and press **Run**.
-3. Then paste `supabase/migrations/0002_seed_module1.sql` and press **Run**.
-4. Then paste `supabase/migrations/0003_curriculum_modules_11_20.sql` and press **Run** (adds Days 11–20 and the 8-module structure).
-5. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
-   Do **not** copy or use the `service_role` key anywhere in this project.
+```bash
+npm run typecheck   # tsc --noEmit
+npm test            # unit tests (Vitest)
+npm run test:e2e    # Playwright end-to-end (guest-mode dev server on :4173)
+npm run build       # typecheck + production build
+```
+
+61 unit tests and 19 Playwright tests cover progress/plan math, revision
+scheduling, search, listening drills, exports, i18n, contrast, accessibility
+and the main user flows. CI runs typecheck + build on pull requests; run the
+full suites locally before merging.
+
+## Supabase setup (free tier)
+
+1. Create a project at https://supabase.com.
+2. **SQL Editor**: run `supabase/migrations/0001_init.sql`, then `0002` … `0010` in order.
+   These create the tables with Row Level Security (students can only read/write
+   their own rows), seed the lesson catalogue rows that progress foreign keys
+   point at, and add the smart-revision tables.
+3. **Edge Functions**: deploy `supabase/functions/tts`
+   (`supabase functions deploy tts`). It serves Korean audio to signed-in
+   students and rate-limits per user. Optionally set the
+   `GOOGLE_TRANSLATE_API_KEY` secret for official Google Cloud TTS;
+   without it the function falls back to Google's public endpoint.
+4. **Project Settings → API**: copy the Project URL and the **anon public** key.
+   Never put the `service_role` key in this repo or in any frontend build.
 
 ### Authentication settings
 
-**Authentication → Providers → Email:** keep *Email* enabled. Keep *Confirm email* turned on so students verify their address.
+- **Providers → Email**: enabled, with email confirmation on.
+- **URL Configuration**: Site URL `https://hangul60.pages.dev/` and redirect
+  URLs for production (`https://hangul60.pages.dev/`) plus
+  `http://localhost:5173/` for local dev. They must match exactly, or
+  verification and password-reset links will fail.
 
-**Authentication → URL Configuration:**
+### Security note
 
-- **Site URL:** `https://<your-github-username>.github.io/hangul-60/`
-- **Redirect URLs** (add both):
-  - `https://<your-github-username>.github.io/hangul-60/`
-  - `http://localhost:5173/`
+Anything in a frontend build is public - including the Supabase URL and anon
+key. That is safe **only** because RLS restricts every student table to its
+owner (`auth.uid()` policies in the migrations) and the lesson catalogue is
+read-only for signed-in students.
 
-These must match exactly, or verification and password-reset links will fail.
+## Deploy
 
-## 3. Deploy to GitHub Pages
+Production (`hangul60.pages.dev`) is deployed by **Cloudflare Pages** from
+`main`. The GitHub Actions workflow `.github/workflows/deploy.yml` can also
+publish the same build to GitHub Pages; keep one of them as the canonical
+deploy and disable the other to avoid split-brain deploys.
 
-1. Create a GitHub repository named **`hangul-60`** and push this code to the `main` branch.
-2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
-3. **Settings → Secrets and variables → Actions → New repository secret:**
-   - `VITE_SUPABASE_URL` = your Project URL
-   - `VITE_SUPABASE_ANON_KEY` = your anon public key
-4. Push to `main` (or run the *Deploy HANGUL 60 to GitHub Pages* workflow manually).
-5. Open `https://<your-github-username>.github.io/hangul-60/`.
+Environment variables (build-time, public by design): `VITE_SUPABASE_URL`,
+`VITE_SUPABASE_ANON_KEY`. See `.env.example`.
 
-### Important security note
+## Changing lesson content
 
-Anything in a frontend build is **public**. Anyone who opens the site can read `VITE_SUPABASE_URL` and
-`VITE_SUPABASE_ANON_KEY`. That is expected and safe **only** because:
-
-- the anon key is designed to be public, and
-- every student table is protected by Row Level Security (see `0001_init.sql`), so a student can only read and write their own rows, and ordinary users cannot change course content.
-
-Never add a `service_role` key, a database password or any other privileged credential to this project, to `.env` files
-committed to git, or to GitHub secrets that are used in the build.
-
-## 4. Changing lesson content
-
-Module 1 lives in `src/data/lessons/module1.ts`. The daily test is generated from each lesson's vocabulary by
-`buildQuiz()` in `src/data/lessons/index.ts`. To add a module, write its lessons in the same shape (see `LessonData`
-in `src/types/index.ts`), add them to `LESSONS`, and add a matching `INSERT` in a new migration.
-
-## 5. Test checklist (run before you call a release done)
-
-- [ ] `npm run build` completes with no TypeScript errors.
-- [ ] Sign up → verification email arrives → link opens the app → log in works.
-- [ ] Forgot password → reset email → new password works.
-- [ ] Log in on a second browser: lesson progress from the first browser appears.
-- [ ] Complete Day 1: reading, listening, speaking and the test (≥ 70%) → lesson shows *complete*.
-- [ ] Bookmarks, export JSON, import the same file, reset progress (confirm dialog appears first).
-- [ ] Audio plays on desktop Chrome and on an Android phone. Pause, resume, replay and slow mode work.
-- [ ] Speech check works in Chrome. In an unsupported browser, the fallback message appears.
-- [ ] Layout is checked at 390 px, 768 px and desktop width. Bottom navigation shows on mobile.
-- [ ] Deep links such as `…/hangul-60/#/lesson/3` work after a refresh.
-- [ ] In the browser devtools network tab, confirm there is no `service_role` key anywhere.
-- [ ] Try to read another user's rows through the API (should return nothing).
+Course content lives in `src/data/lessons/module1.ts` … `module8.ts`
+(Bangla text in `src/data/lessonBn/`). Daily tests are generated from each
+lesson\'s vocabulary by `buildQuiz()` in `src/data/lessons/index.ts`.
+Module titles/ranges and the pass mark live in `src/data/courseMeta.ts`.
+New lessons must keep the `LessonData` shape in `src/types/index.ts` and have
+a matching catalogue row (see the seed migrations) so progress saves keep
+their foreign keys.
 
 ## Project structure
 
 ```
 src/
-  App.tsx                 routes (HashRouter for GitHub Pages)
-  main.tsx                providers
-  contexts/               AuthContext, ProgressContext (local-first + Supabase sync)
-  services/               koreanAudio (TTS), speechRecognition, progressService (Supabase)
-  hooks/                  useKoreanAudio
-  components/             ui primitives, audio controls, speaking panel
+  App.tsx                 routes (HashRouter; pages lazy-load except landing/auth)
+  main.tsx                providers + error boundary
+  contexts/               Auth, Progress (local-first + sync), Settings, Theme
+  services/               progress sync, Korean TTS, speech recognition, achievements
+  engine/                 curriculum, revision deck + SM-2 scheduling
+  hooks/                  useKoreanAudio, useAvatar
+  components/             ui primitives, audio controls, speaking panel, command palette
   layouts/                sidebar + mobile bottom navigation
-  pages/                  landing, auth, dashboard, lessons, lesson, revision, profile
+  pages/                  landing, auth, dashboard, lessons, labs, profile, certificate…
   data/lessons/           course content (kept separate from UI)
-  utils/                  progress rules, speech comparison
-  lib/                    Supabase client, local calendar dates
-supabase/migrations/      schema + RLS, Module 1 catalogue
-.github/workflows/        GitHub Pages deployment
+  data/courseMeta.ts      module list + pass mark (lightweight, eager)
+  utils/                  progress rules/merging, speech comparison
+  lib/                    Supabase client, i18n, search index, weekly insights, dates
+  styles/                 Tailwind v4 theme + custom CSS
+supabase/migrations/      schema + RLS + catalogue seeds (0001…0010)
+supabase/functions/tts/   Korean audio for signed-in students
+public/                   manifest, service worker, icons, screenshots, _headers
+docs/ARCHITECTURE.md      architecture notes + known gaps
 ```
+
+Manual checks worth doing per release: sign-up → verify → log in on a second
+browser (progress merges), complete Day 1 to completion, export/import/reset
+progress, audio on desktop Chrome + an Android phone, speech check in Chrome,
+and layout at 390px / 768px / desktop with no horizontal scroll.
