@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -40,7 +40,7 @@ export default function LessonEnginePage() {
   const { day } = useParams();
   const dayNum = Number(day);
   const lesson = getEngineLesson(dayNum);
-  const { state, setFlag, recordQuiz, recordSkills } = useProgress();
+  const { state, setFlag, recordQuiz, recordSkills, addStudyMinute } = useProgress();
   const { show } = useToast();
   const { settings, t } = useSettings();
   const language = settings.language;
@@ -49,6 +49,19 @@ export default function LessonEnginePage() {
   const [sessionKey, setSessionKey] = useState(0);
 
   const exercises = useMemo(() => (lesson ? buildLessonExercises(lesson) : []), [lesson]);
+
+  // Track study time like the tabbed lesson does: one minute per visible
+  // minute. Without this the guided flow recorded no minutes at all, so the
+  // study streak and weekly chart stayed at zero.
+  const addRef = useRef(addStudyMinute);
+  addRef.current = addStudyMinute;
+  useEffect(() => {
+    if (!lesson) return;
+    const id = window.setInterval(() => {
+      if (document.visibilityState === 'visible') addRef.current();
+    }, 60_000);
+    return () => window.clearInterval(id);
+  }, [lesson]);
 
   if (!lesson) {
     return (

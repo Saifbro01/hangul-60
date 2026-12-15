@@ -33,20 +33,20 @@ export default function CertificatePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
+      <div className="flex justify-end print:hidden">
         <Button onClick={() => window.print()}>{t('Print or save as PDF')}</Button>
       </div>
 
       {/* Light card on purpose: it reads the same on screen and when printed. */}
-      <div className="mx-auto max-w-3xl rounded-3xl border-[6px] border-double border-amber-500 bg-white p-10 text-center text-slate-900 shadow-xl">
-        <p className="text-xs font-bold uppercase tracking-[0.35em] text-slate-500">HANGUL 60</p>
+      <div className="mx-auto max-w-3xl rounded-3xl border-[6px] border-double border-[#b45309] bg-white p-10 text-center text-[#1c1917] shadow-xl print:shadow-none">
+        <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#57534e]">HANGUL 60</p>
         <h1 className="mt-4 text-3xl font-extrabold">{t('Certificate of Completion')}</h1>
-        <p className="mt-8 text-slate-600">{t('This certifies that')}</p>
+        <p className="mt-8 text-[#44403c]">{t('This certifies that')}</p>
         <p className="mt-2 text-3xl font-bold">{name}</p>
-        <p className="mx-auto mt-6 max-w-xl text-slate-700">
+        <p className="mx-auto mt-6 max-w-xl text-[#292524]">
           {t('has completed the 60-day Korean course: Hangul, vocabulary, grammar, listening, speaking and TOPIK I foundations, and passed the final exam with {score}%.', { score })}
         </p>
-        <p className="mt-10 text-sm text-slate-500">{date}</p>
+        <p className="mt-10 text-sm text-[#57534e]">{date}</p>
       </div>
     </div>
   );

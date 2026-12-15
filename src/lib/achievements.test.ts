@@ -85,4 +85,39 @@ describe('achievements', () => {
     ];
     expect(unlockedAchievementIds(state)).toContain('final-pass');
   });
+
+  it('module-1 needs the 7 lessons of Module 1, not any 7 lessons', () => {
+    const item = achievementsFor(withCompletedLessons(7)).find((entry) => entry.id === 'module-1');
+    expect(item?.target).toBe(7);
+    expect(item?.description).toContain('7 lessons');
+    expect(item?.unlocked).toBe(true);
+
+    const laterOnly = emptyState();
+    for (let day = 8; day <= 14; day++) {
+      laterOnly.lessons[String(day)] = {
+        reading: true, listening: true, speaking: true,
+        quizBest: 100, completed: true, completedAt: '2026-01-01T10:00:00.000Z',
+      };
+    }
+    const later = achievementsFor(laterOnly).find((entry) => entry.id === 'module-1');
+    expect(later?.current).toBe(0);
+    expect(later?.unlocked).toBe(false);
+  });
+
+  it('streak achievements stay unlocked after the streak ends', () => {
+    const state = emptyState();
+    for (let i = 1; i <= 7; i++) {
+      state.daily[`2026-01-0${i}`] = { minutes: 30, xp: 50 };
+    }
+    const ids = unlockedAchievementIds(state);
+    expect(ids).toContain('streak-3');
+    expect(ids).toContain('streak-7');
+    expect(ids).not.toContain('streak-30');
+  });
+
+  it('one-hour milestone cannot stay locked after completed lessons', () => {
+    // No recorded minutes at all, but 3 completed lessons imply study time.
+    const item = achievementsFor(withCompletedLessons(3)).find((entry) => entry.id === 'minutes-60');
+    expect(item?.unlocked).toBe(true);
+  });
 });

@@ -17,7 +17,7 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Card, ProgressBar } from '../components/ui';
 import { achievementsFor, type AchievementIcon, type AchievementTier } from '../lib/achievements';
-import { loginStreak, TOTAL_LESSONS, completedDays, totalXp } from '../utils/progressState';
+import { studyStreak, TOTAL_LESSONS, completedDays, totalXp } from '../utils/progressState';
 import { fetchAchievementDates, syncAchievements } from '../services/achievementsService';
 
 const ICONS: Record<AchievementIcon, typeof Star> = {
@@ -55,7 +55,7 @@ const TIER_STYLES: Record<AchievementTier, { ring: string; glow: string; icon: s
 export default function AchievementsPage() {
   const { user, configured } = useAuth();
   const { state } = useProgress();
-  const { t } = useSettings();
+  const { t, settings } = useSettings();
   const [dates, setDates] = useState<Record<string, string>>({});
   const [syncNote, setSyncNote] = useState<'idle' | 'saved' | 'error'>('idle');
 
@@ -92,8 +92,14 @@ export default function AchievementsPage() {
     }
     let cancelled = false;
     syncAchievements(userId, unlockedIds)
-      .then(() => {
-        if (!cancelled) setSyncNote('saved');
+      .then(() => fetchAchievementDates(userId))
+      .then((stored) => {
+        // Refresh dates after syncing so long-earned achievements show their
+        // real unlock date instead of "just now".
+        if (!cancelled) {
+          setDates(stored);
+          setSyncNote('saved');
+        }
       })
       .catch(() => {
         if (!cancelled) setSyncNote('error');
@@ -106,7 +112,7 @@ export default function AchievementsPage() {
   }, [signedIn, user?.id, idsKey]);
 
   const done = completedDays(state).length;
-  const streak = loginStreak(state);
+  const streak = studyStreak(state);
   const sorted = [...items].sort((a, b) => Number(b.unlocked) - Number(a.unlocked));
 
   return (
@@ -185,8 +191,8 @@ export default function AchievementsPage() {
                     <p className="mt-2 text-[10px] uppercase tracking-[.16em] text-slate-600">
                       {item.unlocked
                         ? dates[item.id]
-                          ? new Date(dates[item.id]).toLocaleDateString()
-                          : t('Unlocked just now')
+                          ? new Date(dates[item.id]).toLocaleDateString(settings.language === 'bn' ? 'bn-BD' : 'en-GB')
+                          : t('Unlocked')
                         : tier.label}
                     </p>
                   </div>

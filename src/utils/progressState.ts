@@ -46,6 +46,75 @@ export function totalXp(state: ProgressState): number {
   return Object.values(state.daily).reduce((sum, d) => sum + d.xp, 0);
 }
 
+/** XP awards, shared by the progress context (awarding) and reconciliation (backfill). */
+export const XP_VALUES = {
+  reading: 10,
+  listening: 10,
+  speaking: 10,
+  lesson: 20,
+  quizPerCorrect: 2,
+  login: 2,
+} as const;
+
+/**
+ * The XP this progress must have earned at minimum: every finished
+ * reading/listening/speaking step, every completed lesson, and the best
+ * daily-test (and final-exam) score per day. Repeat attempts, reviews,
+ * challenges and login bonuses only ever add more, so this is a safe floor.
+ *
+ * Older progress can sit below the floor — lessons finished before daily XP
+ * tracking existed, or daily rows that never synced — which is how a learner
+ * with 60/60 lessons could show only a handful of XP.
+ */
+export function earnedXpFloor(state: ProgressState): number {
+  let floor = 0;
+  for (const lp of Object.values(state.lessons)) {
+    if (lp.reading) floor += XP_VALUES.reading;
+    if (lp.listening) floor += XP_VALUES.listening;
+    if (lp.speaking) floor += XP_VALUES.speaking;
+    if (lp.completed) floor += XP_VALUES.lesson;
+  }
+  const bestQuizByDay = new Map<number, number>();
+  let bestFinal = 0;
+  for (const attempt of state.attempts) {
+    if (attempt.id.startsWith('final-')) {
+      bestFinal = Math.max(bestFinal, attempt.score);
+    } else {
+      bestQuizByDay.set(attempt.day, Math.max(bestQuizByDay.get(attempt.day) ?? 0, attempt.score));
+    }
+  }
+  for (const score of bestQuizByDay.values()) floor += score * XP_VALUES.quizPerCorrect;
+  floor += bestFinal * XP_VALUES.quizPerCorrect;
+  return floor;
+}
+
+/**
+ * Backfills XP that completed progress must have earned but the daily ledger
+ * is missing. The shortfall is credited to the earliest day the learner is
+ * known to have studied (first lesson completion, else first login, else
+ * today) so today's XP and the weekly chart are not inflated. Additive and
+ * idempotent: once the ledger reaches the floor this returns the state
+ * unchanged, and no progress is ever removed.
+ */
+export function reconcileXp(state: ProgressState, today = localDateKey()): ProgressState {
+  const shortfall = earnedXpFloor(state) - totalXp(state);
+  if (shortfall <= 0) return state;
+
+  const completionDays = Object.values(state.lessons)
+    .map((lp) => lp.completedAt?.slice(0, 10))
+    .filter((day): day is string => typeof day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(day))
+    .sort();
+  const creditDay = completionDays[0] ?? [...(state.loginDays ?? [])].sort()[0] ?? today;
+  const existing = state.daily[creditDay] ?? { minutes: 0, xp: 0 };
+  return {
+    ...state,
+    daily: {
+      ...state.daily,
+      [creditDay]: { minutes: existing.minutes, xp: existing.xp + shortfall },
+    },
+  };
+}
+
 /** Counts how often each Korean word was answered wrongly. Drives spaced revision. */
 export function incorrectCounts(state: ProgressState): Record<string, number> {
   const counts: Record<string, number> = {};
@@ -71,32 +140,41 @@ export function currentLessonDay(state: ProgressState): number {
   return TOTAL_LESSONS;
 }
 
-export function loginStreak(state: ProgressState, today = localDateKey()): number {
-  return currentStreak(new Set(state.loginDays ?? []), today);
-}
-
+/**
+ * Days the learner actually studied. Minutes only tick while a lesson page is
+ * open, so a day also counts when XP beyond the login bonus was earned
+ * (lesson steps, tests, reviews, challenges). Counting minutes alone made
+ * the study streak read 0 for learners who studied in the guided flow.
+ */
 export function activeDaySet(state: ProgressState): Set<string> {
-  return new Set(Object.entries(state.daily).filter(([, d]) => d.minutes > 0).map(([k]) => k));
+  return new Set(
+    Object.entries(state.daily)
+      .filter(([, d]) => d.minutes > 0 || d.xp > XP_VALUES.login)
+      .map(([k]) => k),
+  );
 }
 
-export function weeklyMinutes(state: ProgressState, today = localDateKey()): { label: string; minutes: number }[] {
+/** Current study streak — the one streak number shown across the app. */
+export function studyStreak(state: ProgressState, today = localDateKey()): number {
+  return currentStreak(activeDaySet(state), today);
+}
+
+export function weeklyMinutes(
+  state: ProgressState,
+  today = localDateKey(),
+  locale = 'en-GB',
+): { label: string; minutes: number }[] {
   const out: { label: string; minutes: number }[] = [];
   const [y, m, d] = today.split('-').map(Number);
   for (let i = 6; i >= 0; i--) {
     const date = new Date(y, m - 1, d - i);
     const key = localDateKey(date);
     out.push({
-      label: date.toLocaleDateString('en-US', { weekday: 'short' }),
+      label: date.toLocaleDateString(locale, { weekday: 'short' }),
       minutes: state.daily[key]?.minutes ?? 0,
     });
   }
   return out;
-}
-
-export interface Badge {
-  id: string;
-  title: string;
-  unlocked: boolean;
 }
 
 /** True when all 60 lessons are complete (reading, listening, speaking and the daily test). */
@@ -112,22 +190,6 @@ export function finalAttempts(state: ProgressState): QuizAttempt[] {
 /** The most recent final exam attempt that reached the pass mark, or null. */
 export function passedFinal(state: ProgressState): QuizAttempt | null {
   return finalAttempts(state).find((a) => a.total > 0 && (a.score / a.total) * 100 >= PASS_PERCENT) ?? null;
-}
-
-export function badgesFor(state: ProgressState): Badge[] {
-  const done = completedDays(state);
-  const streak = currentStreak(activeDaySet(state));
-  const perfect = state.attempts.some((a) => a.score === a.total && a.total > 0);
-  return [
-    { id: 'first', title: 'First lesson', unlocked: done.length >= 1 },
-    { id: 'module1', title: 'Module 1 complete', unlocked: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].every((d) => done.includes(d)) },
-    { id: 'streak3', title: '3-day streak', unlocked: streak >= 3 },
-    { id: 'streak7', title: '7-day streak', unlocked: streak >= 7 },
-    { id: 'perfect', title: 'Perfect daily test', unlocked: perfect },
-    { id: 'bookmarks5', title: '5 saved words', unlocked: state.bookmarks.length >= 5 },
-    { id: 'course', title: 'Course complete (60 days)', unlocked: courseComplete(state) },
-    { id: 'final', title: 'Final exam passed', unlocked: passedFinal(state) !== null },
-  ];
 }
 
 /** Merges local and remote state. Keeps the most progress from either side. */

@@ -368,3 +368,9 @@ textarea:-webkit-autofill {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Printing (certificate): light page, no app chrome. */
+@media print {
+  body { background: #fff !important; color: #1c1917 !important; }
+  aside, nav, .aurora-bg, .rule-grid, .grain::before, .grain::after { display: none !important; }
+}

@@ -9,7 +9,8 @@ import { AdSlot } from '../components/AdSlot';
 import { WeekRecap } from '../components/WeekRecap';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
-import { TOTAL_LESSONS, badgesFor, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
+import { TOTAL_LESSONS, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
+import { achievementsFor } from '../lib/achievements';
 import { deleteRemoteProgress } from '../services/progressService';
 
 export default function ProfilePage() {
@@ -21,7 +22,7 @@ export default function ProfilePage() {
 
   const done = completedDays(state).length;
   const xp = totalXp(state);
-  const badges = badgesFor(state);
+  const badges = achievementsFor(state);
   const unlocked = badges.filter((b) => b.unlocked).length;
   const percent = Math.round((done / TOTAL_LESSONS) * 100);
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
@@ -176,7 +177,7 @@ export default function ProfilePage() {
                 }`}
               >
                 <CheckCircle2 size={16} className={b.unlocked ? 'text-accent' : 'text-slate-600'} />
-                {b.title}
+                {t(b.title)}
                 <span className="ml-auto text-xs">{b.unlocked ? t('Unlocked') : t('Locked')}</span>
               </li>
             ))}

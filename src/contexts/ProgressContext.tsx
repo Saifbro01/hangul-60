@@ -5,7 +5,7 @@ import { useToast } from '../components/ui';
 import { supabase } from '../lib/supabase';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
-import { emptyState, lessonOf, mergeStates, withCompletion } from '../utils/progressState';
+import { XP_VALUES, emptyState, lessonOf, mergeStates, reconcileXp, withCompletion } from '../utils/progressState';
 import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
 
@@ -31,7 +31,7 @@ interface ProgressValue {
 
 const ProgressContext = createContext<ProgressValue | null>(null);
 
-const XP = { reading: 10, listening: 10, speaking: 10, quizPerCorrect: 2, lesson: 20 };
+const XP = XP_VALUES;
 
 function storageKey(scope: string): string {
   return `hangul60:progress:${scope}`;
@@ -40,7 +40,8 @@ function storageKey(scope: string): string {
 function loadLocal(scope: string): ProgressState {
   try {
     const raw = localStorage.getItem(storageKey(scope));
-    return raw ? { ...emptyState(), ...(JSON.parse(raw) as ProgressState) } : emptyState();
+    // Reconcile on load so XP earned by older progress is backfilled once.
+    return raw ? reconcileXp({ ...emptyState(), ...(JSON.parse(raw) as ProgressState) }) : emptyState();
   } catch {
     return emptyState();
   }
@@ -92,7 +93,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setState((prev) => {
       const days = prev.loginDays ?? [];
       if (days.includes(today)) return prev;
-      const next = bumpDaily({ ...prev, loginDays: [...days, today].sort() }, { xp: 2 });
+      const next = bumpDaily({ ...prev, loginDays: [...days, today].sort() }, { xp: XP.login });
       saveLocal(scopeRef.current, next);
       const streak = currentStreak(new Set(next.loginDays), today);
       if (loginToastShown.current !== token) {
@@ -130,7 +131,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         // Progress studied as a guest (before signing in) is carried into the account.
         const guest = loadLocal('guest');
-        const merged = mergeStates(mergeStates(local, guest), remote);
+        const merged = reconcileXp(mergeStates(mergeStates(local, guest), remote));
         setState(merged);
         saveLocal(scope, merged);
         await pushChanges(user.id, remote, merged);
@@ -322,7 +323,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     },
 
     replaceState(next) {
-      update(() => next);
+      update(() => reconcileXp(next));
     },
 
     resetState() {

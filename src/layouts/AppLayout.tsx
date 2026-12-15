@@ -8,12 +8,15 @@ import {
   BookmarkCheck,
   Compass,
   Flame,
+  GraduationCap,
+  Headphones,
   Home,
   Keyboard,
   LogOut,
   RefreshCw,
   Route,
   Search,
+  Settings as SettingsIcon,
   Target,
   User,
   Wifi,
@@ -31,7 +34,7 @@ const CommandPalette = lazy(() =>
   import('../components/CommandPalette').then((m) => ({ default: m.CommandPalette })),
 );
 import { useToast } from '../components/ui';
-import { loginStreak } from '../utils/progressState';
+import { studyStreak } from '../utils/progressState';
 import { useAvatar } from '../hooks/useAvatar';
 import '../styles/mobile-nav.css';
 
@@ -45,12 +48,15 @@ const NAV_GROUPS = [
     items: [
       { to: '/path', label: 'Learning path', icon: Route },
       { to: '/lessons', label: 'All lessons', icon: BookOpen },
+      { to: '/final', label: 'Final exam', icon: GraduationCap },
     ],
   },
   {
     label: 'Practice',
     items: [
+      { to: '/practice', label: 'Practice Lab', icon: Target },
       { to: '/reading', label: 'Reading lab', icon: BookOpenCheck },
+      { to: '/listening', label: 'Listening lab', icon: Headphones },
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
@@ -62,6 +68,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/profile', label: 'Profile', icon: User },
       { to: '/achievements', label: 'Achievements', icon: Award },
+      { to: '/settings', label: 'Settings', icon: SettingsIcon },
     ],
   },
 ];
@@ -119,11 +126,16 @@ export default function AppLayout() {
   const { user, configured, signOut, fullName } = useAuth();
   const { state } = useProgress();
   const { t } = useSettings();
-  const streak = loginStreak(state);
+  const streak = studyStreak(state);
   const navigate = useNavigate();
   const location = useLocation();
   const { show } = useToast();
   const [searchOpen, setSearchOpen] = useState(false);
+  // Ctrl+K works everywhere; only show ⌘ on Apple platforms.
+  const searchShortcut =
+    typeof navigator !== 'undefined' && /Mac|iPhone|iPad|iPod/.test(navigator.platform || navigator.userAgent)
+      ? '⌘K'
+      : 'Ctrl K';
 
   // Ctrl/Cmd + K opens quick search from anywhere in the app.
   useEffect(() => {
@@ -175,7 +187,7 @@ export default function AppLayout() {
         >
           <Search size={15} className="shrink-0 text-accent" aria-hidden="true" />
           <span className="flex-1">{t('Search')}</span>
-          <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#7c766a]">⌘K</kbd>
+          <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#7c766a]">{searchShortcut}</kbd>
         </button>
 
         <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label={t('Main')}>
@@ -217,7 +229,7 @@ export default function AppLayout() {
         <div className="space-y-3">
           <NavLink
             to="/dashboard"
-            aria-label={`${streak} day login streak. Open dashboard`}
+            aria-label={`${streak} day study streak. Open dashboard`}
             className="block rounded-2xl border border-[rgba(233,206,160,.14)] bg-[radial-gradient(circle_at_85%_0%,rgba(217,184,120,.13),transparent_60%)] p-4 transition hover:border-[rgba(233,206,160,.3)]"
           >
             <p className="eyebrow text-[9px] text-[#a89a7c]">{t('Current streak')}</p>
@@ -249,7 +261,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <main id="main-content" tabIndex={-1} className="relative z-10 pb-[calc(env(safe-area-inset-bottom)+7.5rem)] md:ml-[272px] md:pb-12">
+      <main id="main-content" tabIndex={-1} className="relative z-10 pb-[calc(env(safe-area-inset-bottom)+7.5rem)] print:ml-0 print:pb-0 md:ml-[272px] md:pb-12">
         <div className="mx-auto max-w-6xl px-4 py-5 md:px-10 md:py-11">
           <div className="mb-5 flex items-center justify-between md:hidden">
             <Brand compact />

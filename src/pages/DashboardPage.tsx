@@ -20,19 +20,18 @@ import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
 import { SURVIVAL_SCENARIOS } from '../data/survival';
-import { currentStreak, localDateKey, recentLocalDateKeys } from '../lib/localDate';
+import { localDateKey } from '../lib/localDate';
 import {
-  activeDaySet,
-  badgesFor,
   completedDays,
   currentLessonDay,
   incorrectCounts,
   totalXp,
-  loginStreak,
+  studyStreak,
   TOTAL_LESSONS,
   weeklyMinutes,
 } from '../utils/progressState';
-import { mistakeCount, weakSkills } from '../engine/revision';
+import { achievementsFor } from '../lib/achievements';
+import { dueCards, mistakeCount, weakSkills } from '../engine/revision';
 
 export default function DashboardPage() {
   const { fullName, user, loading } = useAuth();
@@ -51,12 +50,13 @@ export default function DashboardPage() {
 
   const done = completedDays(state);
   const doneCount = done.length;
-  const streak = currentStreak(activeDaySet(state));
-  const loginCount = loginStreak(state);
+  const streak = studyStreak(state);
   const todayKey = localDateKey();
-  const week = weeklyMinutes(state);
+  const week = weeklyMinutes(state, todayKey, settings.language === 'bn' ? 'bn-BD' : 'en-GB');
   const maxMinutes = Math.max(60, ...week.map((w) => w.minutes));
-  const badges = badgesFor(state);
+  // One badge system everywhere: the achievements list.
+  const badges = achievementsFor(state);
+  const revisionDue = dueCards(state, todayKey).length;
   const currentDay = currentLessonDay(state);
   const recent = state.attempts.slice(0, 4);
   const weak = Object.entries(incorrectCounts(state))
@@ -102,7 +102,7 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center gap-2">
           <Tag tone="accent">{t('Day {day} of {total}', { day: currentDay, total: TOTAL_LESSONS })}</Tag>
           <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-300/20 bg-orange-400/[.08] px-3 py-1 text-[10px] font-bold uppercase tracking-[.14em] text-orange-200">
-            <Flame size={12} /> {loginCount} {t('day streak')}
+            <Flame size={12} /> {streak} {t('day streak')}
           </span>
         </div>
       </header>
@@ -149,7 +149,7 @@ export default function DashboardPage() {
           <Card hover className="h-full overflow-hidden">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
-                <p className="eyebrow text-orange-200/80">Seoul · Busan · Everyday life</p>
+                <p className="eyebrow text-orange-200/80">{t('Seoul · Busan · Everyday life')}</p>
                 <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Survival Korean')}</h2>
                 <p className="mt-1 text-sm text-[#a9a295]">{t('80 useful phrases for real life.')}</p>
               </div>
@@ -159,7 +159,7 @@ export default function DashboardPage() {
             </div>
 
             <div className="mt-4 rounded-2xl border border-orange-300/15 bg-orange-400/[.05] p-4">
-              <p className="text-[9px] font-bold uppercase tracking-[.22em] text-orange-200/80">Today&apos;s phrase</p>
+              <p className="text-[9px] font-bold uppercase tracking-[.22em] text-orange-200/80">{t("Today's phrase")}</p>
               <p className="korean-display mt-1.5 text-xl font-semibold text-ivory">{todaySurvivalPhrase.korean}</p>
               <p className="mt-1 text-sm text-[#ddd6c8]">{todaySurvivalPhrase.bangla}</p>
               <p className="mt-0.5 text-xs text-[#8f897d]">{todaySurvivalPhrase.english}</p>
@@ -170,9 +170,9 @@ export default function DashboardPage() {
         <Card className="h-full overflow-hidden">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="eyebrow text-jade/80">Read · Type · Improve</p>
+              <p className="eyebrow text-jade/80">{t('Read · Type · Improve')}</p>
               <h2 className="mt-2 text-2xl font-semibold text-ivory">{t('Practice Lab')}</h2>
-              <p className="mt-1 text-sm text-[#a9a295]">{t('Two focused labs for reading and typing.')}</p>
+              <p className="mt-1 text-sm text-[#a9a295]">{t('Focused labs for reading, typing and listening.')}</p>
             </div>
           </div>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -226,7 +226,7 @@ export default function DashboardPage() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="flex items-baseline justify-between gap-2">
-                    <span className="min-w-0 truncate text-sm font-semibold text-[#e9e2d5]">{m.title}</span>
+                    <span className="min-w-0 truncate text-sm font-semibold text-[#e9e2d5]">{t(m.title)}</span>
                     <span className="shrink-0 text-[10px] tabular-nums text-[#8f897d]">
                       {doneInModule}/{total}
                     </span>
@@ -274,7 +274,14 @@ export default function DashboardPage() {
         <Card>
           <p className="eyebrow">{t('Revision')}</p>
           <h2 className="mt-1.5 text-lg font-semibold text-ivory">{t('Words to revisit')}</h2>
-          {weak.length === 0 ? (
+          {weak.length === 0 && revisionDue > 0 ? (
+            <p className="mt-3 text-sm leading-relaxed text-[#a9a295]">
+              {t('Smart revision cards are due today.')}{' '}
+              <span className="font-semibold text-ivory">
+                {revisionDue} {t('due')}
+              </span>
+            </p>
+          ) : weak.length === 0 ? (
             <div className="mt-3">
               <EmptyState title={t('Nothing to revise yet')} text={t('Words you miss in daily tests will appear here.')} />
             </div>
@@ -284,7 +291,7 @@ export default function DashboardPage() {
                 <li key={word} className="flex items-center justify-between gap-3 rounded-lg border border-white/[.05] bg-white/[.025] px-3 py-1.5">
                   <span className="korean text-[15px] text-[#e9e2d5]">{word}</span>
                   <span className="truncate text-[10px] text-[#8f897d]">
-                    {findVocab(word)?.english ?? ''} · missed {count}×
+                    {findVocab(word)?.english ?? ''} · {t('missed {count}×', { count })}
                   </span>
                 </li>
               ))}
@@ -306,7 +313,7 @@ export default function DashboardPage() {
             <ul className="mt-3 divide-y divide-white/[.05]">
               {recent.map((a) => (
                 <li key={a.id} className="flex items-center justify-between py-2 text-sm">
-                  <span className="text-[#c9c2b4]">Day {a.day}</span>
+                  <span className="text-[#c9c2b4]">{t('Day {day}', { day: a.day })}</span>
                   <span className={`font-semibold tabular-nums ${a.score / a.total >= 0.7 ? 'text-jade' : 'text-amber-300'}`}>
                     {a.score} / {a.total}
                   </span>

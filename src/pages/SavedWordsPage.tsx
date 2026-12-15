@@ -148,9 +148,11 @@ export default function SavedWordsPage() {
       </Card>
 
       <div className="flex flex-wrap gap-4 text-sm">
-        <Link to="/saved-practice" className="font-semibold text-accent hover:underline">
-          Practice saved words
-        </Link>
+        {state.bookmarks.length > 0 && (
+          <Link to="/saved-practice" className="font-semibold text-accent hover:underline">
+            {t('Practice saved words')}
+          </Link>
+        )}
         <Link to="/revision" className="text-slate-400 hover:text-white">
           {t('Smart revision')}
         </Link>

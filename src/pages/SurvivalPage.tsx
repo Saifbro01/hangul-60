@@ -3,6 +3,7 @@ import { Check, CheckCircle2, Clock3, Play, Search, Shuffle, Volume2 } from 'luc
 import { Button, Card, EmptyState, Tag, useToast } from '../components/ui';
 import { useKoreanAudio } from '../hooks/useKoreanAudio';
 import { useSettings } from '../contexts/SettingsContext';
+import { useAuth } from '../contexts/AuthContext';
 import { BUSAN_EXPRESSIONS, SURVIVAL_SCENARIOS, type SurvivalPhrase, type SurvivalScenario } from '../data/survival';
 
 const STORAGE_KEY = 'hangul60:survival:completed';
@@ -49,6 +50,25 @@ export default function SurvivalPage() {
   const { speak, mode, setMode, error } = useKoreanAudio();
   const { show } = useToast();
   const { t } = useSettings();
+  const { fullName } = useAuth();
+  const firstName = fullName.trim().split(/\s+/)[0] ?? '';
+
+  // The introduction phrases use the example name "Saif"; show the learner's
+  // own first name in the translations. The Korean keeps the example name
+  // (its note explains the swap) because transliterating any name into
+  // Hangul automatically would often be wrong.
+  const personalize = <T extends SurvivalPhrase>(phrase: T): T => {
+    if (!firstName || firstName === 'Saif') return phrase;
+    return {
+      ...phrase,
+      english: phrase.english.replace(/\bSaif\b/g, firstName),
+      bangla: phrase.bangla.replace(/সাইফ/g, firstName),
+      note: phrase.note?.replace(
+        'Replace 사이프 with your own name.',
+        `Say your own name (${firstName}) in place of 사이프.`,
+      ),
+    };
+  };
 
   const selected = SURVIVAL_SCENARIOS.find((scenario) => scenario.id === selectedId) ?? SURVIVAL_SCENARIOS[0];
   const filtered = useMemo(() => {
@@ -148,7 +168,7 @@ export default function SurvivalPage() {
             <div><Tag>{t('60-second practice')}</Tag><p className="mt-2 text-xs text-slate-400">{t('Read it aloud, listen, then repeat from memory.')}</p></div>
             <div className="flex items-center gap-2 text-sm font-bold tabular-nums text-accent"><Clock3 size={16} /> {secondsLeft}s</div>
           </div>
-          <PhraseCard phrase={randomPhrase} onSpeak={() => speak(randomPhrase.korean)} onSlow={() => playSlow(randomPhrase.korean)} />
+          <PhraseCard phrase={personalize(randomPhrase)} onSpeak={() => speak(randomPhrase.korean)} onSlow={() => playSlow(randomPhrase.korean)} />
           <Button className="mt-3" variant="ghost" onClick={chooseRandom}>{t('Another random phrase')} <Shuffle size={15} /></Button>
         </Card>
       )}
@@ -165,7 +185,7 @@ export default function SurvivalPage() {
             {filtered.length ? filtered.map((phrase) => (
               <div key={phrase.scenarioId + phrase.korean}>
                 <p className="mb-1 text-xs text-accent">{phrase.scenarioTitle}</p>
-                <PhraseCard phrase={phrase} onSpeak={() => speak(phrase.korean)} onSlow={() => playSlow(phrase.korean)} />
+                <PhraseCard phrase={personalize(phrase)} onSpeak={() => speak(phrase.korean)} onSlow={() => playSlow(phrase.korean)} />
               </div>
             )) : <EmptyState title="কোনো বাক্য পাওয়া যায়নি" text="অন্য Korean শব্দ, বাংলা অর্থ বা English শব্দ দিয়ে খুঁজুন।" />}
           </div>
@@ -184,7 +204,7 @@ export default function SurvivalPage() {
               <Card className="space-y-3">
                 <div className="flex items-center justify-between"><h3 className="font-bold">{t('Essential phrases')}</h3><Tag>{t('{n} phrases', { n: selected.phrases.length })}</Tag></div>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  {selected.phrases.map((phrase) => <PhraseCard key={phrase.korean} phrase={phrase} onSpeak={() => speak(phrase.korean)} onSlow={() => playSlow(phrase.korean)} />)}
+                  {selected.phrases.map((phrase) => <PhraseCard key={phrase.korean} phrase={personalize(phrase)} onSpeak={() => speak(phrase.korean)} onSlow={() => playSlow(phrase.korean)} />)}
                 </div>
               </Card>
               <Card className="h-fit">
@@ -197,14 +217,17 @@ export default function SurvivalPage() {
           <Card className="glass-strong">
             <div className="flex items-center justify-between gap-3"><div><h3 className="font-bold">{t('Mini conversation')}</h3><p className="text-xs text-slate-400">{t('Listen to each line and practise both roles.')}</p></div><Tag>{t('Dialogue')}</Tag></div>
             <div className="mt-4 space-y-3">
-              {selected.dialogue.map((line, index) => (
+              {selected.dialogue.map((rawLine, index) => {
+                const line = personalize(rawLine);
+                return (
                 <div key={index} className={'flex ' + (index % 2 ? 'justify-end' : 'justify-start')}>
                   <div className={'max-w-[90%] rounded-2xl border p-3 sm:max-w-[78%] ' + (index % 2 ? 'border-accent/15 bg-accent/10' : 'border-white/10 bg-white/5')}>
                     <div className="mb-1 flex items-center justify-between gap-4"><span className="text-[11px] font-semibold text-slate-400">{line.speaker}</span><button type="button" onClick={() => speak(line.korean)} aria-label={t('Play dialogue line {n}', { n: index + 1 })} className="tap-target inline-flex items-center justify-center rounded-lg p-1.5 text-accent hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"><Play size={14} /></button></div>
                     <p className="korean text-lg font-semibold">{line.korean}</p><p className="text-xs text-accent/80">{line.romanization}</p><p className="mt-1 text-sm text-slate-200">{line.bangla}</p><p className="text-xs text-slate-400">{line.english}</p>
                   </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           </Card>
 

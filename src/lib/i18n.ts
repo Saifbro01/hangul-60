@@ -64,8 +64,8 @@ const BN: Record<string, string> = {
   'A gentle daily study reminder': 'প্রতিদিন পড়ার জন্য একটি মৃদু রিমাইন্ডার',
   'Theme and colours': 'থিম ও রঙ',
   'Interface language': 'ইন্টারফেসের ভাষা',
-  'Choose the language used for menus, buttons and settings. Lesson content stays in English for now.':
-    'মেনু, বাটন ও সেটিংসের ভাষা বাছুন। লেসনের বিষয়বস্তু আপাতত ইংরেজিতে থাকবে।',
+  'Choose the language used for menus, buttons and settings. Lessons are available in Bangla and English.':
+    'মেনু, বাটন ও সেটিংসের ভাষা বাছুন। লেসন বাংলা ও ইংরেজি দুটোতেই পাওয়া যায়।',
   'Korean voice': 'কোরিয়ান ভয়েস',
   'Device default': 'ডিভাইসের ডিফল্ট',
   'Speaking speed': 'বলার গতি',
@@ -157,7 +157,7 @@ const BN: Record<string, string> = {
   'First step': 'প্রথম পদক্ষেপ',
   'Complete your first lesson.': 'আপনার প্রথম লেসন শেষ করুন।',
   'Module 1 complete': 'মডিউল ১ সম্পূর্ণ',
-  'Finish all 10 lessons in Module 1.': 'মডিউল ১-এর সব ১০টি লেসন শেষ করুন।',
+  'Finish all 7 lessons in Module 1.': 'মডিউল ১-এর সব ৭টি লেসন শেষ করুন।',
   'Half way there': 'অর্ধেক পথ পেরিয়ে',
   'Complete 30 of the 60 lessons.': '৬০টি লেসনের মধ্যে ৩০টি শেষ করুন।',
   'Complete all 60 lessons.': 'সব ৬০টি লেসন শেষ করুন।',
@@ -204,8 +204,8 @@ const BN: Record<string, string> = {
 
   // Notifications copy
   'HANGUL 60 · Study time': 'HANGUL 60 · পড়ার সময়',
-  "Today's Korean lesson is still waiting. Set aside 20 minutes.":
-    'আজকের কোরিয়ান লেসন এখনো অপেক্ষা করছে। ২০ মিনিট সময় রাখুন।',
+  "Today's Korean lesson is still waiting. Set aside an hour.":
+    'আজকের কোরিয়ান লেসন এখনো অপেক্ষা করছে। এক ঘণ্টা সময় রাখুন।',
 
   // Saved words
   words: 'শব্দ',
@@ -306,7 +306,8 @@ const BN: Record<string, string> = {
   saved: 'সেভ করা',
   'Progress preview': 'অগ্রগতির পূর্বদর্শন',
   'Current progress': 'বর্তমান অগ্রগতি',
-  'If recommended lesson is complete': 'প্রস্তাবিত লেসন শেষ হলে',
+  "After today's lesson": 'আজকের লেসনের পর',
+  lessons: 'লেসন',
   'Estimated time': 'আনুমানিক সময়',
   min: 'মিনিট',
   'Roughly, for what remains in this plan; full lessons and short practices are estimates.':
@@ -840,8 +841,8 @@ const BN: Record<string, string> = {
   Curriculum: 'কারিকুলাম',
   '60 days · 60 minutes · Three languages': '৬০ দিন · ৬০ মিনিট · তিনটি ভাষা',
   'From Hangul to conversation.': 'হাঙ্গুল থেকে কথোপকথনে।',
-  'A quiet, structured Korean atelier. Read, listen and speak for twenty minutes each day, then take a short test. No Korean knowledge needed — only sixty days of showing up.':
-    'একটি শান্ত, গোছানো কোরিয়ান অ্যাটেলিয়ে। প্রতিদিন বিশ মিনিট করে পড়ুন, শুনুন, বলুন, তারপর ছোট টেস্ট দিন। কোরিয়ান জানা লাগবে না — শুধু ষাট দিন হাজির থাকুন।',
+  'A quiet, structured Korean atelier. Sixty minutes a day — twenty each for reading, listening and speaking — then a short test. No Korean knowledge needed, only sixty days of showing up.':
+    'একটি শান্ত, গোছানো কোরিয়ান অ্যাটেলিয়ে। প্রতিদিন ষাট মিনিট — পড়া, শোনা ও বলার জন্য বিশ মিনিট করে — তারপর ছোট টেস্ট। কোরিয়ান জানা লাগবে না, শুধু ষাট দিন হাজির থাকুন।',
   'See the lessons': 'লেসনগুলো দেখুন',
   'Free account · email and password · your progress is saved on every device.': 'বিনামূল্যে অ্যাকাউন্ট · ইমেইল ও পাসওয়ার্ড · আপনার প্রোগ্রেস সব ডিভাইসে সেভ থাকে।',
   '60 guided days': '৬০টি গাইডেড দিন',
@@ -1083,6 +1084,14 @@ const BN: Record<string, string> = {
   'Hold Shift to type the five tense consonants.': 'পাঁচটি টান ব্যঞ্জন টাইপ করতে Shift ধরে রাখুন।',
   Main: 'মূল',
   'All sixty lessons': 'সব ষাটটি লেসন',
+  'Review your course': 'আপনার কোর্স আবার দেখুন',
+  "Today's phrase": 'আজকের বাক্য',
+  'Read · Type · Improve': 'পড়ুন · টাইপ করুন · উন্নতি করুন',
+  'Seoul · Busan · Everyday life': 'সিউল · বুসান · প্রতিদিনের জীবন',
+  'Focused labs for reading, typing and listening.': 'পড়া, টাইপিং ও শোনার জন্য ফোকাসড ল্যাব।',
+  'Smart revision cards are due today.': 'আজ স্মার্ট রিভিশনের কার্ড বাকি আছে।',
+  'missed {count}×': '{count} বার ভুল',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

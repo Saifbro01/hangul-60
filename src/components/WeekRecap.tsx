@@ -4,7 +4,7 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Card } from './ui';
 import { localDateKey } from '../lib/localDate';
-import { loginStreak } from '../utils/progressState';
+import { studyStreak } from '../utils/progressState';
 import { buildHeatmap, reviewForecast, weekSummary, type ActivityLevel } from '../lib/weekly';
 
 const LEVEL_CLASS: Record<ActivityLevel, string> = {
@@ -38,7 +38,7 @@ export function WeekRecap() {
   const summary = useMemo(() => weekSummary(state, today), [state, today]);
   const heatmap = useMemo(() => buildHeatmap(state, today, 12), [state, today]);
   const forecast = useMemo(() => reviewForecast(state, today, 7), [state, today]);
-  const streak = loginStreak(state, today);
+  const streak = studyStreak(state, today);
 
   const activeCells = heatmap.filter((cell) => cell.level > 0).length;
   const maxForecast = Math.max(1, ...forecast.map((day) => day.count));

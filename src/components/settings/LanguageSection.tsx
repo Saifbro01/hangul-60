@@ -18,7 +18,7 @@ export function LanguageSection() {
         </div>
       </div>
 
-      <p className="text-sm leading-relaxed text-slate-400">{t('Choose the language used for menus, buttons and settings. Lesson content stays in English for now.')}</p>
+      <p className="text-sm leading-relaxed text-slate-400">{t('Choose the language used for menus, buttons and settings. Lessons are available in Bangla and English.')}</p>
 
       <div className="grid gap-2 sm:grid-cols-2" role="group" aria-labelledby="language-settings-title">
         {LANGUAGES.map((language) => {

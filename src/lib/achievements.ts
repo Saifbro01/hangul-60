@@ -6,7 +6,8 @@ import {
   passedFinal,
   totalXp,
 } from '../utils/progressState';
-import { currentStreak } from './localDate';
+import { longestStreak } from './localDate';
+import { MODULES } from '../data/courseMeta';
 
 export type AchievementTier = 'bronze' | 'silver' | 'gold';
 
@@ -35,8 +36,21 @@ export interface AchievementDef {
 const perfectTests = (state: ProgressState) =>
   state.attempts.filter((attempt) => attempt.total > 0 && attempt.score === attempt.total).length;
 
-const totalMinutes = (state: ProgressState) =>
+const recordedMinutes = (state: ProgressState) =>
   Object.values(state.daily).reduce((sum, day) => sum + Math.max(0, day.minutes), 0);
+
+/**
+ * Study minutes for milestones. Recorded minutes only tick while a lesson
+ * page is open, so older/guided-flow progress can show none; a completed
+ * lesson (a 60-minute day by design) counts as at least 20 minutes here so
+ * the milestone cannot stay locked after finishing lessons. The weekly
+ * chart still shows recorded minutes only.
+ */
+const totalMinutes = (state: ProgressState) =>
+  Math.max(recordedMinutes(state), completedDays(state).length * 20);
+
+const moduleOne = MODULES[0];
+const moduleOneDays = moduleOne.days[1] - moduleOne.days[0] + 1;
 
 export const ACHIEVEMENTS: AchievementDef[] = [
   {
@@ -51,11 +65,12 @@ export const ACHIEVEMENTS: AchievementDef[] = [
   {
     id: 'module-1',
     title: 'Module 1 complete',
-    description: 'Finish all 10 lessons in Module 1.',
+    description: `Finish all ${moduleOneDays} lessons in Module 1.`,
     tier: 'silver',
     icon: 'book',
-    target: 10,
-    value: (state) => completedDays(state).length,
+    target: moduleOneDays,
+    value: (state) =>
+      completedDays(state).filter((day) => day >= moduleOne.days[0] && day <= moduleOne.days[1]).length,
   },
   {
     id: 'half-way',
@@ -82,7 +97,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     tier: 'bronze',
     icon: 'flame',
     target: 3,
-    value: (state) => currentStreak(activeDaySet(state)),
+    value: (state) => longestStreak(activeDaySet(state)),
   },
   {
     id: 'streak-7',
@@ -91,7 +106,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     tier: 'silver',
     icon: 'flame',
     target: 7,
-    value: (state) => currentStreak(activeDaySet(state)),
+    value: (state) => longestStreak(activeDaySet(state)),
   },
   {
     id: 'streak-30',
@@ -100,7 +115,7 @@ export const ACHIEVEMENTS: AchievementDef[] = [
     tier: 'gold',
     icon: 'flame',
     target: 30,
-    value: (state) => currentStreak(activeDaySet(state)),
+    value: (state) => longestStreak(activeDaySet(state)),
   },
   {
     id: 'perfect-test',

@@ -25,6 +25,24 @@ export function currentStreak(activeDays: Set<string>, today: string = localDate
   return count;
 }
 
+/** Longest run of consecutive active days ever. Streak achievements use this
+ *  so an earned badge never re-locks when a streak ends. */
+export function longestStreak(activeDays: Set<string>): number {
+  let longest = 0;
+  for (const day of activeDays) {
+    // Only count from the first day of a run.
+    if (activeDays.has(addDays(day, -1))) continue;
+    let length = 0;
+    let cursor = day;
+    while (activeDays.has(cursor)) {
+      length++;
+      cursor = addDays(cursor, 1);
+    }
+    longest = Math.max(longest, length);
+  }
+  return longest;
+}
+
 /** Returns consecutive calendar keys ending today, oldest first. */
 export function recentLocalDateKeys(count: number, today: string = localDateKey()): string[] {
   return Array.from({ length: Math.max(0, count) }, (_, index) => addDays(today, index - Math.max(0, count) + 1));

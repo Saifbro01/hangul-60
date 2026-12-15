@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ArrowUpRight, BookOpen, Headphones, Mic, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
+import { useProgress } from '../contexts/ProgressContext';
+import { completedDays, TOTAL_LESSONS } from '../utils/progressState';
 import { useSettings } from '../contexts/SettingsContext';
 import { isSupabaseConfigured } from '../lib/supabase';
 import { Button, Tag } from '../components/ui';
@@ -30,13 +32,22 @@ const METHOD = [
 
 export default function LandingPage() {
   const { user } = useAuth();
+  const { state } = useProgress();
+  const doneCount = completedDays(state).length;
   const { t, settings } = useSettings();
   // Signed-out visitors on a cloud-enabled build must create an account first;
   // the label says so explicitly instead of the vague "Start learning".
   const signedOut = !user && isSupabaseConfigured;
   const startHref = signedOut ? '/login' : '/dashboard';
   const primaryLabel = signedOut ? 'Login or Signup' : user ? 'Continue learning' : 'Start learning';
-  const heroLabel = signedOut ? 'Login or Signup' : 'Begin Day 1';
+  // A signed-in learner who finished the course should not be sent back to Day 1.
+  const heroLabel = signedOut
+    ? 'Login or Signup'
+    : doneCount >= TOTAL_LESSONS
+      ? 'Review your course'
+      : doneCount > 0
+        ? 'Continue learning'
+        : 'Begin Day 1';
 
   return (
     <div className="relative min-h-dvh overflow-hidden bg-ink">
@@ -88,7 +99,7 @@ export default function LandingPage() {
 
             <p className="fade-up delay-2 korean-display mt-5 text-lg text-[#cdbfa4]">한글부터 대화까지, 60일 완성</p>
             <p className="fade-up delay-2 mt-4 max-w-xl text-[15px] leading-relaxed text-[#a9a295]">
-              {t('A quiet, structured Korean atelier. Read, listen and speak for twenty minutes each day, then take a short test. No Korean knowledge needed — only sixty days of showing up.')}
+              {t('A quiet, structured Korean atelier. Sixty minutes a day — twenty each for reading, listening and speaking — then a short test. No Korean knowledge needed, only sixty days of showing up.')}
             </p>
 
             <div className="fade-up delay-3 mt-8 flex flex-wrap items-center gap-3">

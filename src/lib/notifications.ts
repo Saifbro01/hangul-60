@@ -40,7 +40,7 @@ export function reminderCopy(language: 'en' | 'bn'): ReminderCopy {
   }
   return {
     title: 'HANGUL 60 · Study time',
-    body: "Today's Korean lesson is still waiting. Set aside 20 minutes.",
+    body: "Today's Korean lesson is still waiting. Set aside an hour.",
   };
 }
 

@@ -150,8 +150,10 @@ export function RecommendedNext() {
           <p className="eyebrow mb-2 text-[9px] tracking-[.16em]">{t('Progress preview')}</p>
           <ProgressBar value={plan.currentPercent} label={t('Current progress')} />
           <p className="mt-2 text-[11px] leading-relaxed text-[#8f897d]">
-            <span className="font-semibold text-[#a9a295]">{t('If recommended lesson is complete')}:</span>{' '}
-            {plan.projectedCompletedLessons} / {TOTAL_LESSONS}
+            <span className="font-semibold text-[#a9a295]">
+              {lesson ? t("After today's lesson") : t('Course complete')}:
+            </span>{' '}
+            {plan.projectedCompletedLessons} / {TOTAL_LESSONS} {t('lessons')}
           </p>
         </div>
         <div className="flex items-center gap-2.5">
