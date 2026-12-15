@@ -36,6 +36,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-typing', title: 'Typing trainer', subtitle: '2-set keyboard drills', to: '/typing', keywords: 'keyboard wpm typing' },
   { id: 'page-listening', title: 'Listening lab', subtitle: 'Minimal-pair ear training', to: '/listening', keywords: 'audio ear sounds pronunciation' },
   { id: 'page-speaking', title: 'Speaking lab', subtitle: 'Shadow sentences and check yourself', to: '/speaking', keywords: 'speaking shadowing pronunciation microphone talk' },
+  { id: 'page-day61', title: 'Day 61+', subtitle: 'Daily TOPIK I session after the course', to: '/day61', keywords: 'day 61 continue after graduation topik finisher advanced daily session' },
   { id: 'page-survival', title: 'Survival Korean', subtitle: 'Real-life Seoul and Busan phrases', to: '/survival', keywords: 'travel phrases scenarios' },
   { id: 'page-achievements', title: 'Achievements', subtitle: 'Badges and milestones', to: '/achievements', keywords: 'badges rewards' },
   { id: 'page-profile', title: 'Profile', subtitle: 'Your account, week and progress file', to: '/profile', keywords: 'account stats week' },

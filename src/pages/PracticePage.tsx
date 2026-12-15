@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Headphones, Keyboard, Mic, Target, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Headphones, Keyboard, Mic, Sparkles, Target, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -12,6 +12,14 @@ type PracticeItem = {
 };
 
 const REVIEW: PracticeItem[] = [
+  {
+    to: '/day61',
+    title: 'Day 61+',
+    desc: 'The daily TOPIK I session for course finishers.',
+    meta: '12 questions · scenario · grammar',
+    icon: Sparkles,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
   {
     to: '/revision',
     title: 'Smart revision',

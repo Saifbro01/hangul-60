@@ -18,6 +18,7 @@ import {
   Route,
   Search,
   Settings as SettingsIcon,
+  Sparkles,
   Target,
   User,
   Wifi,
@@ -55,6 +56,7 @@ const NAV_GROUPS = [
   {
     label: 'Practice',
     items: [
+      { to: '/day61', label: 'Day 61+', icon: Sparkles },
       { to: '/practice', label: 'Practice Lab', icon: Target },
       { to: '/reading', label: 'Reading lab', icon: BookOpenCheck },
       { to: '/listening', label: 'Listening lab', icon: Headphones },
@@ -79,7 +81,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];

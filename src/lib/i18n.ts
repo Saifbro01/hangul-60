@@ -461,6 +461,37 @@ const BN: Record<string, string> = {
   'Home, delivery & landlord': 'বাসা, ডেলিভারি ও বাড়িওয়ালা',
   'Emergencies & asking for help': 'জরুরি অবস্থা ও সাহায্য চাওয়া',
 
+  // Day 61+
+  'Day 61+': 'Day 61+',
+  'After day sixty': 'ষাট দিনের পর',
+  'A daily TOPIK I session from everything you have learned: mixed questions, a real-life scenario and one grammar pattern to revisit.':
+    'আপনার শেখা সবকিছু থেকে প্রতিদিনের TOPIK I সেশন: মিশ্র প্রশ্ন, বাস্তব জীবনের একটি পরিস্থিতি আর আবার দেখার মতো একটি ব্যাকরণ প্যাটার্ন।',
+  '{n} questions': '{n}টি প্রশ্ন',
+  '{n} sessions done': '{n}টি সেশন শেষ',
+  'Day 61+ is built for finishers, but you can preview it now. You have completed {done} of {total} lessons.':
+    'Day 61+ কোর্স শেষকারীদের জন্য তৈরি, তবে এখনই দেখে নিতে পারেন। আপনি {total}টি লেসনের মধ্যে {done}টি শেষ করেছেন।',
+  'Continue the course': 'কোর্স চালিয়ে যান',
+  'Day 61+ session complete': 'Day 61+ সেশন শেষ',
+  'Come back tomorrow for a new session.': 'নতুন সেশনের জন্য আগামীকাল আবার আসুন।',
+  "Today's Day 61+ session is complete": 'আজকের Day 61+ সেশন শেষ',
+  "Today's session": 'আজকের সেশন',
+  'Twelve mixed questions: meanings, listening, cloze, sentence order, typing and real life. The set is fixed for {date}.':
+    'বারোটি মিশ্র প্রশ্ন: অর্থ, শোনা, শূন্যস্থান, বাক্যের ক্রম, টাইপিং আর বাস্তব জীবন। {date}-এর জন্য সেটটি নির্দিষ্ট।',
+  'Start session': 'সেশন শুরু করুন',
+  'Session unavailable': 'সেশন পাওয়া যাচ্ছে না',
+  'Grammar focus': 'ব্যাকরণ ফোকাস',
+  'Revisit the lesson': 'লেসনটি আবার দেখুন',
+  'Conversation scenario': 'কথোপকথনের পরিস্থিতি',
+  'Shadow it in the Speaking lab': 'স্পিকিং ল্যাবে ছায়ার মতো বলুন',
+  'Open Survival Korean': 'সারভাইভাল কোরিয়ান খুলুন',
+  'Retake the final exam': 'ফাইনাল পরীক্ষা আবার দিন',
+  'The daily TOPIK I session for course finishers.': 'কোর্স শেষকারীদের জন্য প্রতিদিনের TOPIK I সেশন।',
+  '12 questions · scenario · grammar': '১২টি প্রশ্ন · পরিস্থিতি · ব্যাকরণ',
+  'Daily TOPIK I session after the course': 'কোর্সের পর প্রতিদিনের TOPIK I সেশন',
+  'Start Day 61+': 'Day 61+ শুরু করুন',
+  'All 60 days are finished. Keep going with a daily Day 61+ TOPIK I session, then take the final exam and open your certificate.':
+    '৬০ দিনই শেষ। প্রতিদিনের Day 61+ TOPIK I সেশন দিয়ে এগিয়ে যান, তারপর ফাইনাল পরীক্ষা দিন আর সার্টিফিকেট খুলুন।',
+
   // Quick search
   Search: 'খুঁজুন',
   'Search lessons, words and pages': 'লেসন, শব্দ আর পেজ খুঁজুন',

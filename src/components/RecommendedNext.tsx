@@ -89,13 +89,16 @@ export function RecommendedNext() {
                   <GraduationCap size={20} className="text-accent" /> {t('Course complete')}
                 </h2>
                 <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#a9a295]">
-                  {t('All 60 days are finished. Take the final exam, then open your certificate.')}
+                  {t('All 60 days are finished. Keep going with a daily Day 61+ TOPIK I session, then take the final exam and open your certificate.')}
                 </p>
                 <div className="mt-5 flex flex-wrap items-center gap-3">
-                  <Link to="/final">
+                  <Link to="/day61">
                     <Button className="px-5 py-2.5">
-                      {t('Final exam')} <ArrowRight size={15} />
+                      {t('Start Day 61+')} <ArrowRight size={15} />
                     </Button>
+                  </Link>
+                  <Link to="/final" className="text-sm font-semibold text-accent hover:underline">
+                    {t('Final exam')}
                   </Link>
                   <Link to="/certificate" className="text-sm font-semibold text-accent hover:underline">
                     {t('Certificate')}

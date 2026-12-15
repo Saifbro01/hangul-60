@@ -21,6 +21,7 @@ interface ProgressValue {
   recordReview: (korean: string, rating: ReviewRating) => void;
   recordSkills: (results: { type: string; correct: boolean }[]) => void;
   recordChallenge: (score: number, total: number) => void;
+  recordDay61: (score: number, total: number) => void;
   toggleBookmark: (vocab: Vocab) => void;
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
@@ -278,6 +279,27 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
             ...s,
             challenges: {
               ...(s.challenges ?? {}),
+              [date]: { date, score, total, completedAt: new Date().toISOString() },
+            },
+          },
+          { xp },
+        );
+      });
+    },
+
+    recordDay61(score, total) {
+      // Same best-per-day + XP rule as the daily challenge. Records live in
+      // on-device progress only (no cloud table yet), so they never block sync.
+      update((s) => {
+        const date = localDateKey();
+        const previous = s.day61?.[date];
+        if (previous && previous.score >= score) return s;
+        const xp = previous ? Math.max(0, score - previous.score) * 2 : score * 2 + 10;
+        return bumpDaily(
+          {
+            ...s,
+            day61: {
+              ...(s.day61 ?? {}),
               [date]: { date, score, total, completedAt: new Date().toISOString() },
             },
           },

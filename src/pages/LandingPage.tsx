@@ -40,11 +40,14 @@ export default function LandingPage() {
   const signedOut = !user && isSupabaseConfigured;
   const startHref = signedOut ? '/login' : '/dashboard';
   const primaryLabel = signedOut ? 'Login or Signup' : user ? 'Continue learning' : 'Start learning';
-  // A signed-in learner who finished the course should not be sent back to Day 1.
+  // A signed-in learner who finished the course should not be sent back to
+  // Day 1: their forward path is the Day 61+ daily session.
+  const finished = !signedOut && doneCount >= TOTAL_LESSONS;
+  const heroHref = finished ? '/day61' : startHref;
   const heroLabel = signedOut
     ? 'Login or Signup'
-    : doneCount >= TOTAL_LESSONS
-      ? 'Review your course'
+    : finished
+      ? 'Start Day 61+'
       : doneCount > 0
         ? 'Continue learning'
         : 'Begin Day 1';
@@ -103,7 +106,7 @@ export default function LandingPage() {
             </p>
 
             <div className="fade-up delay-3 mt-8 flex flex-wrap items-center gap-3">
-              <Link to={startHref}>
+              <Link to={heroHref}>
                 <Button className="glow px-7 py-3.5 text-[15px]">
                   {t(heroLabel)} <ArrowRight size={17} />
                 </Button>
@@ -309,7 +312,7 @@ export default function LandingPage() {
                   {t('Sixty days from now, you will read a menu, greet a stranger and introduce yourself in Korean.')}
                 </p>
               </div>
-              <Link to={startHref} className="shrink-0">
+              <Link to={heroHref} className="shrink-0">
                 <Button className="px-7 py-3.5 text-[15px]">
                   {t(heroLabel)} <ArrowRight size={17} />
                 </Button>

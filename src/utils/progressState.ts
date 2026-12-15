@@ -20,6 +20,7 @@ export function emptyState(): ProgressState {
     reviews: {},
     skills: {},
     challenges: {},
+    day61: {},
   };
 }
 
@@ -231,6 +232,9 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     reviews: mergeReviews(a.reviews, b.reviews),
     skills: mergeSkills(a.skills, b.skills),
     challenges: mergeChallenges(a.challenges, b.challenges),
+    // Day 61+ records are device-local; merging keeps the best score per date
+    // so a remote pull can never erase them.
+    day61: mergeChallenges(a.day61, b.day61),
   };
 }
 
@@ -365,20 +369,24 @@ export function validateImport(raw: unknown): ProgressState | string {
     }
   }
 
-  const challenges: NonNullable<ProgressState['challenges']> = {};
-  if (r.challenges && typeof r.challenges === 'object') {
-    for (const [date, value] of Object.entries(r.challenges as Record<string, unknown>)) {
+  const parseRecords = (raw: unknown): NonNullable<ProgressState['challenges']> => {
+    const out: NonNullable<ProgressState['challenges']> = {};
+    if (!raw || typeof raw !== 'object') return out;
+    for (const [date, value] of Object.entries(raw as Record<string, unknown>)) {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
       const v = value as { score?: unknown; total?: unknown; completedAt?: unknown };
       const total = Math.max(0, Math.min(1000, Number(v.total) || 0));
-      challenges[date] = {
+      out[date] = {
         date,
         score: Math.max(0, Math.min(total, Number(v.score) || 0)),
         total,
         completedAt: typeof v.completedAt === 'string' ? v.completedAt : new Date().toISOString(),
       };
     }
-  }
+    return out;
+  };
+  const challenges = parseRecords(r.challenges);
+  const day61 = parseRecords(r.day61);
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges };
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61 };
 }
