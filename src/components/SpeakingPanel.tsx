@@ -9,11 +9,13 @@ interface Props {
   target: string;
   prompt: string;
   onAttempt: (recognized: string) => void;
+  /** Hide the heading, prompt and target when the page already shows the sentence (Speaking lab). */
+  compact?: boolean;
 }
 
 /** Speech recognition attempt + text-match feedback. Mic permission is requested only on click.
  *  Nothing is recorded, uploaded or downloaded. */
-export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
+export function SpeechChallenge({ target, prompt, onAttempt, compact = false }: Props) {
   const { t } = useSettings();
   const supported = recognitionSupported();
   const [listening, setListening] = useState(false);
@@ -69,11 +71,13 @@ export function SpeechChallenge({ target, prompt, onAttempt }: Props) {
 
   return (
     <Card className="space-y-4">
-      <div>
-        <p className="text-xs uppercase tracking-wider text-slate-400">{t('Speaking challenge')}</p>
-        <p className="mt-1 text-slate-200">{prompt}</p>
-        <p className="korean mt-2 text-3xl font-semibold text-ivory">{target}</p>
-      </div>
+      {!compact && (
+        <div>
+          <p className="text-xs uppercase tracking-wider text-slate-400">{t('Speaking challenge')}</p>
+          <p className="mt-1 text-slate-200">{prompt}</p>
+          <p className="korean mt-2 text-3xl font-semibold text-ivory">{target}</p>
+        </div>
+      )}
 
       <div className="flex flex-wrap gap-2">
         {!listening ? (

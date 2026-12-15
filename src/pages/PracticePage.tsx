@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Headphones, Keyboard, Target, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Headphones, Keyboard, Mic, Target, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -70,6 +70,14 @@ const LABS: PracticeItem[] = [
     meta: '10 rounds · minimal pairs',
     icon: Headphones,
     tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
+  },
+  {
+    to: '/speaking',
+    title: 'Speaking lab',
+    desc: 'Shadow lesson and survival sentences, then check yourself.',
+    meta: 'Listen · shadow · speak',
+    icon: Mic,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
     to: '/saved',
