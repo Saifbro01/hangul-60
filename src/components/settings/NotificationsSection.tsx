@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { BellRing, Clock, Send } from 'lucide-react';
 import { useSettings } from '../../contexts/SettingsContext';
 import {
@@ -8,44 +8,99 @@ import {
   requestNotificationPermission,
   showReminder,
 } from '../../lib/notifications';
+import {
+  currentSubscription,
+  isIosBrowserNotInstalled,
+  pushConfigured,
+  pushSupported,
+  subscribePush,
+  syncPushPreferences,
+  unsubscribePush,
+  type PushStatus,
+} from '../../lib/push';
 import { Button, useToast } from '../ui';
 
 type PermissionState = NotificationPermission | 'unsupported';
 
-/** Daily reminder toggle, time picker and a test notification. */
+/**
+ * Daily reminder toggle, time picker and a test notification.
+ *
+ * Enabling also creates a real Web Push subscription (stored per signed-in
+ * user in Supabase) so the reminder arrives even when the app is closed.
+ * Until the owner configures VAPID keys + the push table, the in-tab reminder
+ * still works and the status line says so honestly.
+ */
 export function NotificationsSection() {
   const { settings, setNotifications, t } = useSettings();
   const { show } = useToast();
   const [permission, setPermission] = useState<PermissionState>(() => notificationPermission());
+  const [pushState, setPushState] = useState<'unknown' | 'on' | 'off' | PushStatus>('unknown');
+  const [busy, setBusy] = useState(false);
+
+  const prefs = useCallback(
+    () => ({ time: settings.notifications.time, language: settings.language }),
+    [settings.notifications.time, settings.language],
+  );
 
   useEffect(() => {
     setPermission(notificationPermission());
+    let active = true;
+    void currentSubscription().then((sub) => {
+      if (!active) return;
+      setPushState(sub ? 'on' : 'off');
+      if (sub && settings.notifications.enabled) void syncPushPreferences(prefs());
+    });
+    return () => {
+      active = false;
+    };
+    // Mount only; later changes are synced by the handlers below.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const supported = notificationsSupported();
   const granted = permission === 'granted';
   const denied = permission === 'denied';
   const enabled = settings.notifications.enabled && granted;
+  const iosNeedsInstall = isIosBrowserNotInstalled() && !pushSupported();
 
   const enable = async () => {
-    let next: PermissionState = permission;
-    if (next !== 'granted') next = await requestNotificationPermission();
-    setPermission(next);
-    if (next === 'granted') {
+    setBusy(true);
+    try {
+      let next: PermissionState = permission;
+      if (next !== 'granted') next = await requestNotificationPermission();
+      setPermission(next);
+      if (next !== 'granted') {
+        show(t('Notification permission was not granted.'), 'error');
+        return;
+      }
       setNotifications({ enabled: true });
-      show(t('Reminder enabled.'), 'success');
-    } else {
-      show(t('Notification permission was not granted.'), 'error');
+      const result = await subscribePush(prefs());
+      setPushState(result.status === 'subscribed' ? 'on' : result.status);
+      show(
+        result.status === 'subscribed'
+          ? t('Push reminder on — it works even when the app is closed.')
+          : t('Reminder enabled.'),
+        'success',
+      );
+    } finally {
+      setBusy(false);
     }
   };
 
   const toggle = () => {
+    if (busy) return;
     if (enabled) {
       setNotifications({ enabled: false });
+      void unsubscribePush().then(() => setPushState('off'));
       show(t('Reminder turned off.'), 'info');
       return;
     }
     void enable();
+  };
+
+  const changeTime = (time: string) => {
+    setNotifications({ time });
+    if (enabled) void syncPushPreferences({ time, language: settings.language });
   };
 
   const sendTest = async () => {
@@ -58,6 +113,25 @@ export function NotificationsSection() {
     }
     const ok = showReminder(reminderCopy(settings.language));
     show(ok ? t('Test notification sent.') : t('Could not send the test notification.'), ok ? 'success' : 'error');
+  };
+
+  const pushNote = (): string => {
+    if (iosNeedsInstall) {
+      return t('On iPhone/iPad, add HANGUL 60 to your Home Screen first — push only works in the installed app.');
+    }
+    if (!pushSupported()) {
+      return t('This browser cannot receive background push. The reminder still works while the app is open.');
+    }
+    if (!pushConfigured() || pushState === 'not-configured' || pushState === 'table-missing') {
+      return t('Background push is not configured on the server yet, so reminders work while HANGUL 60 is open in a tab.');
+    }
+    if (pushState === 'not-signed-in') {
+      return t('Sign in to receive the reminder as a push notification even when the app is closed.');
+    }
+    if (pushState === 'on') {
+      return t('Push is on for this device: the daily reminder arrives even when the app is closed.');
+    }
+    return t('Turn the reminder on to receive it as a push notification, even when the app is closed.');
   };
 
   return (
@@ -78,7 +152,7 @@ export function NotificationsSection() {
           type="checkbox"
           role="switch"
           checked={enabled}
-          disabled={!supported || denied}
+          disabled={!supported || denied || busy}
           onChange={toggle}
           className="h-5 w-5 rounded border-white/20 accent-[var(--th-accent,#d9b878)] disabled:opacity-40"
         />
@@ -90,7 +164,7 @@ export function NotificationsSection() {
           <input
             type="time"
             value={settings.notifications.time}
-            onChange={(event) => setNotifications({ time: event.target.value })}
+            onChange={(event) => changeTime(event.target.value)}
             className="rounded-xl border border-white/10 bg-ink px-3 py-2 text-sm text-slate-100 outline-none focus:border-accent"
           />
         </label>
@@ -110,9 +184,7 @@ export function NotificationsSection() {
         </p>
       )}
 
-      <p className="text-xs leading-relaxed text-slate-500">
-        {t('Reminders work while HANGUL 60 is open in a browser tab. A true background push reminder needs a server, which is not configured yet.')}
-      </p>
+      <p className="text-xs leading-relaxed text-slate-500">{pushNote()}</p>
     </section>
   );
 }

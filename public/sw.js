@@ -5,7 +5,7 @@
  * new deploy is picked up as soon as the device is online.
  */
 
-const CACHE = 'hangul60-v2';
+const CACHE = 'hangul60-v3';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -98,4 +98,55 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+// --- Web Push daily reminders (docs/PUSH_NOTIFICATIONS.md) ---
+self.addEventListener('push', (event) => {
+  let payload = {};
+  try {
+    payload = event.data ? event.data.json() : {};
+  } catch {
+    payload = { body: event.data ? event.data.text() : '' };
+  }
+  const title = payload.title || 'HANGUL 60 · Study time';
+  const options = {
+    body: payload.body || "Today's Korean lesson is still waiting.",
+    icon: '/icons/icon-192.png',
+    badge: '/icons/icon-192.png',
+    tag: 'hangul60-daily',
+    renotify: false,
+    data: { url: payload.url || '/#/dashboard' },
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || '/#/dashboard', self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if (new URL(client.url).origin === self.location.origin && 'focus' in client) {
+          if ('navigate' in client) client.navigate(target).catch(() => undefined);
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(target);
+    }),
+  );
+});
+
+// Browsers may rotate a subscription; resubscribe with the same VAPID key.
+// The app re-upserts the new endpoint to Supabase on its next visit
+// (Settings sync), so a rotated endpoint self-heals.
+self.addEventListener('pushsubscriptionchange', (event) => {
+  const key = event.oldSubscription && event.oldSubscription.options
+    ? event.oldSubscription.options.applicationServerKey
+    : null;
+  if (!key) return;
+  event.waitUntil(
+    self.registration.pushManager
+      .subscribe({ userVisibleOnly: true, applicationServerKey: key })
+      .catch(() => undefined),
+  );
 });

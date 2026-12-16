@@ -90,6 +90,20 @@ const BN: Record<string, string> = {
   'Notification permission was not granted.': 'নোটিফিকেশনের অনুমতি দেওয়া হয়নি।',
   'Test notification sent.': 'টেস্ট নোটিফিকেশন পাঠানো হয়েছে।',
   'Could not send the test notification.': 'টেস্ট নোটিফিকেশন পাঠানো যায়নি।',
+  'Push reminder on — it works even when the app is closed.':
+    'পুশ রিমাইন্ডার চালু — অ্যাপ বন্ধ থাকলেও কাজ করবে।',
+  'On iPhone/iPad, add HANGUL 60 to your Home Screen first — push only works in the installed app.':
+    'iPhone/iPad-এ আগে HANGUL 60 হোম স্ক্রিনে যোগ করুন — পুশ শুধু ইনস্টল করা অ্যাপেই কাজ করে।',
+  'This browser cannot receive background push. The reminder still works while the app is open.':
+    'এই ব্রাউজারে ব্যাকগ্রাউন্ড পুশ আসবে না। অ্যাপ খোলা থাকলে রিমাইন্ডার কাজ করবে।',
+  'Background push is not configured on the server yet, so reminders work while HANGUL 60 is open in a tab.':
+    'সার্ভারে ব্যাকগ্রাউন্ড পুশ এখনো কনফিগার করা নেই, তাই HANGUL 60 ট্যাবে খোলা থাকলে রিমাইন্ডার কাজ করে।',
+  'Sign in to receive the reminder as a push notification even when the app is closed.':
+    'অ্যাপ বন্ধ থাকলেও পুশ নোটিফিকেশন পেতে সাইন ইন করুন।',
+  'Push is on for this device: the daily reminder arrives even when the app is closed.':
+    'এই ডিভাইসে পুশ চালু আছে: অ্যাপ বন্ধ থাকলেও প্রতিদিনের রিমাইন্ডার আসবে।',
+  'Turn the reminder on to receive it as a push notification, even when the app is closed.':
+    'অ্যাপ বন্ধ থাকলেও পুশ নোটিফিকেশন পেতে রিমাইন্ডার চালু করুন।',
   'Saved on this device and to your profile. A new device starts in English.':
     'এই ডিভাইসে এবং আপনার প্রোফাইলে সেভ হয়। নতুন ডিভাইসে শুরুতে ইংরেজি থাকবে।',
 
