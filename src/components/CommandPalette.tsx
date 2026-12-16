@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BookOpen, Bookmark, Compass, Search } from 'lucide-react';
+import { BookOpen, Bookmark, Compass, ScrollText, Search } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 import { QUICK_LINKS, SEARCH_INDEX, searchEntries, type SearchEntry, type SearchKind } from '../lib/searchIndex';
 
@@ -8,12 +8,14 @@ const KIND_ICON: Record<SearchKind, typeof BookOpen> = {
   lesson: BookOpen,
   word: Bookmark,
   page: Compass,
+  grammar: ScrollText,
 };
 
 const KIND_LABEL: Record<SearchKind, string> = {
   lesson: 'Lesson',
   word: 'Word',
   page: 'Page',
+  grammar: 'Grammar',
 };
 
 interface CommandPaletteProps {

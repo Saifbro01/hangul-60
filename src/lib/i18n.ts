@@ -1169,6 +1169,38 @@ const BN: Record<string, string> = {
   'Smart revision cards are due today.': 'আজ স্মার্ট রিভিশনের কার্ড বাকি আছে।',
   'missed {count}×': '{count} বার ভুল',
 
+  // Grammar reference
+  'Grammar reference': 'ব্যাকরণ রেফারেন্স',
+  Grammar: 'ব্যাকরণ',
+  'Every pattern, one place': 'সব প্যাটার্ন, এক জায়গায়',
+  'Search every grammar pattern from the 60 lessons by Korean, English or Bangla, then open the lesson it came from.':
+    '৬০টি লেসনের সব ব্যাকরণ প্যাটার্ন কোরিয়ান, ইংরেজি বা বাংলায় খুঁজুন, তারপর যে লেসন থেকে এসেছে সেটি খুলুন।',
+  'Search grammar': 'ব্যাকরণ খুঁজুন',
+  'Search grammar — try 은/는, topic, টপিক…': 'ব্যাকরণ খুঁজুন — যেমন 은/는, topic, টপিক…',
+  'Module {n} · {title}': 'মডিউল {n} · {title}',
+  '{n} grammar patterns': '{n}টি ব্যাকরণ প্যাটার্ন',
+  'No grammar pattern matches.': 'কোনো ব্যাকরণ প্যাটার্ন মেলেনি।',
+  'Try the Korean pattern itself, a word from the explanation, or clear the module filter.':
+    'কোরিয়ান প্যাটার্নটি নিজে, ব্যাখ্যার কোনো শব্দ লিখে দেখুন, অথবা মডিউল ফিল্টার সরিয়ে দিন।',
+  'Open Day {day} lesson': 'দিন {day}-এর লেসন খুলুন',
+  'Search every pattern from the 60 lessons': '৬০টি লেসনের সব প্যাটার্ন খুঁজুন',
+  'Patterns · examples · audio': 'প্যাটার্ন · উদাহরণ · অডিও',
+
+  // Certificate reference ID and share link
+  'Reference ID': 'রেফারেন্স আইডি',
+  'Copy share link': 'শেয়ার লিংক কপি করুন',
+  Copied: 'কপি হয়েছে',
+  'Share link copied.': 'শেয়ার লিংক কপি হয়েছে।',
+  'Could not copy the link.': 'লিংক কপি করা যায়নি।',
+  'The share link shows this certificate to anyone who opens it. Its reference ID is worked out from the name, date and score above, so if any of those are edited in the link, the shared page flags it as invalid. It is a tamper-evident reference, not a server-verified credential.':
+    'শেয়ার লিংকটি খুললে যে কেউ এই সার্টিফিকেট দেখতে পাবেন। এর রেফারেন্স আইডি উপরের নাম, তারিখ ও স্কোর থেকে তৈরি, তাই লিংকে এর কোনোটি বদলালে শেয়ার করা পেজটি সেটিকে অবৈধ বলে চিহ্নিত করবে। এটি একটি টেম্পার-প্রমাণ রেফারেন্স, সার্ভার-যাচাইকৃত সনদ নয়।',
+  'Reference ID {id} matches the name, date and score on this certificate. The ID is recomputed in your browser from those values, so edits to the link are flagged — it is a tamper-evident reference, not a server-verified credential.':
+    'রেফারেন্স আইডি {id} এই সার্টিফিকেটের নাম, তারিখ ও স্কোরের সাথে মিলেছে। আইডিটি আপনার ব্রাউজারেই ওই মানগুলো থেকে আবার হিসাব করা হয়, তাই লিংক বদলালে তা ধরা পড়ে — এটি একটি টেম্পার-প্রমাণ রেফারেন্স, সার্ভার-যাচাইকৃত সনদ নয়।',
+  'This certificate link is not valid.': 'এই সার্টিফিকেট লিংকটি বৈধ নয়।',
+  'The reference ID does not match the name, date and score in the link, or the link is incomplete. Ask the learner to copy a fresh share link from their certificate page.':
+    'রেফারেন্স আইডি লিংকের নাম, তারিখ ও স্কোরের সাথে মেলেনি, অথবা লিংকটি অসম্পূর্ণ। শিক্ষার্থীকে তার সার্টিফিকেট পেজ থেকে নতুন শেয়ার লিংক কপি করতে বলুন।',
+  'Visit Hangul 60': 'Hangul 60 দেখুন',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

@@ -27,6 +27,8 @@ const TypingPage = lazy(() => import('./pages/TypingPage'));
 const ListeningLabPage = lazy(() => import('./pages/ListeningLabPage'));
 const SpeakingLabPage = lazy(() => import('./pages/SpeakingLabPage'));
 const Day61Page = lazy(() => import('./pages/Day61Page'));
+const GrammarPage = lazy(() => import('./pages/GrammarPage'));
+const CertificateSharePage = lazy(() => import('./pages/CertificateSharePage'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
 const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
 const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage'));
@@ -101,6 +103,8 @@ export default function App() {
         {/* Theme Customizer: public so guests and signed-in users both get Appearance settings. */}
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="/privacy" element={<LegalPage kind="privacy" />} />
+        {/* Public share view: certificate links must open without sign-in. */}
+        <Route path="/certificate/share" element={<CertificateSharePage />} />
         <Route path="/terms" element={<LegalPage kind="terms" />} />
         <Route
           path="/start"
@@ -141,6 +145,7 @@ export default function App() {
           <Route path="/listening" element={<ListeningLabPage />} />
           <Route path="/speaking" element={<SpeakingLabPage />} />
           <Route path="/day61" element={<Day61Page />} />
+          <Route path="/grammar" element={<GrammarPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

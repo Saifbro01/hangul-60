@@ -16,6 +16,7 @@ import {
   Mic,
   RefreshCw,
   Route,
+  ScrollText,
   Search,
   Settings as SettingsIcon,
   Sparkles,
@@ -61,6 +62,7 @@ const NAV_GROUPS = [
       { to: '/reading', label: 'Reading lab', icon: BookOpenCheck },
       { to: '/listening', label: 'Listening lab', icon: Headphones },
       { to: '/speaking', label: 'Speaking lab', icon: Mic },
+      { to: '/grammar', label: 'Grammar reference', icon: ScrollText },
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
@@ -81,7 +83,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];

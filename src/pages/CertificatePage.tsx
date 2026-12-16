@@ -1,14 +1,20 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Check, Link2 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
-import { Button, Card } from '../components/ui';
+import { Button, Card, useToast } from '../components/ui';
+import { CertificateCard, certificateDateLabel } from '../components/CertificateCard';
+import { buildShareUrl, certificateId, type CertificateFacts } from '../lib/certificate';
 import { courseComplete, passedFinal } from '../utils/progressState';
 
 export default function CertificatePage() {
   const { user, fullName } = useAuth();
   const { state } = useProgress();
   const { t, settings } = useSettings();
+  const { show } = useToast();
+  const [copied, setCopied] = useState(false);
   const passed = passedFinal(state);
   const ready = courseComplete(state) && passed !== null;
 
@@ -27,27 +33,41 @@ export default function CertificatePage() {
     );
   }
 
-  const name = fullName || user?.email?.split('@')[0] || t('Learner');
-  const score = Math.round((passed.score / passed.total) * 100);
-  const date = new Date(passed.date).toLocaleDateString(settings.language === 'bn' ? 'bn-BD' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const facts: CertificateFacts = {
+    name: fullName || user?.email?.split('@')[0] || t('Learner'),
+    date: passed.date.slice(0, 10),
+    score: Math.round((passed.score / passed.total) * 100),
+  };
+  const id = certificateId(facts);
+  const dateLabel = certificateDateLabel(facts.date, settings.language);
+
+  const copyShareLink = async () => {
+    const url = buildShareUrl(window.location.origin, window.location.pathname, facts);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      show(t('Share link copied.'), 'success');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      show(t('Could not copy the link.'), 'error');
+    }
+  };
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end print:hidden">
+      <div className="flex flex-wrap justify-end gap-2 print:hidden">
+        <Button variant="secondary" onClick={copyShareLink}>
+          {copied ? <Check size={16} aria-hidden="true" /> : <Link2 size={16} aria-hidden="true" />}
+          {copied ? t('Copied') : t('Copy share link')}
+        </Button>
         <Button onClick={() => window.print()}>{t('Print or save as PDF')}</Button>
       </div>
 
-      {/* Light card on purpose: it reads the same on screen and when printed. */}
-      <div className="mx-auto max-w-3xl rounded-3xl border-[6px] border-double border-[#b45309] bg-white p-10 text-center text-[#1c1917] shadow-xl print:shadow-none">
-        <p className="text-xs font-bold uppercase tracking-[0.35em] text-[#57534e]">HANGUL 60</p>
-        <h1 className="mt-4 text-3xl font-extrabold">{t('Certificate of Completion')}</h1>
-        <p className="mt-8 text-[#44403c]">{t('This certifies that')}</p>
-        <p className="mt-2 text-3xl font-bold">{name}</p>
-        <p className="mx-auto mt-6 max-w-xl text-[#292524]">
-          {t('has completed the 60-day Korean course: Hangul, vocabulary, grammar, listening, speaking and TOPIK I foundations, and passed the final exam with {score}%.', { score })}
-        </p>
-        <p className="mt-10 text-sm text-[#57534e]">{date}</p>
-      </div>
+      <CertificateCard name={facts.name} score={facts.score} dateLabel={dateLabel} id={id} />
+
+      <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-[#8f897d] print:hidden">
+        {t('The share link shows this certificate to anyone who opens it. Its reference ID is worked out from the name, date and score above, so if any of those are edited in the link, the shared page flags it as invalid. It is a tamper-evident reference, not a server-verified credential.')}
+      </p>
     </div>
   );
 }
