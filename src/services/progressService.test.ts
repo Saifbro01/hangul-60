@@ -37,9 +37,10 @@ describe('deleteRemoteProgress', () => {
         'skill_stats',
         'daily_challenges',
         'day61_sessions',
+        'push_subscriptions',
         'achievements',
       ]),
     );
-    expect(deleted).toHaveLength(10);
+    expect(deleted).toHaveLength(11);
   });
 });

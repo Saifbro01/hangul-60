@@ -278,6 +278,19 @@ const BN: Record<string, string> = {
   'To remove the email login itself, open a request at': 'ইমেইল লগইন নিজে মুছতে চাইলে এখানে অনুরোধ খুলুন:',
   'Your learning data and profile details have been deleted.':
     'আপনার শেখার ডেটা ও প্রোফাইলের তথ্য মুছে ফেলা হয়েছে।',
+  'Delete account': 'অ্যাকাউন্ট মুছুন',
+  'Delete account…': 'অ্যাকাউন্ট মুছুন…',
+  'Permanently deletes your account, email login, profile, lesson progress, quiz attempts, bookmarks, study history and reminders — on this device and on the server. This cannot be undone.':
+    'আপনার অ্যাকাউন্ট, ইমেইল লগইন, প্রোফাইল, লেসনের অগ্রগতি, কুইজের প্রচেষ্টা, বুকমার্ক, পড়ার ইতিহাস ও রিমাইন্ডার স্থায়ীভাবে মুছে দেয় — এই ডিভাইসে ও সার্ভারে। এটি ফিরিয়ে আনা যাবে না।',
+  'Confirm deleting your account': 'অ্যাকাউন্ট মুছে ফেলার নিশ্চিতকরণ',
+  'Delete your account and all your data forever? This cannot be undone.':
+    'আপনার অ্যাকাউন্ট ও সব ডেটা চিরতরে মুছে ফেলবেন? এটি ফিরিয়ে আনা যাবে না।',
+  'Type DELETE to confirm': 'নিশ্চিত করতে DELETE লিখুন',
+  'Yes, delete my account': 'হ্যাঁ, আমার অ্যাকাউন্ট মুছে ফেলুন',
+  'Your account and all your data have been permanently deleted.':
+    'আপনার অ্যাকাউন্ট ও সব ডেটা স্থায়ীভাবে মুছে ফেলা হয়েছে।',
+  'Account deletion is not switched on yet. Nothing was deleted — please try again later.':
+    'অ্যাকাউন্ট মোছার সুবিধা এখনো চালু হয়নি। কিছুই মুছে ফেলা হয়নি — পরে আবার চেষ্টা করুন।',
 
   // Legal and misc
   Cancel: 'বাতিল',

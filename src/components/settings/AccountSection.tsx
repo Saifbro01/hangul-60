@@ -5,12 +5,18 @@ import { useAuth } from '../../contexts/AuthContext';
 import { useProgress } from '../../contexts/ProgressContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { useToast } from '../ui';
-import { clearRemoteProfile, deleteRemoteProgress } from '../../services/progressService';
+import {
+  clearLocalAccountData,
+  deleteMyAccount,
+  isDeleteConfirmation,
+  isMissingDeleteFunction,
+} from '../../services/accountService';
 
 /**
- * Signed-in account controls: password change and a data wipe.
- * A full auth-user delete needs the service role key or an edge function, so
- * this clears every row the browser is allowed to touch and says so honestly.
+ * Signed-in account controls: password change and self-serve account
+ * deletion. Deletion calls the delete_my_account RPC (migration 0013),
+ * which removes the auth user and cascades to all of their data. If that
+ * RPC is not available yet, nothing is deleted and the student is told so.
  */
 export function AccountSection() {
   const { user, configured, signOut, setNewPassword, fullName } = useAuth();
@@ -23,6 +29,7 @@ export function AccountSection() {
   const [confirm, setConfirm] = useState('');
   const [saving, setSaving] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [deleteWord, setDeleteWord] = useState('');
   const [deleting, setDeleting] = useState(false);
 
   if (!configured || !user) return null;
@@ -49,20 +56,33 @@ export function AccountSection() {
     show(t('Password updated.'), 'success');
   };
 
-  const deleteData = async () => {
+  const deleteAccount = async () => {
+    if (!isDeleteConfirmation(deleteWord)) return;
     setDeleting(true);
     try {
-      await deleteRemoteProgress(user.id);
-      await clearRemoteProfile(user.id);
+      // Server first, all-or-nothing: the RPC deletes the auth user and
+      // cascades to profile, progress, push subscriptions and Day 61+.
+      // Local data is only cleared after that succeeds.
+      await deleteMyAccount();
+      clearLocalAccountData(user.id);
       resetState();
       await signOut();
-      show(t('Your learning data and profile details have been deleted.'), 'info');
+      show(t('Your account and all your data have been permanently deleted.'), 'info');
       navigate('/');
     } catch (error) {
-      show(`${t('Delete failed')}: ${error instanceof Error ? error.message : t('unknown error')}`, 'error');
-    } finally {
+      if (isMissingDeleteFunction(error)) {
+        show(
+          t('Account deletion is not switched on yet. Nothing was deleted — please try again later.'),
+          'error',
+        );
+      } else {
+        const message =
+          error && typeof error === 'object' && 'message' in error
+            ? String((error as { message: unknown }).message)
+            : t('unknown error');
+        show(`${t('Delete failed')}: ${message}`, 'error');
+      }
       setDeleting(false);
-      setConfirmDelete(false);
     }
   };
 
@@ -121,11 +141,11 @@ export function AccountSection() {
 
       <div className="space-y-3 rounded-xl border border-red-500/25 bg-red-500/[.04] p-4">
         <p className="flex items-center gap-2 text-sm font-semibold text-red-200">
-          <AlertTriangle size={15} /> {t('Delete my data')}
+          <AlertTriangle size={15} /> {t('Delete account')}
         </p>
         <p className="text-xs leading-relaxed text-slate-400">
           {t(
-            'Removes lesson progress, quiz attempts, bookmarks and study history from this device and your account, and clears your profile name and avatar. Your email login stays until the project owner removes it.',
+            'Permanently deletes your account, email login, profile, lesson progress, quiz attempts, bookmarks, study history and reminders — on this device and on the server. This cannot be undone.',
           )}
         </p>
         {!confirmDelete ? (
@@ -134,42 +154,51 @@ export function AccountSection() {
             onClick={() => setConfirmDelete(true)}
             className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-red-400/30 bg-red-500/10 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-500/20"
           >
-            <Trash2 size={15} /> {t('Delete my data…')}
+            <Trash2 size={15} /> {t('Delete account…')}
           </button>
         ) : (
-          <div role="alertdialog" aria-label={t('Confirm deleting all data')} className="space-y-3">
-            <p className="text-sm font-semibold text-red-200">{t('Delete all learning data and profile details? This cannot be undone.')}</p>
+          <div role="alertdialog" aria-label={t('Confirm deleting your account')} className="space-y-3">
+            <p className="text-sm font-semibold text-red-200">
+              {t('Delete your account and all your data forever? This cannot be undone.')}
+            </p>
+            <label className="block">
+              <span className="mb-1 block text-xs text-slate-400">
+                {t('Type DELETE to confirm')}
+              </span>
+              <input
+                type="text"
+                autoComplete="off"
+                autoCapitalize="characters"
+                spellCheck={false}
+                value={deleteWord}
+                onChange={(event) => setDeleteWord(event.target.value)}
+                placeholder="DELETE"
+                className="w-full rounded-xl border border-red-400/30 bg-black/20 px-3 py-2.5 text-sm tracking-widest text-ivory focus:border-red-400/60 focus:outline-none"
+              />
+            </label>
             <div className="flex flex-wrap gap-2">
               <button
                 type="button"
-                onClick={deleteData}
-                disabled={deleting}
-                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-red-500/20 px-4 py-2 text-sm font-bold text-red-100 transition hover:bg-red-500/30 disabled:opacity-50"
+                onClick={deleteAccount}
+                disabled={deleting || !isDeleteConfirmation(deleteWord)}
+                className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-red-500/20 px-4 py-2 text-sm font-bold text-red-100 transition hover:bg-red-500/30 disabled:cursor-not-allowed disabled:opacity-40"
               >
-                {deleting ? t('Deleting…') : t('Yes, delete everything')}
+                {deleting ? t('Deleting…') : t('Yes, delete my account')}
               </button>
               <button
                 type="button"
-                onClick={() => setConfirmDelete(false)}
-                className="inline-flex min-h-10 items-center rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/5"
+                disabled={deleting}
+                onClick={() => {
+                  setConfirmDelete(false);
+                  setDeleteWord('');
+                }}
+                className="inline-flex min-h-10 items-center rounded-xl border border-white/10 px-4 py-2 text-sm font-semibold text-slate-300 transition hover:bg-white/5 disabled:opacity-50"
               >
                 {t('Cancel')}
               </button>
             </div>
           </div>
         )}
-        <p className="text-[11px] leading-relaxed text-slate-500">
-          {t('To remove the email login itself, open a request at')}{' '}
-          <a
-            href="https://github.com/Saifbro01/hangul-60/issues"
-            target="_blank"
-            rel="noreferrer"
-            className="font-semibold text-accent hover:underline"
-          >
-            github.com/Saifbro01/hangul-60
-          </a>
-          .
-        </p>
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-white/[.07] pt-4">
