@@ -297,6 +297,50 @@ const BN: Record<string, string> = {
     'ড্যাশবোর্ড সবসময় পরের দিন দেখাবে। সামনে দেখতে চাইলে সব লেসন খোলা থাকে।',
   'Open the course map': 'কোর্স ম্যাপ খুলুন',
   'Skip to dashboard': 'ড্যাশবোর্ডে যান',
+  'Answer three quick questions and we will suggest exactly what to study next.':
+    'তিনটি ছোট প্রশ্নের উত্তর দিন, আমরা ঠিক করে দেব এরপর কী পড়বেন।',
+  'What is your goal?': 'আপনার লক্ষ্য কী?',
+  'Everyday conversation': 'প্রতিদিনের কথোপকথন',
+  'Travel in Korea': 'কোরিয়ায় ভ্রমণ',
+  'TOPIK exam': 'TOPIK পরীক্ষা',
+  'Work or study': 'কাজ বা পড়াশোনা',
+  'Where are you starting from?': 'আপনি কোথা থেকে শুরু করছেন?',
+  'Absolute beginner': 'একদম নতুন',
+  'I can read Hangul': 'আমি হাঙ্গুল পড়তে পারি',
+  'I know some Korean': 'আমি কিছুটা কোরিয়ান জানি',
+  'How much time each day?': 'প্রতিদিন কতটুকু সময় দেবেন?',
+  'Your suggested plan': 'আপনার জন্য সাজানো পরিকল্পনা',
+  'Suggested next topics for your goal and time. The dashboard keeps showing this plan.':
+    'আপনার লক্ষ্য ও সময় অনুযায়ী পরের বিষয়গুলো। ড্যাশবোর্ডে এই পরিকল্পনা সবসময় দেখা যাবে।',
+  'Pick one answer in each row — your plan appears here automatically.':
+    'প্রতিটি সারিতে একটি করে উত্তর বাছুন — আপনার পরিকল্পনা এখানে নিজে থেকেই আসবে।',
+  'Start Day {day}': 'দিন {day} দিয়ে শুরু করুন',
+  'You can change these answers anytime in Settings. Nothing here changes your learning progress.':
+    'Settings থেকে যেকোনো সময় এই উত্তর বদলাতে পারবেন। এখানে কিছুতেই আপনার শেখার অগ্রগতি বদলায় না।',
+  'Your next lesson': 'আপনার পরের লেসন',
+  'Pick up exactly where you left off.': 'যেখানে থেমেছিলেন, সেখান থেকেই আবার শুরু করুন।',
+  'Start here — this is the right first topic for your level.':
+    'এখান থেকে শুরু করুন — আপনার লেভেলের জন্য এটাই ঠিক প্রথম বিষয়।',
+  'Day 61+ session': 'Day 61+ সেশন',
+  'Course complete — keep going with a daily TOPIK I session.':
+    'কোর্স শেষ — প্রতিদিনের TOPIK I সেশন দিয়ে এগিয়ে যান।',
+  'Speaking practice': 'বলার অনুশীলন',
+  'Shadow real sentences out loud in the speaking lab.':
+    'স্পিকিং ল্যাবে আসল বাক্য জোরে জোরে অনুকরণ করে বলুন।',
+  'The phrases you need at the airport, hotel and restaurant.':
+    'বিমানবন্দর, হোটেল আর রেস্তোরাঁয় দরকারি বাক্যগুলো।',
+  'Every grammar pattern in the course, searchable in one place.':
+    'কোর্সের সব ব্যাকরণ প্যাটার্ন, এক জায়গায় খুঁজে পাওয়া যায়।',
+  'Build reading speed for classes, signs and messages.':
+    'ক্লাস, সাইনবোর্ড আর মেসেজ পড়ার গতি বাড়ান।',
+  'Lock in what you learned before it fades.': 'ভুলে যাওয়ার আগেই শেখা জিনিস মজবুত করুন।',
+  'Change answers': 'উত্তর বদলান',
+  'Answer 3 questions': '৩টি প্রশ্নের উত্তর দিন',
+  'a day': 'প্রতিদিন',
+  'Tell us your goal, level and daily time, and we will suggest your next topics automatically.':
+    'আপনার লক্ষ্য, লেভেল আর প্রতিদিনের সময় জানান, আমরা নিজে থেকেই পরের বিষয়গুলো সাজিয়ে দেব।',
+  'Retake the 3 questions to update your suggested topics.':
+    'সাজানো বিষয়গুলো বদলাতে ৩টি প্রশ্নের উত্তর আবার দিন।',
   'You can change the language later in Settings. Nothing here changes your learning progress.':
     'ভাষা পরে Settings থেকে বদলাতে পারবেন। এখানে কিছুতেই আপনার শেখার অগ্রগতি বদলায় না।',
 

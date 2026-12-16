@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, BellRing, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
+import { ArrowLeft, Award, BellRing, Compass, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
 import { Card } from '../components/ui';
 import { AppearanceSection } from '../components/theme/AppearanceSection';
 import { AudioSection } from '../components/settings/AudioSection';
@@ -33,6 +33,21 @@ export default function SettingsPage() {
               {t('Personalize how HANGUL 60 looks, sounds and speaks. Nothing here changes your learning progress.')}
             </p>
           </div>
+
+          <Card className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-accent">
+                <Compass size={17} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ivory">{t('Your suggested plan')}</p>
+                <p className="text-xs text-slate-400">{t('Retake the 3 questions to update your suggested topics.')}</p>
+              </div>
+            </div>
+            <Link to="/start" className="text-sm font-semibold text-accent hover:underline">
+              {t('Change answers')}
+            </Link>
+          </Card>
 
           <Card className="p-6 md:p-7">
             <AudioSection />

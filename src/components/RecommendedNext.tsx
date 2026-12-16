@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, BookmarkCheck, Brain, Clock3, Compass, Flame, GraduationCap } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Button, Card, ProgressBar } from '../components/ui';
@@ -9,6 +10,8 @@ import { localDateKey } from '../lib/localDate';
 import { completedDays, TOTAL_LESSONS } from '../utils/progressState';
 import { challengeRecord, dueCards } from '../engine/revision';
 import { buildTodayPlan } from '../lib/todayPlan';
+import { buildSuggestions, loadStudyPlan, STUDY_GOALS } from '../lib/studyPlan';
+import { StudyPlanSuggestions } from './StudyPlanSuggestions';
 
 /**
  * The single "today" card: the next lesson, the three short actions and a
@@ -16,6 +19,7 @@ import { buildTodayPlan } from '../lib/todayPlan';
  * challenge scores or saved words.
  */
 export function RecommendedNext() {
+  const { user } = useAuth();
   const { state } = useProgress();
   const { t, settings } = useSettings();
   const language = settings.language;
@@ -28,6 +32,9 @@ export function RecommendedNext() {
   const savedCount = state.bookmarks.length;
   const percent = (done.size / TOTAL_LESSONS) * 100;
   const currentModule = next ? MODULES.find((m) => next.day >= m.days[0] && next.day <= m.days[1]) : null;
+  const studyPlan = loadStudyPlan(user?.id ?? 'guest');
+  const suggestions = studyPlan ? buildSuggestions(studyPlan, next?.day ?? null, done.size) : null;
+  const goalLabel = studyPlan ? STUDY_GOALS.find((g) => g.id === studyPlan.goal)?.labelKey : null;
 
   const plan = buildTodayPlan({
     completedLessons: done.size,
@@ -146,6 +153,27 @@ export function RecommendedNext() {
         </div>
 
         <ProgressRing percent={percent} done={done.size} />
+      </div>
+
+      <div className="relative border-t border-white/[.07] px-6 py-5 md:px-9">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <p className="eyebrow">{t('Your suggested plan')}</p>
+          <Link to="/start" className="text-xs font-semibold text-accent hover:underline">
+            {studyPlan ? t('Change answers') : t('Answer 3 questions')}
+          </Link>
+        </div>
+        {suggestions && studyPlan ? (
+          <>
+            <p className="mb-3 text-xs text-[#8f897d]">
+              {goalLabel ? t(goalLabel) : ''} · {studyPlan.minutes} {t('min')} {t('a day')}
+            </p>
+            <StudyPlanSuggestions suggestions={suggestions} />
+          </>
+        ) : (
+          <p className="text-sm leading-relaxed text-[#a9a295]">
+            {t('Tell us your goal, level and daily time, and we will suggest your next topics automatically.')}
+          </p>
+        )}
       </div>
 
       <div className="relative flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-white/[.07] px-6 py-4 md:px-9">
