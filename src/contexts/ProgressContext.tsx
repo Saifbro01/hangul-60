@@ -12,6 +12,7 @@ import type { PetSpecies } from '../types';
 import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
 import { applyMissionActivity, applyMissionClaim } from '../lib/dailyMission';
+import { applyReferralBonusXp } from '../lib/referral';
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -40,6 +41,8 @@ interface ProgressValue {
   equipRewardItem: (itemId: string) => void;
   renamePetTo: (name: string) => void;
   choosePet: (species: PetSpecies) => void;
+  /** Mirrors the server-granted +200 XP referral bonus locally (once). */
+  applyReferralBonus: () => void;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -416,6 +419,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     choosePet(species) {
       update((s) => choosePetSpecies(s, species, totalXp(s)));
+    },
+
+    applyReferralBonus() {
+      update((s) => applyReferralBonusXp(s));
     },
 
     resetState() {

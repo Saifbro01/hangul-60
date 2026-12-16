@@ -46,6 +46,7 @@ const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ShopPage = lazy(() => import('./pages/ShopPage'));
 import { ReminderWatcher } from './components/ReminderWatcher';
+import { ReferralWatcher } from './components/ReferralWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
 import { OnboardingTour } from './components/OnboardingTour';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
@@ -129,6 +130,7 @@ export default function App() {
       <RouteAnnouncer />
       <AnalyticsTracker />
       <ReminderWatcher />
+      <ReferralWatcher />
       <RecoveryRedirect />
       <NewUserRedirect />
       <OnboardingTour />

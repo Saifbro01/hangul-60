@@ -4,6 +4,7 @@ import { Eye, EyeOff, Loader2, MailCheck, Sparkles } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useToast } from '../components/ui';
+import { REFERRAL_XP, storedReferralCode } from '../lib/referral';
 import '../styles/auth.css';
 
 // login: email + password.
@@ -220,6 +221,15 @@ export default function AuthPage({ mode }: { mode: Mode }) {
                   <h1 className="text-2xl font-extrabold tracking-tight">{t(copy.title)}</h1>
                   <p className="text-sm leading-relaxed text-slate-400">{t(copy.sub)}</p>
                 </header>
+
+                {mode === 'signup' && storedReferralCode() && (
+                  <p className="rounded-xl border border-accent/30 bg-accent/[.08] px-4 py-3 text-sm leading-relaxed text-[#e8cfa2]">
+                    {t(
+                      'You were invited by a friend! Create your account and finish your first lesson — you both get {n} XP.',
+                      { n: REFERRAL_XP },
+                    )}
+                  </p>
+                )}
 
                 {mode === 'signup' && (
                   <Field id="auth-name" label={t('Full name')} value={name} onChange={setName} autoComplete="name" />

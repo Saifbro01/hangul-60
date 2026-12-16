@@ -81,6 +81,29 @@ const BN: Record<string, string> = {
   'Unlock in the Rewards Shop at {n} XP': '{n} XP-তে রিওয়ার্ড শপে আনলক হবে',
   'Unlock themes, outfits and titles with XP': 'XP দিয়ে থিম, পোশাক ও উপাধি আনলক করুন',
 
+  // Referral invites (invite friends, both earn XP)
+  'Invite friends': 'বন্ধুদের আমন্ত্রণ জানান',
+  'You both get +{n} XP': 'দুজনেই পাবেন +{n} XP',
+  'Share your invite link. When a friend signs up with it and finishes their first lesson, you both earn {n} XP.':
+    'আপনার আমন্ত্রণ লিংক শেয়ার করুন। বন্ধু সেই লিংকে সাইন আপ করে প্রথম লেসন শেষ করলেই দুজনেই {n} XP পাবেন।',
+  '+{n} XP earned': '+{n} XP অর্জিত',
+  'Sign in to get your personal invite link.': 'আপনার ব্যক্তিগত আমন্ত্রণ লিংক পেতে সাইন ইন করুন।',
+  'Loading your invite link…': 'আপনার আমন্ত্রণ লিংক লোড হচ্ছে…',
+  'Invite links are switching on soon — check back shortly.':
+    'আমন্ত্রণ লিংক শীঘ্রই চালু হচ্ছে — একটু পরে আবার দেখুন।',
+  'Your invite link': 'আপনার আমন্ত্রণ লিংক',
+  'Copy link': 'লিংক কপি করুন',
+  'Invite link copied.': 'আমন্ত্রণ লিংক কপি হয়েছে।',
+  'No friends have joined with your link yet.': 'আপনার লিংকে এখনো কোনো বন্ধু যোগ দেননি।',
+  '{joined} friend(s) joined · {rewarded} finished lesson one · {pending} on the way':
+    '{joined} জন বন্ধু যোগ দিয়েছেন · {rewarded} জন প্রথম লেসন শেষ করেছেন · {pending} জন পথে আছেন',
+  'Friend invite saved — finish your first lesson and you both get {n} XP.':
+    'বন্ধুর আমন্ত্রণ সংরক্ষিত — প্রথম লেসন শেষ করুন, দুজনেই {n} XP পাবেন।',
+  '+{n} XP referral bonus! You and your friend both earned it.':
+    '+{n} XP রেফারেল বোনাস! আপনি ও আপনার বন্ধু দুজনেই পেয়েছেন।',
+  'You were invited by a friend! Create your account and finish your first lesson — you both get {n} XP.':
+    'আপনাকে এক বন্ধু আমন্ত্রণ জানিয়েছেন! অ্যাকাউন্ট খুলে প্রথম লেসন শেষ করুন — দুজনেই {n} XP পাবেন।',
+
   // Pet (choose / rename / mood / growth / spendable XP)
   'Your pet': 'আপনার পোষা প্রাণী',
   'Choose your pet': 'আপনার পোষা প্রাণী বেছে নিন',

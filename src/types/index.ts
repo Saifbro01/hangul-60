@@ -189,4 +189,10 @@ export interface ProgressState {
   rewards?: RewardsState;
   /** Pet species + name. Older states omit this (default tiger Horangi). */
   pet?: PetState;
+  /**
+   * True once the +200 XP invited-friend bonus has been mirrored into the
+   * local daily ledger (the server grant is the source of truth; this flag
+   * only stops the local mirror being applied twice).
+   */
+  referralBonusApplied?: boolean;
 }

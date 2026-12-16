@@ -8,6 +8,11 @@ import { ToastProvider } from './components/ui';
 import { ThemeProvider } from './contexts/ThemeContext';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { captureReferralFromUrl } from './lib/referral';
+
+// Store a friend's ?ref=CODE invite code before auth renders, so it
+// survives landing -> sign-up -> email confirmation -> first lesson.
+captureReferralFromUrl();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

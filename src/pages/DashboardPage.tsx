@@ -21,6 +21,7 @@ import { DailyMissionCard } from '../components/DailyMissionCard';
 import { EasyStartCard } from '../components/FirstWeek';
 import { showEasyStart } from '../lib/firstWeek';
 import { RewardShopCard } from '../components/RewardShopCard';
+import { InviteFriendsCard } from '../components/InviteFriendsCard';
 import { PetCard } from '../components/PetCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
@@ -144,6 +145,9 @@ export default function DashboardPage() {
 
       {/* XP rewards teaser */}
       <RewardShopCard />
+
+      {/* Invite friends: both earn XP after the friend's first lesson */}
+      <InviteFriendsCard compact />
 
       {/* Mistake strip */}
       <Card className="flex flex-wrap items-center justify-between gap-4">

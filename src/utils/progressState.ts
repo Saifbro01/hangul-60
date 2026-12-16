@@ -27,6 +27,7 @@ export function emptyState(): ProgressState {
     missionActivity: {},
     rewards: emptyRewards(),
     pet: emptyPet(),
+    referralBonusApplied: false,
   };
 }
 
@@ -248,6 +249,9 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     missionActivity: mergeMissionActivity(a.missionActivity, b.missionActivity),
     rewards: mergeRewards(a.rewards, b.rewards),
     pet: mergePet(a.pet, b.pet),
+    // Once the referral bonus is mirrored on any device it stays mirrored;
+    // the daily-ledger merge above already keeps the higher XP.
+    referralBonusApplied: Boolean(a.referralBonusApplied || b.referralBonusApplied),
   };
 }
 
@@ -470,5 +474,5 @@ export function validateImport(raw: unknown): ProgressState | string {
     }
   }
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity, rewards: parseRewards(r.rewards), pet: parsePet(r.pet) };
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity, rewards: parseRewards(r.rewards), pet: parsePet(r.pet), referralBonusApplied: r.referralBonusApplied === true };
 }
