@@ -20,7 +20,7 @@ import {
  * image file where supported), a Facebook sharer link and PNG download.
  * Everything is generated on-device; nothing is uploaded.
  */
-export function ShareProgressCard() {
+export function ShareProgressCard({ compact = false }: { compact?: boolean } = {}) {
   const { fullName, user } = useAuth();
   const { state } = useProgress();
   const { t, settings } = useSettings();
@@ -91,7 +91,7 @@ export function ShareProgressCard() {
   };
 
   return (
-    <Card className="space-y-4">
+    <Card className={compact ? "space-y-3 p-4" : "space-y-4"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="eyebrow">{t('Share your progress')}</p>
@@ -116,7 +116,7 @@ export function ShareProgressCard() {
           streak: data.streak,
           xp: data.xp,
         })}
-        className="h-auto w-full rounded-2xl border border-white/[.08]"
+        className={compact ? "mx-auto h-auto w-full max-w-sm rounded-xl border border-white/[.08]" : "h-auto w-full rounded-2xl border border-white/[.08]"}
       />
 
       <div className="flex flex-wrap gap-2.5">

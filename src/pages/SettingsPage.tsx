@@ -1,11 +1,15 @@
+import { useEffect, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Award, BarChart3, BellRing, Compass, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
-import { Card } from '../components/ui';
+import { Button, Card, useToast } from '../components/ui';
 import { AppearanceSection } from '../components/theme/AppearanceSection';
 import { AudioSection } from '../components/settings/AudioSection';
 import { LanguageSection } from '../components/settings/LanguageSection';
 import { NotificationsSection } from '../components/settings/NotificationsSection';
 import { AccountSection } from '../components/settings/AccountSection';
+import { ProgressSection } from '../components/settings/ProgressSection';
+import { Avatar } from '../components/Avatar';
+import { useAvatar } from '../hooks/useAvatar';
 import { InstallSection } from '../components/settings/InstallSection';
 import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
@@ -18,7 +22,26 @@ import { isOwnerEmail } from '../lib/adminStats';
  */
 export default function SettingsPage() {
   const { t } = useSettings();
-  const { configured, user } = useAuth();
+  const { configured, user, fullName, updateName } = useAuth();
+  const { show } = useToast();
+  const [name, setName] = useState(fullName);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => { setName(fullName); }, [fullName]);
+  useEffect(() => {
+    if (window.location.hash.includes('edit-profile')) {
+      document.getElementById('edit-profile')?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+  const saveName = async (e: FormEvent) => {
+    e.preventDefault();
+    const trimmed = name.trim();
+    if (!trimmed) return;
+    setSaving(true);
+    const err = await updateName(trimmed);
+    setSaving(false);
+    if (err) show(err, 'error'); else show(t('Profile updated.'), 'success');
+  };
+  const avatar = useAvatar(fullName || user?.email?.split('@')[0] || 'Guest');
   return (
     <div className="grain relative min-h-dvh bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
@@ -101,6 +124,38 @@ export default function SettingsPage() {
 
           <Card className="p-6 md:p-7">
             <InstallSection />
+          </Card>
+
+          <div id="edit-profile" className="scroll-mt-6">
+          <Card className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex min-w-0 items-center gap-3">
+                <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={44} />
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold">{t('Edit profile')}</h2>
+                  {configured && user && <p className="truncate text-xs text-slate-400">Email: {user.email}</p>}
+                </div>
+              </div>
+              <Link to="/profile/avatar" className="text-sm font-semibold text-accent hover:underline">
+                {t('Choose avatar')}
+              </Link>
+            </div>
+            {configured && user && (
+              <form onSubmit={saveName} className="flex flex-wrap items-end gap-3">
+                <label className="min-w-52 flex-1 text-sm">
+                  <span className="text-slate-300">{t('Display name')}</span>
+                  <input className="mt-1.5 w-full rounded-xl border border-white/10 bg-ink px-4 py-2.5 outline-none focus:border-accent" value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+                </label>
+                <Button type="submit" disabled={saving || !name.trim() || name.trim() === fullName.trim()}>
+                  {saving ? t('Saving…') : t('Save profile')}
+                </Button>
+              </form>
+            )}
+          </Card>
+          </div>
+
+          <Card className="p-6 md:p-7">
+            <ProgressSection />
           </Card>
 
           {configured && user && (

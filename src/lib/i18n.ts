@@ -1496,6 +1496,9 @@ const BN: Record<string, string> = {
   'A picture of your streak, XP and lessons — made on your device, ready to share.':
     'আপনার স্ট্রিক, XP ও লেসনের একটি ছবি — আপনার ডিভাইসেই তৈরি, শেয়ারের জন্য প্রস্তুত।',
   'Level {n}': 'লেভেল {n}',
+  'Edit profile': 'প্রোফাইল এডিট করুন',
+  'See all': 'সব দেখুন',
+  'XP shop': 'XP শপ',
   'Your Hangul 60 progress card: {done} of {total} lessons, {streak} day streak, {xp} XP':
     'আপনার Hangul 60 অগ্রগতির কার্ড: {total}টি লেসনের মধ্যে {done}টি, {streak} দিনের স্ট্রিক, {xp} XP',
   Share: 'শেয়ার করুন',
