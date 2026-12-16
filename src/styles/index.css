@@ -179,12 +179,12 @@ button, a, input, textarea, select { touch-action: manipulation; }
   height: 46rem;
   border-radius: 9999px;
   filter: blur(110px);
-  opacity: .16;
+  opacity: .09;
   will-change: transform;
   animation: aurora-drift 28s ease-in-out infinite alternate;
 }
-.aurora-bg::before { left: -16rem; top: -20rem; background: var(--th-grad-2, #b8893f); }
-.aurora-bg::after { right: -18rem; bottom: -24rem; background: var(--th-accent-2, #3f7d69); animation-delay: -14s; }
+.aurora-bg::before { left: -22rem; top: -26rem; background: var(--th-grad-2, #b8893f); }
+.aurora-bg::after { right: -24rem; bottom: -30rem; background: var(--th-accent-2, #3f7d69); animation-delay: -14s; }
 .grain { position: relative; isolation: isolate; }
 .grain::after {
   content: "";
@@ -245,8 +245,8 @@ button, a, input, textarea, select { touch-action: manipulation; }
 .inner-glow { box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
 
 @keyframes aurora-drift {
-  from { transform: translate3d(0,0,0) scale(1); opacity: .13; }
-  to { transform: translate3d(5%, 8%, 0) scale(1.14); opacity: .21; }
+  from { transform: translate3d(0,0,0) scale(1); opacity: .06; }
+  to { transform: translate3d(5%, 8%, 0) scale(1.14); opacity: .11; }
 }
 @keyframes progress-shine { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
 .progress-shine { position: relative; overflow: hidden; }
@@ -359,7 +359,7 @@ textarea:-webkit-autofill {
 }
 
 @media (max-width: 640px) {
-  .aurora-bg::before, .aurora-bg::after { filter: blur(64px); opacity: .12; }
+  .aurora-bg::before, .aurora-bg::after { filter: blur(64px); opacity: .07; }
   .rule-grid { display: none; }
 }
 @media (max-width: 767px) { input, textarea, select { font-size: 16px !important; } }
@@ -368,6 +368,115 @@ textarea:-webkit-autofill {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+
+/* ---------- Light theme (Ivory Daylight) ----------
+   The app was designed dark-first: many surfaces use white-alpha tints and a
+   fixed warm-grey text scale. When applyTheme() detects a light background it
+   sets data-theme-mode='light' and this layer re-points those fixed colours
+   at the theme tokens, so the light preset (and light custom themes) stay
+   readable without touching component markup. Dark themes are unaffected. */
+html[data-theme-mode='light'] { color-scheme: light; }
+html[data-theme-mode='light'] ::selection { background: rgba(185, 143, 82, .35); color: var(--th-text); }
+html[data-theme-mode='light'] .glass {
+  background: linear-gradient(165deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 26px 60px -34px rgba(90, 66, 28, .35);
+}
+html[data-theme-mode='light'] .glass-strong {
+  background: linear-gradient(165deg, rgba(255,255,255,.96), rgba(250,246,238,.94));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.95), 0 30px 70px -34px rgba(90, 66, 28, .4);
+}
+html[data-theme-mode='light'] .glass-subtle { background: rgba(34,28,18,.035); border-color: var(--th-border); }
+html[data-theme-mode='light'] .glass-hover:hover { box-shadow: 0 34px 70px -34px rgba(90,66,28,.45), 0 0 0 1px rgba(138,90,18,.12); }
+html[data-theme-mode='light'] .panel-sheen::after { background: linear-gradient(90deg, transparent, rgba(138,90,18,.35), transparent); }
+html[data-theme-mode='light'] .eyebrow { color: var(--th-accent); }
+html[data-theme-mode='light'] .hairline { background: linear-gradient(90deg, transparent, rgba(138,90,18,.35), transparent); }
+html[data-theme-mode='light'] .text-gradient { background: linear-gradient(105deg, #4a3408 4%, #8a5a12 52%, #b98f52 96%); -webkit-background-clip: text; background-clip: text; }
+html[data-theme-mode='light'] .rule-grid { background-image: linear-gradient(90deg, rgba(122,90,40,.08) 1px, transparent 1px); }
+html[data-theme-mode='light'] .shimmer { background-image: linear-gradient(90deg, rgba(34,28,18,.04) 0%, rgba(185,143,82,.14) 50%, rgba(34,28,18,.04) 100%); }
+html[data-theme-mode='light'] input:-webkit-autofill,
+html[data-theme-mode='light'] input:-webkit-autofill:hover,
+html[data-theme-mode='light'] input:-webkit-autofill:focus,
+html[data-theme-mode='light'] textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--th-text);
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  caret-color: var(--th-text);
+}
+/* Fixed warm-grey / ivory text scale -> theme tokens */
+html[data-theme-mode='light'] .text-\[\#6f6a60\],
+html[data-theme-mode='light'] .text-\[\#7c766a\],
+html[data-theme-mode='light'] .text-\[\#7e796e\],
+html[data-theme-mode='light'] .text-\[\#8b7f66\],
+html[data-theme-mode='light'] .text-\[\#8f897d\],
+html[data-theme-mode='light'] .text-\[\#918b7e\],
+html[data-theme-mode='light'] .text-\[\#938d81\],
+html[data-theme-mode='light'] .text-\[\#9d978a\],
+html[data-theme-mode='light'] .text-\[\#a89a7c\],
+html[data-theme-mode='light'] .text-\[\#a9a295\],
+html[data-theme-mode='light'] .text-\[\#b6ae9e\],
+html[data-theme-mode='light'] .text-\[\#b9b3a6\],
+html[data-theme-mode='light'] .text-\[\#cdbfa4\] { color: var(--th-muted); }
+html[data-theme-mode='light'] .text-\[\#c9c2b4\],
+html[data-theme-mode='light'] .text-\[\#cfc8ba\],
+html[data-theme-mode='light'] .text-\[\#cfc9ba\],
+html[data-theme-mode='light'] .text-\[\#d6dbe1\],
+html[data-theme-mode='light'] .text-\[\#d8cfbd\],
+html[data-theme-mode='light'] .text-\[\#d9c8a5\],
+html[data-theme-mode='light'] .text-\[\#d9d2c3\],
+html[data-theme-mode='light'] .text-\[\#ddd6c8\],
+html[data-theme-mode='light'] .text-\[\#e3dccd\],
+html[data-theme-mode='light'] .text-\[\#e9dcc2\],
+html[data-theme-mode='light'] .text-\[\#e9e2d5\],
+html[data-theme-mode='light'] .text-\[\#f1e1bd\],
+html[data-theme-mode='light'] .text-\[\#f3e3bd\],
+html[data-theme-mode='light'] .text-\[\#efd9a9\] { color: var(--th-text); }
+html[data-theme-mode='light'] .hover\:text-\[\#c9c2b4\]:hover,
+html[data-theme-mode='light'] .hover\:text-\[\#d9d2c3\]:hover,
+html[data-theme-mode='light'] .hover\:text-\[\#e9e2d5\]:hover,
+html[data-theme-mode='light'] .hover\:text-\[\#f3e3bd\]:hover { color: var(--th-text); }
+html[data-theme-mode='light'] .text-\[\#d9b878\],
+html[data-theme-mode='light'] .text-\[\#e8cfa2\],
+html[data-theme-mode='light'] .text-\[\#e2b08a\] { color: var(--th-accent); }
+html[data-theme-mode='light'] .text-\[\#b3d7c9\] { color: var(--th-accent-2); }
+html[data-theme-mode='light'] .bg-\[\#0c0c11\],
+html[data-theme-mode='light'] .bg-\[\#171512\] { background-color: var(--th-surface); }
+/* White-alpha surfaces/borders -> ink-alpha equivalents */
+html[data-theme-mode='light'] .bg-white\/10 { background-color: rgb(34 28 18 / 0.18); }
+html[data-theme-mode='light'] .bg-white\/5 { background-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .bg-white\/\[\.012\] { background-color: rgb(34 28 18 / 0.039); }
+html[data-theme-mode='light'] .bg-white\/\[\.015\] { background-color: rgb(34 28 18 / 0.044); }
+html[data-theme-mode='light'] .bg-white\/\[\.025\] { background-color: rgb(34 28 18 / 0.06); }
+html[data-theme-mode='light'] .bg-white\/\[\.02\] { background-color: rgb(34 28 18 / 0.052); }
+html[data-theme-mode='light'] .bg-white\/\[\.035\] { background-color: rgb(34 28 18 / 0.076); }
+html[data-theme-mode='light'] .bg-white\/\[\.03\] { background-color: rgb(34 28 18 / 0.068); }
+html[data-theme-mode='light'] .bg-white\/\[\.04\] { background-color: rgb(34 28 18 / 0.084); }
+html[data-theme-mode='light'] .bg-white\/\[\.05\] { background-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .bg-white\/\[\.06\] { background-color: rgb(34 28 18 / 0.116); }
+html[data-theme-mode='light'] .bg-white\/\[\.07\] { background-color: rgb(34 28 18 / 0.132); }
+html[data-theme-mode='light'] .border-white\/10 { border-color: rgb(34 28 18 / 0.18); }
+html[data-theme-mode='light'] .border-white\/15 { border-color: rgb(34 28 18 / 0.26); }
+html[data-theme-mode='light'] .border-white\/20 { border-color: rgb(34 28 18 / 0.34); }
+html[data-theme-mode='light'] .border-white\/5 { border-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .border-white\/\[\.05\] { border-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .border-white\/\[\.06\] { border-color: rgb(34 28 18 / 0.116); }
+html[data-theme-mode='light'] .border-white\/\[\.07\] { border-color: rgb(34 28 18 / 0.132); }
+html[data-theme-mode='light'] .border-white\/\[\.08\] { border-color: rgb(34 28 18 / 0.148); }
+html[data-theme-mode='light'] .divide-white\/\[\.05\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .divide-white\/\[\.06\] > :not([hidden]) ~ :not([hidden]) { border-color: rgb(34 28 18 / 0.116); }
+html[data-theme-mode='light'] .hover\:bg-white\/10:hover { background-color: rgb(34 28 18 / 0.18); }
+html[data-theme-mode='light'] .hover\:bg-white\/5:hover { background-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.035\]:hover { background-color: rgb(34 28 18 / 0.076); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.03\]:hover { background-color: rgb(34 28 18 / 0.068); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.045\]:hover { background-color: rgb(34 28 18 / 0.092); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.04\]:hover { background-color: rgb(34 28 18 / 0.084); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.05\]:hover { background-color: rgb(34 28 18 / 0.1); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.06\]:hover { background-color: rgb(34 28 18 / 0.116); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.07\]:hover { background-color: rgb(34 28 18 / 0.132); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.08\]:hover { background-color: rgb(34 28 18 / 0.148); }
+html[data-theme-mode='light'] .hover\:bg-white\/\[\.09\]:hover { background-color: rgb(34 28 18 / 0.164); }
+html[data-theme-mode='light'] .hover\:border-white\/20:hover { border-color: rgb(34 28 18 / 0.34); }
+html[data-theme-mode='light'] .hover\:border-white\/25:hover { border-color: rgb(34 28 18 / 0.4); }
+html[data-theme-mode='light'] .ring-white\/\[\.06\] { --tw-ring-color: rgb(34 28 18 / 0.116); }
 
 /* Printing (certificate): light page, no app chrome. */
 @media print {

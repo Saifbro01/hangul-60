@@ -92,3 +92,16 @@
     transition: none;
   }
 }
+
+/* Light theme: dock becomes an ivory glass pill. */
+html[data-theme-mode='light'] .mobile-dock__inner {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(250, 246, 238, 0.96));
+  box-shadow:
+    0 20px 54px -14px rgba(90, 66, 28, 0.35),
+    0 0 46px -16px rgba(185, 143, 82, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 0 0 1px rgba(122, 90, 40, 0.18);
+}
+html[data-theme-mode='light'] .mobile-dock__link { color: var(--th-muted); }
+html[data-theme-mode='light'] .mobile-dock__link:hover { color: var(--th-text); }
+html[data-theme-mode='light'] .mobile-dock__link[aria-current="page"] { color: var(--th-accent); }

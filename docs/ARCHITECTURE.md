@@ -6,7 +6,7 @@ _Last updated: December 2026 (60 lessons complete; see README for the feature li
 
 | Layer | What it does | Key files |
 |---|---|---|
-| Routing | `HashRouter` (works on both GitHub Pages and Cloudflare Pages without a 404 fallback). Landing and auth load eagerly; every other page is a lazy chunk behind a skeleton fallback. Public routes: `/`, `/login`, `/signup`, `/forgot`, `/reset`, `/settings`, `/privacy`, `/terms`. The rest sit under `AppLayout` inside a `Protected` wrapper. | `src/App.tsx` |
+| Routing | `HashRouter` (works on Cloudflare Pages without a 404 fallback). Landing and auth load eagerly; every other page is a lazy chunk behind a skeleton fallback. Public routes: `/`, `/login`, `/signup`, `/forgot`, `/reset`, `/settings`, `/privacy`, `/terms`, `/certificate/share`. The rest sit under `AppLayout` inside a `Protected` wrapper. | `src/App.tsx` |
 | Error handling | A top-level `ErrorBoundary` turns render crashes into a recovery panel instead of a blank screen. | `src/components/ErrorBoundary.tsx`, `src/main.tsx` |
 | Auth | Supabase email/password, email verification, password recovery. A profile row is created by a database trigger. | `src/contexts/AuthContext.tsx`, `supabase/migrations/0001_init.sql` |
 | Progress | Local-first in `localStorage` (`hangul60:progress:<userId\|guest>`). Signed-in state merges with the cloud copy (flags OR-ed, best quiz wins, attempts/bookmarks deduped, daily minutes/XP max-ed, review cards by latest review) and only changed rows are pushed. Daily login streaks ride on `daily_activity` rows. | `src/contexts/ProgressContext.tsx`, `src/services/progressService.ts`, `src/utils/progressState.ts` |
@@ -18,7 +18,7 @@ _Last updated: December 2026 (60 lessons complete; see README for the feature li
 | Search | Ctrl/Cmd+K palette over pages, all 60 lessons and unique vocabulary (English + Bangla), lazy-loaded with its index. | `src/components/CommandPalette.tsx`, `src/lib/searchIndex.ts` |
 | Weekly insights | Profile recap (12-week heatmap, 7-day review forecast, last-7-days totals) computed read-only from saved progress. | `src/lib/weekly.ts`, `src/components/WeekRecap.tsx` |
 | PWA | Manifest with screenshots/shortcuts; service worker runtime-caches the shell and hashed assets (navigations network-first), with an update prompt. Hashed `/assets/*` also get one-year immutable caching via `public/_headers` on Cloudflare. | `public/sw.js`, `public/manifest.webmanifest` |
-| Deploy | Canonical production is **Cloudflare Pages** from `main` (`hangul60.pages.dev`). A GitHub Pages workflow exists for the `github.io` mirror; keep only one canonical. `vite.config` uses `base: './'`. | `.github/workflows/deploy.yml`, `public/_headers` |
+| Deploy | **Cloudflare Pages** from `main` (`hangul60.pages.dev`) is the sole canonical deploy; the former GitHub Pages workflow was removed to avoid split-brain deploys. `vite.config` uses `base: './'`. CI (`.github/workflows/ci.yml`) runs typecheck, unit tests and build on PRs/feature branches. | `public/_headers`, `.github/workflows/ci.yml` |
 
 ### Invariants that breaking changes must preserve
 
@@ -52,12 +52,13 @@ _Last updated: December 2026 (60 lessons complete; see README for the feature li
   remain until the owner deletes it in Supabase.
 - **CSP is Report-Only** in `public/_headers`. Review violations in the
   Cloudflare dashboard, then promote to an enforcing `Content-Security-Policy`.
-- **Deploy duplication:** both Cloudflare Pages and the GitHub Pages workflow
-  can publish from `main`, and the secondary "Workers Builds" check reports a
-  pre-existing failure on PRs. Pick one canonical deploy.
-- **CI gate:** workflows run typecheck + build (now via `npm ci` from the
-  committed lockfile). Unit/e2e suites are run locally; adding them to CI is
-  recommended once runner time is acceptable.
+- **Workers Builds check:** Cloudflare Pages is the only deploy, but a
+  secondary Cloudflare "Workers Builds" check still reports a pre-existing
+  failure on PRs. That check is configured Cloudflare-side (not in this
+  repo), so only the project owner can disable it in the Cloudflare
+  dashboard. It does not affect the Pages production deploy.
+- **CI gate:** CI runs typecheck + unit tests + build. The Playwright e2e
+  suite is still run locally only.
 
 ## Verification
 

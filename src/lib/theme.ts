@@ -15,7 +15,8 @@ export type ThemeId =
   | 'champagne-gold'
   | 'emerald-night'
   | 'rose-neon'
-  | 'midnight-aurora';
+  | 'midnight-aurora'
+  | 'ivory-daylight';
 
 export interface ThemeTokens {
   /** page background */
@@ -198,6 +199,25 @@ export const THEME_PRESETS: ThemePreset[] = [
     warning: '#fbbf24',
     error: '#f87171',
   },
+  {
+    id: 'ivory-daylight',
+    name: 'Ivory Daylight',
+    description: 'Ivory · Deep Gold · Celadon',
+    swatches: ['#faf6ee', '#ffffff', '#8a5a12', '#1f6f57'],
+    background: '#faf6ee',
+    surface: '#ffffff',
+    accent: '#8a5a12',
+    accentSecondary: '#1f6f57',
+    text: '#221c12',
+    muted: '#5d5546',
+    border: 'rgba(122, 90, 40, 0.24)',
+    gradientStart: '#e9c979',
+    gradientEnd: '#b98f52',
+    glow: 'rgba(185, 143, 82, 0.35)',
+    success: '#1f7a4d',
+    warning: '#9a6206',
+    error: '#b3261e',
+  },
 ];
 
 export function getPreset(id: ThemeId): ThemePreset {
@@ -261,10 +281,16 @@ export function contrastRatio(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
+/** True when the theme background is light; drives the `data-theme-mode` override layer in CSS. */
+export function isLightTheme(tokens: ThemeTokens): boolean {
+  return luminance(tokens.background) > 0.5;
+}
+
 /** Apply theme tokens to documentElement as CSS custom properties (non-destructive; only `--th-*` + re-pointed `--color-*`). */
 export function applyTheme(tokens: ThemeTokens): void {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
+  root.dataset.themeMode = isLightTheme(tokens) ? 'light' : 'dark';
   const set = (k: string, v: string) => root.style.setProperty(k, v);
 
   // semantic tokens
@@ -325,6 +351,7 @@ export function clearTheme(): void {
   const root = document.documentElement;
   const props = Array.from(root.style).filter((p) => p.startsWith('--th-') || p.startsWith('--color-'));
   for (const p of props) root.style.removeProperty(p);
+  delete root.dataset.themeMode;
   document.body.style.backgroundColor = '';
   document.body.style.color = '';
 }

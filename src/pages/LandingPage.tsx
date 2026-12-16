@@ -56,7 +56,7 @@ export default function LandingPage() {
     <div className="relative min-h-dvh overflow-hidden bg-ink">
       <div className="aurora-bg" aria-hidden="true" />
       <div className="rule-grid" aria-hidden="true" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_50%_-10%,rgba(217,184,120,.16),transparent_62%)]" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px] bg-[radial-gradient(ellipse_at_50%_-10%,rgba(217,184,120,.07),transparent_62%)]" aria-hidden="true" />
 
       <header className="relative z-10 mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-6 sm:px-5 md:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-2 sm:gap-3">

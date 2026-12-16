@@ -99,9 +99,9 @@ read-only for signed-in students.
 ## Deploy
 
 Production (`hangul60.pages.dev`) is deployed by **Cloudflare Pages** from
-`main`. The GitHub Actions workflow `.github/workflows/deploy.yml` can also
-publish the same build to GitHub Pages; keep one of them as the canonical
-deploy and disable the other to avoid split-brain deploys.
+`main` — the sole canonical deploy. (A former GitHub Pages workflow was
+removed to avoid split-brain deploys.) CI runs typecheck, unit tests and
+build on pull requests and feature branches.
 
 Environment variables (build-time, public by design): `VITE_SUPABASE_URL`,
 `VITE_SUPABASE_ANON_KEY`. See `.env.example`.

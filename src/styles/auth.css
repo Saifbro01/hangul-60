@@ -167,3 +167,17 @@
   }
   .auth-btn, .auth-input { transition: none !important; }
 }
+
+/* Light theme: auth stage follows the ivory palette. */
+html[data-theme-mode='light'] .auth-stage { background: var(--th-bg); }
+html[data-theme-mode='light'] .auth-blob { opacity: 0.18; }
+html[data-theme-mode='light'] .auth-particles { opacity: 0.25; }
+html[data-theme-mode='light'] .auth-input {
+  border-color: var(--th-border);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--th-text);
+}
+html[data-theme-mode='light'] .auth-input::placeholder { color: var(--th-muted); }
+html[data-theme-mode='light'] .auth-input:focus { background: #fff; }
+html[data-theme-mode='light'] .auth-link { color: var(--th-accent); }
+html[data-theme-mode='light'] .auth-link:hover { color: var(--th-text); }
