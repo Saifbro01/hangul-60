@@ -27,7 +27,7 @@ import { completedDays } from '../utils/progressState';
 const STEP_ICONS = [Sparkles, GraduationCap, Mic, Gamepad2, BookOpen, Award, BellRing];
 
 /** Saif, the Hangul 60 guide — inline SVG so it works offline, no images. */
-function SaifCharacter() {
+export function SaifCharacter() {
   return (
     <svg
       viewBox="0 0 120 120"

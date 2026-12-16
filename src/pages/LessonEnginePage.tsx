@@ -33,6 +33,8 @@ import {
   getUnit,
 } from '../engine/curriculum';
 import type { SessionResult } from '../engine/types';
+import { isFirstWeekDay } from '../lib/firstWeek';
+import { MilestoneCard, SaifTip } from '../components/FirstWeek';
 
 type Tab = 'learn' | 'practice';
 
@@ -82,6 +84,7 @@ export default function LessonEnginePage() {
   const prev = getPreviousLesson(lesson.day);
   const next = getNextLesson(lesson.day);
   const percent = result && result.total > 0 ? Math.round((result.score / result.total) * 100) : 0;
+  const firstWeek = isFirstWeekDay(lesson.day);
   const passed = percent >= PASS_PERCENT;
 
   const finish = (session: SessionResult) => {
@@ -127,6 +130,8 @@ export default function LessonEnginePage() {
           )}
         </div>
       </header>
+
+      {firstWeek && <SaifTip day={lesson.day} />}
 
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t('Lesson mode')}>
         <button
@@ -285,6 +290,10 @@ export default function LessonEnginePage() {
                 </p>
               </div>
               <ProgressBar value={percent} />
+              {passed && firstWeek && <MilestoneCard day={lesson.day} />}
+              {firstWeek && !passed && (
+                <p className="text-sm text-slate-400">{t('No penalty for retrying this week. Hints are free — try again whenever you are ready.')}</p>
+              )}
               {result.wrong.length > 0 && (
                 <p className="text-sm text-slate-400">
                   {t('Words to review:')} <span className="korean font-semibold text-accent">{result.wrong.join(' · ')}</span>
@@ -310,6 +319,7 @@ export default function LessonEnginePage() {
               exercises={exercises}
               onComplete={finish}
               completeLabel={t('Finish practice')}
+              gentleHints={firstWeek}
             />
           )}
         </div>

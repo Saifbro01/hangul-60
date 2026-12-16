@@ -6,6 +6,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import type { Language } from '../lib/i18n';
 import type { Exercise, SessionResult } from '../engine/types';
 import { normalizeKorean } from '../utils/speechFeedback';
+import { hintForAnswer } from '../lib/firstWeek';
 
 const TYPE_LABEL: Record<Exercise['type'], string> = {
   mcq: 'Multiple choice',
@@ -39,10 +40,13 @@ export function ExercisePlayer({
   exercises,
   onComplete,
   completeLabel,
+  gentleHints = false,
 }: {
   exercises: Exercise[];
   onComplete: (result: SessionResult) => void;
   completeLabel?: string;
+  /** Week 1: free first-letter hint on every question, no penalty. */
+  gentleHints?: boolean;
 }) {
   const [index, setIndex] = useState(0);
   const current = exercises[index];
@@ -425,6 +429,25 @@ export function ExercisePlayer({
                   </button>
                 )}
               </div>
+            )}
+          </div>
+        )}
+
+        {gentleHints && !checked && current.type !== 'matching' && !(current.type === 'typing' && current.hint) && (
+          <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            {hintShown ? (
+              <span>
+                {t('Hint:')} <span className="korean text-base tracking-widest text-accent">{hintForAnswer(answerText(current))}</span>
+                <span className="ml-2">{t('Free hint — no points lost.')}</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setHintShown(true)}
+                className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-white/10 px-3 py-1.5 font-medium text-slate-300 hover:bg-white/5"
+              >
+                <Lightbulb size={14} /> {t('Show hint')}
+              </button>
             )}
           </div>
         )}

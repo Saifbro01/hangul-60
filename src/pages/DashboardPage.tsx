@@ -18,6 +18,8 @@ import { AdSlot } from '../components/AdSlot';
 import { RecommendedNext } from '../components/RecommendedNext';
 import { WordOfDayCard } from '../components/WordOfDayCard';
 import { DailyMissionCard } from '../components/DailyMissionCard';
+import { EasyStartCard } from '../components/FirstWeek';
+import { showEasyStart } from '../lib/firstWeek';
 import { ShareProgressCard } from '../components/ShareProgressCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
@@ -112,6 +114,10 @@ export default function DashboardPage() {
 
       {/* Today: next lesson, short actions, progress and time */}
       <RecommendedNext />
+
+      {showEasyStart(currentDay, doneCount) && (
+        <EasyStartCard currentDay={currentDay} completedCount={doneCount} streak={streak} />
+      )}
 
       {/* Daily mission */}
       <DailyMissionCard />

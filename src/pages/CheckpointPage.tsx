@@ -143,6 +143,7 @@ export default function CheckpointPage() {
           exercises={exercises}
           onComplete={finish}
           completeLabel={t('Finish checkpoint')}
+          gentleHints={unit.module === 1}
         />
       ) : (
         <EmptyState title={t('Checkpoint coming soon')} text={t('This module does not have enough practice content for a checkpoint yet.')} />
