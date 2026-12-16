@@ -13,6 +13,7 @@ import {
   PET_SPECIES,
   canChoosePet,
   nextPetStage,
+  petChoicePrompt,
   petHappiness,
   petMood,
   petNameOf,
@@ -22,6 +23,7 @@ import {
   petStage,
   type PetStage,
 } from '../lib/pet';
+import type { PetSpecies } from '../types';
 import { spendableXp } from '../lib/rewards';
 import { localDateKey } from '../lib/localDate';
 import { speakKorean } from '../services/koreanAudio';
@@ -53,6 +55,8 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
   const [taps, setTaps] = useState(0);
+  // Tapping an animal only highlights it; the pet changes on Confirm.
+  const [pending, setPending] = useState<PetSpecies | null>(null);
   const [phraseIndex, setPhraseIndex] = useState<number | null>(null);
   const timer = useRef<number | null>(null);
 
@@ -96,6 +100,25 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
   const saveName = () => {
     renamePetTo(draft);
     setEditing(false);
+  };
+
+  const prompt = pending ? petChoicePrompt(state, pending, xp) : null;
+  const pendingInfo = pending ? petSpeciesInfo(pending) : null;
+
+  const tapAnimal = (id: PetSpecies) => {
+    // Already their pet: nothing to confirm. Otherwise just highlight it —
+    // no selection (and no XP spend) until Confirm is tapped.
+    if (chosen && id === species) {
+      setPending(null);
+      return;
+    }
+    setPending((current) => (current === id ? null : id));
+  };
+
+  const confirmChoice = () => {
+    if (!pending || !prompt?.affordable) return;
+    choosePet(pending);
+    setPending(null);
   };
 
   return (
@@ -228,20 +251,22 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
         <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
           {PET_SPECIES.map((info) => {
             const selected = info.id === species;
+            const highlighted = info.id === pending;
             const affordable = canChoosePet(state, info.id, xp);
             return (
               <button
                 key={info.id}
                 type="button"
-                disabled={!affordable}
-                onClick={() => choosePet(info.id)}
-                aria-pressed={selected}
+                onClick={() => tapAnimal(info.id)}
+                aria-pressed={highlighted || (selected && chosen)}
                 className={`flex flex-col items-center gap-1 rounded-2xl border px-2 py-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
-                  selected
-                    ? 'border-accent/60 bg-accent/10'
-                    : affordable
-                      ? 'border-white/[.08] bg-white/[.02] hover:border-accent/35 hover:bg-white/[.05]'
-                      : 'cursor-not-allowed border-white/[.05] opacity-45'
+                  highlighted
+                    ? 'border-accent bg-accent/15 ring-2 ring-accent/60'
+                    : selected && chosen
+                      ? 'border-accent/60 bg-accent/10'
+                      : affordable
+                        ? 'border-white/[.08] bg-white/[.02] hover:border-accent/35 hover:bg-white/[.05]'
+                        : 'border-white/[.05] opacity-60 hover:border-accent/35'
                 }`}
               >
                 <HorangiAvatar species={info.id} name={info.defaultName} className="h-12 w-12" />
@@ -257,12 +282,58 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
             );
           })}
         </div>
-        {chosen && balance < PET_CHANGE_COST && (
-          <p className="mt-2 text-xs text-slate-400">
-            {t('Earn {n} more spendable XP to change your pet. Your total XP and unlocks never go down.', {
-              n: PET_CHANGE_COST - balance,
-            })}
-          </p>
+        {prompt && pendingInfo ? (
+          <div
+            role="alertdialog"
+            aria-label={t('Choose {animal} as your pet?', { animal: t(pendingInfo.animal) })}
+            className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-accent/40 bg-accent/[.07] px-4 py-3"
+          >
+            <HorangiAvatar species={pendingInfo.id} name={pendingInfo.defaultName} className="h-12 w-12 shrink-0" />
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-bold text-ivory">
+                {t('Choose {animal} as your pet?', { animal: t(pendingInfo.animal) })}
+              </p>
+              <p className="mt-0.5 text-xs text-slate-300">
+                {prompt.isFirstChoice
+                  ? t('Your first pet choice is free!')
+                  : t('Change pet for {n} XP', { n: prompt.cost })}
+                {!prompt.affordable && (
+                  <>
+                    {' · '}
+                    {t('Earn {n} more spendable XP to change your pet. Your total XP and unlocks never go down.', {
+                      n: prompt.shortfall,
+                    })}
+                  </>
+                )}
+              </p>
+            </div>
+            <div className="flex shrink-0 gap-2">
+              <button
+                type="button"
+                onClick={confirmChoice}
+                disabled={!prompt.affordable}
+                className="min-h-10 rounded-xl border border-accent/50 bg-accent/20 px-4 text-sm font-bold text-accent transition enabled:hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-45"
+              >
+                {t('Confirm')}
+              </button>
+              <button
+                type="button"
+                onClick={() => setPending(null)}
+                className="min-h-10 rounded-xl border border-white/10 px-4 text-sm font-semibold text-slate-300 hover:bg-white/5"
+              >
+                {t('Cancel')}
+              </button>
+            </div>
+          </div>
+        ) : (
+          chosen &&
+          balance < PET_CHANGE_COST && (
+            <p className="mt-2 text-xs text-slate-400">
+              {t('Earn {n} more spendable XP to change your pet. Your total XP and unlocks never go down.', {
+                n: PET_CHANGE_COST - balance,
+              })}
+            </p>
+          )
         )}
       </div>
     </Card>

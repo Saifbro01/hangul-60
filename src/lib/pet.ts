@@ -126,6 +126,40 @@ export function canChoosePet(state: ProgressState, species: PetSpecies, lifetime
   return spendableXp(state, lifetimeXp) >= PET_CHANGE_COST;
 }
 
+export interface PetChoicePrompt {
+  species: PetSpecies;
+  /** Spendable XP confirming will cost: 0 for the free first choice. */
+  cost: number;
+  isFirstChoice: boolean;
+  affordable: boolean;
+  /** Extra spendable XP still needed when not affordable. */
+  shortfall: number;
+}
+
+/**
+ * What tapping an animal should ask before anything changes. Tapping only
+ * highlights the animal and shows this prompt; the pet (and any XP spend)
+ * changes only when the learner confirms. Returns null when the tapped
+ * animal already is their chosen pet — nothing to confirm.
+ */
+export function petChoicePrompt(
+  state: ProgressState,
+  species: PetSpecies,
+  lifetimeXp: number,
+): PetChoicePrompt | null {
+  const pet = petOf(state);
+  if (pet.chosen && pet.species === species) return null;
+  const cost = pet.chosen ? PET_CHANGE_COST : 0;
+  const balance = spendableXp(state, lifetimeXp);
+  return {
+    species,
+    cost,
+    isFirstChoice: !pet.chosen,
+    affordable: balance >= cost,
+    shortfall: Math.max(0, cost - balance),
+  };
+}
+
 /** Merge two pet states: the most recent rename wins. */
 export function mergePet(a?: PetState, b?: PetState): PetState {
   const norm = (x?: PetState): PetState =>

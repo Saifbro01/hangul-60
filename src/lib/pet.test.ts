@@ -8,6 +8,7 @@ import {
   cleanPetName,
   mergePet,
   parsePet,
+  petChoicePrompt,
   petHappiness,
   petMood,
   petNameOf,
@@ -169,6 +170,46 @@ describe('pet choice and spendable XP', () => {
     } else {
       throw new Error(imported);
     }
+  });
+
+  it('tapping only prompts: first choice free, change costs, own pet needs no prompt', () => {
+    // First choice: prompt is free and affordable with 0 XP; state unchanged
+    // until confirm (choosePetSpecies) runs.
+    const fresh = emptyState();
+    expect(petChoicePrompt(fresh, 'rabbit', 0)).toEqual({
+      species: 'rabbit',
+      cost: 0,
+      isFirstChoice: true,
+      affordable: true,
+      shortfall: 0,
+    });
+    expect(petSpeciesOf(fresh)).toBe('tiger');
+    expect(fresh.pet?.chosen).toBe(false);
+
+    // After choosing, tapping another animal prompts for the change cost.
+    const chosen = choosePetSpecies(fresh, 'rabbit', 1000);
+    expect(petChoicePrompt(chosen, 'tiger', 1000)).toEqual({
+      species: 'tiger',
+      cost: PET_CHANGE_COST,
+      isFirstChoice: false,
+      affordable: true,
+      shortfall: 0,
+    });
+    // Tapping the current pet: nothing to confirm, no charge.
+    expect(petChoicePrompt(chosen, 'rabbit', 1000)).toBeNull();
+  });
+
+  it('prompt reports the shortfall when a change is unaffordable', () => {
+    const chosen = choosePetSpecies(emptyState(), 'rabbit', 100);
+    expect(petChoicePrompt(chosen, 'tiger', 100)).toEqual({
+      species: 'tiger',
+      cost: PET_CHANGE_COST,
+      isFirstChoice: false,
+      affordable: false,
+      shortfall: PET_CHANGE_COST - 100,
+    });
+    // Confirming anyway (should be disabled in UI) still refuses in logic.
+    expect(choosePetSpecies(chosen, 'tiger', 100)).toBe(chosen);
   });
 
   it('spendXp refuses overdraft and never goes negative', () => {

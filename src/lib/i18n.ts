@@ -86,6 +86,9 @@ const BN: Record<string, string> = {
   'Choose your pet': 'আপনার পোষা প্রাণী বেছে নিন',
   'Your first pet choice is free!': 'প্রথমবার পোষা প্রাণী বেছে নেওয়া ফ্রি!',
   'Changing pet costs {n} XP': 'পোষা প্রাণী বদলাতে {n} XP লাগবে',
+  'Choose {animal} as your pet?': '{animal} কে আপনার পোষা প্রাণী হিসেবে বেছে নেবেন?',
+  'Change pet for {n} XP': '{n} XP দিয়ে পোষা প্রাণী বদলান',
+  Confirm: 'নিশ্চিত করুন',
   'Spendable XP': 'খরচযোগ্য XP',
   'for pet changes and purchases': 'পোষা প্রাণী বদল ও কেনাকাটার জন্য',
   'Earn {n} more spendable XP to change your pet. Your total XP and unlocks never go down.':
