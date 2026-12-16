@@ -40,6 +40,7 @@ const SentenceBuilderPage = lazy(() => import('./pages/SentenceBuilderPage'));
 const TopikMockPage = lazy(() => import('./pages/TopikMockPage'));
 const EpsPage = lazy(() => import('./pages/EpsPage').then(m=>({default:m.EpsPage})));
 const DramaPage = lazy(() => import('./pages/DramaPage').then(m=>({default:m.DramaPage})));
+const WritingPage = lazy(() => import('./pages/WritingPage').then(m=>({default:m.WritingPage})));
 const DeckPage = lazy(() => import('./pages/DeckPage'));
 const StoriesPage = lazy(() => import('./pages/StoriesPage'));
 const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
@@ -236,6 +237,7 @@ export default function App() {
           <Route path="/topik" element={<TopikMockPage />} />
           <Route path="/eps" element={<EpsPage />} />
           <Route path="/drama" element={<DramaPage />} />
+          <Route path="/writing" element={<WritingPage />} />
           <Route path="/deck" element={<DeckPage />} />
           <Route path="/stories" element={<StoriesPage />} />
           <Route path="/stories/:id" element={<StoriesPage />} />

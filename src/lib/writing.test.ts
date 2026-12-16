@@ -1,0 +1,2 @@
+import {describe,it,expect} from 'vitest';import {WRITING_ITEMS,writingScore,writingXp} from './writing';
+describe('writing',()=>{it('has levels',()=>{expect(WRITING_ITEMS.jamo.length).toBeGreaterThan(10);expect(WRITING_ITEMS.word[0].bn).toBeTruthy()});it('scores',()=>{expect(writingScore(1,1)).toBe(100);expect(writingScore(0,0)).toBe(0);expect(writingXp(90)).toBe(10);expect(writingXp(10)).toBe(0)})});

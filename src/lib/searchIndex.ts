@@ -44,6 +44,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-dictation', title: 'Listening Dictation', subtitle: 'Hear it, then build or type it', to: '/dictation', keywords: 'dictation listening write type hear sentence game' },
   { id: 'page-builder', title: 'Sentence Builder', subtitle: 'Tap Korean words into a sentence', to: '/builder', keywords: 'sentence builder build word order tiles grammar game duolingo' },
   { id: 'page-drama', title: 'K-drama Dialogue', subtitle: 'Drama-style scenes with audio and quiz', to: '/drama', keywords: 'kdrama drama dialogue scene cafe conversation' },
+  { id: 'page-writing', title: 'Handwriting practice', subtitle: 'Trace Hangul letters and words with your finger', to: '/writing', keywords: 'handwriting writing trace draw finger hangul letters practice লেখা' },
   { id: 'page-eps', title: 'EPS-TOPIK Special', subtitle: 'Factory, safety and sign Korean with mini mock', to: '/eps', keywords: 'eps topik korea job factory work safety sign visa' },
   { id: 'page-topik', title: 'TOPIK Mock Timer', subtitle: 'Timed TOPIK I mock exam with auto-submit', to: '/topik', keywords: 'topik mock exam timer test timed practice paper listening reading grammar' },
   { id: 'page-share-card', title: 'Share your progress', subtitle: 'Progress card image with streak, XP and lessons', to: '/profile', keywords: 'share progress card image facebook download streak xp' },

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Blocks, BookOpen, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Layers, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Blocks, BookOpen, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Layers, Mic, PenLine, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -117,6 +117,14 @@ const LABS: PracticeItem[] = [
     desc: 'Drama-style scenes: tap lines to listen, then quiz.',
     meta: '6 scenes · audio · XP',
     icon: BookOpen,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
+  {
+    to: '/writing',
+    title: 'Handwriting practice',
+    desc: 'Trace Hangul letters, syllables and words with your finger.',
+    meta: '3 levels · score · XP',
+    icon: PenLine,
     tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {

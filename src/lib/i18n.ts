@@ -674,6 +674,9 @@ const BN: Record<string, string> = {
 
   // Speaking lab
   'Speaking lab': 'স্পিকিং ল্যাব',
+  'Handwriting practice': 'হাতে লেখা অনুশীলন',
+  'Trace Hangul letters and words with your finger': 'আঙুল দিয়ে হাঙ্গুল অক্ষর ও শব্দ লেখো',
+  'Trace Hangul letters, syllables and words with your finger.': 'আঙুল দিয়ে হাঙ্গুল অক্ষর, সিলেবল ও শব্দ লেখো।',
   'Listen · shadow · speak': 'শুনুন · ছায়ার মতো বলুন · বলুন',
   'Shadow real sentences from your lessons and survival phrases: listen, repeat aloud, then check yourself.':
     'আপনার লেসন আর সারভাইভাল বাক্য শুনে ছায়ার মতো বলুন: শুনুন, জোরে বলুন, তারপর নিজেকে যাচাই করুন।',
