@@ -5,6 +5,8 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { Button, Card, useToast } from './ui';
 import { completedDays, studyStreak, totalXp, TOTAL_LESSONS } from '../utils/progressState';
+import { equippedReward } from '../lib/rewards';
+import { petNameOf, petSpeciesInfo, petSpeciesOf } from '../lib/pet';
 import {
   SITE_URL,
   buildShareCardData,
@@ -16,7 +18,7 @@ import {
 
 /**
  * "Share your progress" card: a live preview of the generated PNG
- * (streak / XP / lessons / level with Saif), plus Web Share (with the
+ * (streak / XP / lessons / level with your pet), plus Web Share (with the
  * image file where supported), a Facebook sharer link and PNG download.
  * Everything is generated on-device; nothing is uploaded.
  */
@@ -37,6 +39,10 @@ export function ShareProgressCard({ compact = false }: { compact?: boolean } = {
         xp: totalXp(state),
         lessonsDone: completedDays(state).length,
         totalLessons: TOTAL_LESSONS,
+        petName: petNameOf(state),
+        petSpecies: petSpeciesOf(state),
+        petKorean: petSpeciesInfo(petSpeciesOf(state)).korean,
+        outfitId: equippedReward(state, 'outfit', totalXp(state))?.id ?? null,
       }),
     [fullName, user, state],
   );

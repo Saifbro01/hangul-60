@@ -1,23 +1,27 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Flame, PartyPopper } from 'lucide-react';
 import { Card, ProgressBar } from './ui';
-import { SaifCharacter } from './OnboardingTour';
+import { HorangiCharacter } from './OnboardingTour';
+import { useProgress } from '../contexts/ProgressContext';
+import { petNameOf } from '../lib/pet';
 import { useSettings } from '../contexts/SettingsContext';
 import { milestoneForDay } from '../lib/firstWeek';
 
-/** Saif's encouragement at the start of a week-1 lesson. */
-export function SaifTip({ day }: { day: number }) {
+/** Horangi's encouragement at the start of a week-1 lesson. */
+export function HorangiTip({ day }: { day: number }) {
   const { t } = useSettings();
+  const { state } = useProgress();
+  const petName = petNameOf(state);
   const message =
     day === 1
-      ? t('Saif says: one lesson today, step by step. I will explain as we go.')
+      ? t('{name} says: one lesson today, step by step. I will explain as we go.', { name: petName })
       : day <= 3
-        ? t('Saif says: hints are free this week and retries cost nothing. Use them!')
-        : t('Saif says: you are almost through week 1. Keep showing up — that is the hard part.');
+        ? t('{name} says: hints are free this week and retries cost nothing. Use them!', { name: petName })
+        : t('{name} says: you are almost through week 1. Keep showing up — that is the hard part.', { name: petName });
   return (
     <Card className="flex items-center gap-3">
       <div className="w-14 shrink-0 [&_svg]:h-14 [&_svg]:w-14">
-        <SaifCharacter />
+        <HorangiCharacter />
       </div>
       <div className="min-w-0">
         <p className="text-sm font-semibold text-ivory">{t('Easy first week')}</p>
@@ -71,7 +75,7 @@ export function EasyStartCard({
     <Card className="space-y-3">
       <div className="flex items-center gap-3">
         <div className="w-14 shrink-0 [&_svg]:h-14 [&_svg]:w-14">
-          <SaifCharacter />
+          <HorangiCharacter />
         </div>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-semibold text-ivory">{t('Easy first week')}</h2>

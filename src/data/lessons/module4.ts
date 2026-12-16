@@ -15,9 +15,9 @@ export const MODULE4: LessonData[] = [
       'Use 뭐예요? for “what is it?” and 얼마예요? for “how much?”',
     ],
     explainEn:
-      'Korean question words are used in the same place as the answer. You do not move them to the front as in English. 이름이 뭐예요? (What is your name?) The answer goes in the same position: 제 이름은 사이프예요. 뭐 is the everyday form of 무엇 (what). 몇 is used before a counter, for example 몇 시 (what time) or 몇 명 (how many people). 얼마 is used for price and amount. 어떻게 지내요? is a common way to ask “How are you?”',
+      'Korean question words are used in the same place as the answer. You do not move them to the front as in English. 이름이 뭐예요? (What is your name?) The answer goes in the same position: 제 이름은 라힘예요. 뭐 is the everyday form of 무엇 (what). 몇 is used before a counter, for example 몇 시 (what time) or 몇 명 (how many people). 얼마 is used for price and amount. 어떻게 지내요? is a common way to ask “How are you?”',
     explainBn:
-      'কোরিয়ানে প্রশ্নবোধক শব্দ উত্তরের জায়গাতেই বসে, ইংরেজির মতো শুরুতে সরাতে হয় না। 이름이 뭐예요? (আপনার নাম কী?) উত্তর: 제 이름은 사이프예요। 뭐 হলো 무엇 (কী)-এর দৈনন্দিন রূপ। 몇 বসে কোনো গণনার শব্দের আগে, যেমন 몇 시 (কয়টা) বা 몇 명 (কতজন)। 얼마 দাম বা পরিমাণ জিজ্ঞাসায়। 어떻게 지내요? মানে "কেমন আছেন?"।',
+      'কোরিয়ানে প্রশ্নবোধক শব্দ উত্তরের জায়গাতেই বসে, ইংরেজির মতো শুরুতে সরাতে হয় না। 이름이 뭐예요? (আপনার নাম কী?) উত্তর: 제 이름은 라힘예요। 뭐 হলো 무엇 (কী)-এর দৈনন্দিন রূপ। 몇 বসে কোনো গণনার শব্দের আগে, যেমন 몇 시 (কয়টা) বা 몇 명 (কতজন)। 얼마 দাম বা পরিমাণ জিজ্ঞাসায়। 어떻게 지내요? মানে "কেমন আছেন?"।',
     vocabulary: [
       { korean: '누구', romanization: 'nugu', bangla: 'নুগু', english: 'who' },
       { korean: '뭐', romanization: 'mwo', bangla: 'মো', english: 'what' },
@@ -104,7 +104,7 @@ export const MODULE4: LessonData[] = [
       { korean: '경제학', romanization: 'gyeongjehak', bangla: 'গ্যংজেহাক', english: 'economics' },
     ],
     examples: [
-      { korean: '제 이름은 사이프예요.', bangla: 'আমার নাম সাইফ।', english: 'My name is Saif.' },
+      { korean: '제 이름은 라힘예요.', bangla: 'আমার নাম রহিম।', english: 'My name is Rahim.' },
       { korean: '스물두 살이에요.', bangla: 'আমার বয়স ২২।', english: 'I am 22 years old.' },
       { korean: '저는 대학생이에요.', bangla: 'আমি একজন বিশ্ববিদ্যালয়ের ছাত্র।', english: 'I am a university student.' },
       { korean: '제 고향은 다카예요.', bangla: 'আমার বাড়ি ঢাকায়।', english: 'My hometown is Dhaka.' },
@@ -116,7 +116,7 @@ export const MODULE4: LessonData[] = [
     ],
     dialogue: [
       { speaker: 'A', korean: '이름이 뭐예요?', english: 'What is your name?' },
-      { speaker: 'B', korean: '제 이름은 사이프예요. 저는 대학생이에요.', english: 'My name is Saif. I am a university student.' },
+      { speaker: 'B', korean: '제 이름은 라힘예요. 저는 대학생이에요.', english: 'My name is Rahim. I am a university student.' },
       { speaker: 'A', korean: '어느 나라 사람이에요?', english: 'Which country are you from?' },
       { speaker: 'B', korean: '저는 방글라데시 사람이에요. 제 고향은 다카예요.', english: 'I am Bangladeshi. My hometown is Dhaka.' },
     ],
@@ -478,7 +478,7 @@ export const MODULE4: LessonData[] = [
     ],
     dialogue: [
       { speaker: 'A', korean: '안녕하세요. 이름이 뭐예요?', english: 'Hello. What is your name?' },
-      { speaker: 'B', korean: '제 이름은 사이프예요. 고향은 다카예요.', english: 'My name is Saif. My hometown is Dhaka.' },
+      { speaker: 'B', korean: '제 이름은 라힘예요. 고향은 다카예요.', english: 'My name is Rahim. My hometown is Dhaka.' },
       { speaker: 'A', korean: '식당이 어디예요?', english: 'Where is the restaurant?' },
       { speaker: 'B', korean: '저기 오른쪽에 있어요.', english: 'It is over there on the right.' },
     ],

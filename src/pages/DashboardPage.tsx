@@ -22,6 +22,7 @@ import { EasyStartCard } from '../components/FirstWeek';
 import { showEasyStart } from '../lib/firstWeek';
 import { ShareProgressCard } from '../components/ShareProgressCard';
 import { RewardShopCard } from '../components/RewardShopCard';
+import { PetCard } from '../components/PetCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
@@ -115,6 +116,9 @@ export default function DashboardPage() {
 
       {/* Today: next lesson, short actions, progress and time */}
       <RecommendedNext />
+
+      {/* Your pet: studying keeps it happy and growing */}
+      <PetCard />
 
       {showEasyStart(currentDay, doneCount) && (
         <EasyStartCard currentDay={currentDay} completedCount={doneCount} streak={streak} />

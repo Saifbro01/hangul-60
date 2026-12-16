@@ -1,0 +1,270 @@
+import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Heart, Pencil, ShoppingBag, Volume2 } from 'lucide-react';
+import { useProgress } from '../contexts/ProgressContext';
+import { useSettings } from '../contexts/SettingsContext';
+import { Card, ProgressBar } from './ui';
+import { HorangiAvatar } from './SaifAvatar';
+import { equippedReward } from '../lib/rewards';
+import {
+  PET_CHANGE_COST,
+  PET_NAME_MAX,
+  PET_PHRASES,
+  PET_SPECIES,
+  canChoosePet,
+  nextPetStage,
+  petHappiness,
+  petMood,
+  petNameOf,
+  petOf,
+  petSpeciesInfo,
+  petSpeciesOf,
+  petStage,
+  type PetStage,
+} from '../lib/pet';
+import { spendableXp } from '../lib/rewards';
+import { localDateKey } from '../lib/localDate';
+import { speakKorean } from '../services/koreanAudio';
+import { activeDaySet, completedDays, totalXp } from '../utils/progressState';
+
+const STAGE_LABEL: Record<PetStage, string> = {
+  baby: 'Baby',
+  young: 'Young',
+  strong: 'Strong',
+  royal: 'Royal',
+};
+
+const STAGE_SIZE: Record<PetStage, string> = {
+  baby: 'h-16 w-16',
+  young: 'h-20 w-20',
+  strong: 'h-24 w-24',
+  royal: 'h-28 w-28',
+};
+
+/**
+ * Your pet (tiger Horangi by default; choose cat, dog, rabbit, panda or
+ * fox). Studying makes the pet happy: mood/happiness derive from the last
+ * active day, growth from lessons and XP, and XP-shop outfits show on the
+ * pet. Tap the pet for hearts and a Korean phrase. No feeding mechanic.
+ */
+export function PetCard({ compact = false }: { compact?: boolean }) {
+  const { state, renamePetTo, choosePet } = useProgress();
+  const { t } = useSettings();
+  const [editing, setEditing] = useState(false);
+  const [draft, setDraft] = useState('');
+  const [taps, setTaps] = useState(0);
+  const [phraseIndex, setPhraseIndex] = useState<number | null>(null);
+  const timer = useRef<number | null>(null);
+
+  const name = petNameOf(state);
+  const species = petSpeciesOf(state);
+  const speciesInfo = petSpeciesInfo(species);
+  const chosen = petOf(state).chosen === true;
+  const xp = totalXp(state);
+  const balance = spendableXp(state, xp);
+  const lessons = completedDays(state).length;
+  const active = activeDaySet(state);
+  const today = localDateKey();
+  const mood = petMood(active, today);
+  const happiness = petHappiness(active, today);
+  const stage = petStage(lessons, xp);
+  const next = nextPetStage(stage);
+  const outfit = equippedReward(state, 'outfit', xp);
+  const frame = equippedReward(state, 'frame', xp);
+  const phrase = phraseIndex === null ? null : PET_PHRASES[phraseIndex % PET_PHRASES.length];
+
+  useEffect(() => () => {
+    if (timer.current) window.clearTimeout(timer.current);
+  }, []);
+
+  const moodMessage =
+    mood === 'happy'
+      ? t('Happy today — you studied, so {name} is proud of you!', { name })
+      : mood === 'okay'
+        ? t('You studied yesterday. Study today to keep {name} happy.', { name })
+        : mood === 'sad'
+          ? t('{name} misses you. One lesson today will make your pet happy again.', { name })
+          : t('Meet {name}, your pet {animal}. Study a lesson and {name} will be happy!', { name, animal: t(speciesInfo.animal).toLowerCase() });
+
+  const tapPet = () => {
+    setTaps((n) => n + 1);
+    setPhraseIndex((i) => (i === null ? Math.floor(Math.random() * PET_PHRASES.length) : i + 1));
+    if (timer.current) window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setPhraseIndex(null), 6000);
+  };
+
+  const saveName = () => {
+    renamePetTo(draft);
+    setEditing(false);
+  };
+
+  return (
+    <Card className="relative overflow-hidden">
+      <div className="flex flex-wrap items-center gap-4">
+        <div className="relative shrink-0">
+          <button
+            type="button"
+            onClick={tapPet}
+            aria-label={t('Tap {name} your pet', { name })}
+            className="rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          >
+            <span key={taps} className={taps > 0 ? 'block animate-bounce' : 'block'}>
+              <HorangiAvatar
+                outfitId={outfit?.id}
+                framed={!!frame}
+                name={name}
+                mood={mood}
+                species={species}
+                className={compact ? 'h-16 w-16' : STAGE_SIZE[stage]}
+              />
+            </span>
+          </button>
+          {taps > 0 && (
+            <span key={`hearts-${taps}`} className="pointer-events-none absolute -top-2 left-1/2 flex -translate-x-1/2 gap-0.5" aria-hidden="true">
+              <Heart size={14} className="animate-ping text-rose-400" fill="currentColor" />
+              <Heart size={11} className="text-rose-300" fill="currentColor" />
+            </span>
+          )}
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <p className="eyebrow">{t('Your pet')}</p>
+          {editing ? (
+            <div className="mt-1.5 flex flex-wrap items-center gap-2">
+              <input
+                value={draft}
+                onChange={(e) => setDraft(e.target.value.slice(0, PET_NAME_MAX))}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') saveName();
+                  if (e.key === 'Escape') setEditing(false);
+                }}
+                placeholder={t('Pet name')}
+                aria-label={t('Pet name')}
+                autoFocus
+                className="min-h-10 w-40 rounded-xl border border-white/15 bg-white/[.05] px-3 text-sm font-semibold text-ivory outline-none focus:border-accent/60"
+              />
+              <button type="button" onClick={saveName} className="min-h-10 rounded-xl border border-accent/40 bg-accent/10 px-3 text-sm font-semibold text-accent hover:bg-accent/20">
+                {t('Save')}
+              </button>
+              <button type="button" onClick={() => setEditing(false)} className="min-h-10 rounded-xl border border-white/10 px-3 text-sm font-semibold text-slate-300 hover:bg-white/5">
+                {t('Cancel')}
+              </button>
+            </div>
+          ) : (
+            <h2 className="mt-1 flex flex-wrap items-center gap-2 text-xl font-semibold text-ivory">
+              {name}
+              <span className="korean-display text-base text-accent">{speciesInfo.korean}</span>
+              <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
+                {t(STAGE_LABEL[stage])}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setDraft(name);
+                  setEditing(true);
+                }}
+                aria-label={t('Rename your pet')}
+                className="inline-flex min-h-8 items-center gap-1 rounded-full border border-white/10 px-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5"
+              >
+                <Pencil size={12} /> {t('Rename')}
+              </button>
+            </h2>
+          )}
+
+          {phrase ? (
+            <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-slate-900">
+              <span className="korean-display text-base font-bold">{phrase.korean}</span>
+              <span className="text-xs text-slate-600">{t(phrase.meaning)}</span>
+              <button
+                type="button"
+                onClick={() => speakKorean(phrase.korean, { rate: 0.9 })}
+                aria-label={t('Listen')}
+                className="rounded-full p-1 text-violet-700 hover:bg-violet-100"
+              >
+                <Volume2 size={15} />
+              </button>
+            </div>
+          ) : (
+            <p className="mt-1.5 text-sm leading-relaxed text-[#a9a295]">{moodMessage}</p>
+          )}
+
+          <div className="mt-3 max-w-sm">
+            <ProgressBar value={happiness} label={t('Happiness')} />
+          </div>
+          <p className="mt-1.5 text-xs text-slate-400">
+            {next
+              ? t('Grows to {stage} at {n} lessons ({done} done).', {
+                  stage: t(STAGE_LABEL[next.stage]),
+                  n: next.lessons,
+                  done: lessons,
+                })
+              : t('Fully grown — royal pet!')}
+            {' · '}
+            {t('Tap {name} to say hello.', { name })}
+          </p>
+        </div>
+
+        <Link
+          to="/shop"
+          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/20"
+        >
+          <ShoppingBag size={14} /> {t('Pet outfits')}
+        </Link>
+      </div>
+
+      <div className="mt-4 border-t border-white/[.06] pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-ivory">{t('Choose your pet')}</p>
+          <p className="text-xs text-slate-400">
+            {chosen
+              ? t('Changing pet costs {n} XP', { n: PET_CHANGE_COST })
+              : t('Your first pet choice is free!')}
+            {' · '}
+            {t('Spendable XP')}: <span className="font-bold text-accent">{balance}</span>
+            {' · '}
+            {t('Total XP')}: {xp}
+          </p>
+        </div>
+        <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6">
+          {PET_SPECIES.map((info) => {
+            const selected = info.id === species;
+            const affordable = canChoosePet(state, info.id, xp);
+            return (
+              <button
+                key={info.id}
+                type="button"
+                disabled={!affordable}
+                onClick={() => choosePet(info.id)}
+                aria-pressed={selected}
+                className={`flex flex-col items-center gap-1 rounded-2xl border px-2 py-2.5 text-center transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
+                  selected
+                    ? 'border-accent/60 bg-accent/10'
+                    : affordable
+                      ? 'border-white/[.08] bg-white/[.02] hover:border-accent/35 hover:bg-white/[.05]'
+                      : 'cursor-not-allowed border-white/[.05] opacity-45'
+                }`}
+              >
+                <HorangiAvatar species={info.id} name={info.defaultName} className="h-12 w-12" />
+                <span className="text-xs font-bold text-ivory">{t(info.animal)}</span>
+                <span className="text-[11px] leading-tight text-slate-400">
+                  {info.defaultName} · <span className="korean-display">{info.korean}</span>
+                </span>
+                {selected && chosen && <span className="text-[10px] font-bold uppercase tracking-wide text-accent">{t('Your pet')}</span>}
+                {!selected && chosen && (
+                  <span className="text-[10px] font-semibold text-slate-500">{PET_CHANGE_COST} XP</span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+        {chosen && balance < PET_CHANGE_COST && (
+          <p className="mt-2 text-xs text-slate-400">
+            {t('Earn {n} more spendable XP to change your pet. Your total XP and unlocks never go down.', {
+              n: PET_CHANGE_COST - balance,
+            })}
+          </p>
+        )}
+      </div>
+    </Card>
+  );
+}

@@ -143,8 +143,23 @@ export interface RewardsState {
   title: string | null;
   outfit: string | null;
   frame: string | null;
+  /** XP spent from the spendable balance (pet changes etc.). Lifetime XP
+   *  for achievements/shop unlocks is never reduced by spending. */
+  spentXp?: number;
   /** Local dates (YYYY-MM-DD) a streak freeze protected. */
   freezesUsed: string[];
+  updatedAt: string | null;
+}
+
+/** Animals the learner can choose as their pet. */
+export type PetSpecies = 'tiger' | 'cat' | 'dog' | 'rabbit' | 'panda' | 'fox';
+
+/** The learner's pet (default: tiger named Horangi, 호랑이). */
+export interface PetState {
+  name: string;
+  species?: PetSpecies;
+  /** True once the learner has made their free first pet choice. */
+  chosen?: boolean;
   updatedAt: string | null;
 }
 
@@ -172,4 +187,6 @@ export interface ProgressState {
   missionActivity?: Record<string, Record<string, number>>;
   /** XP Rewards Shop equips/freezes. Older states omit this. */
   rewards?: RewardsState;
+  /** Pet species + name. Older states omit this (default tiger Horangi). */
+  pet?: PetState;
 }

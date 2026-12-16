@@ -4,7 +4,9 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { useTheme } from '../contexts/ThemeContext';
 import { Card, ProgressBar } from '../components/ui';
-import { SaifAvatar } from '../components/SaifAvatar';
+import { HorangiAvatar } from '../components/SaifAvatar';
+import { PetCard } from '../components/PetCard';
+import { petNameOf, petSpeciesOf } from '../lib/pet';
 import { getPreset } from '../lib/theme';
 import {
   REWARD_ITEMS,
@@ -14,6 +16,7 @@ import {
   nextReward,
   rewardProgress,
   rewardsOf,
+  spendableXp,
   type RewardItem,
   type RewardKind,
 } from '../lib/rewards';
@@ -29,7 +32,7 @@ const KIND_ICONS: Record<RewardKind, typeof Star> = {
 
 const KIND_LABELS: Record<RewardKind, string> = {
   theme: 'Theme',
-  outfit: 'Saif outfit',
+  outfit: 'Pet outfit',
   title: 'Title',
   freeze: 'Streak freeze',
   frame: 'Frame',
@@ -64,7 +67,7 @@ export default function ShopPage() {
           <p className="eyebrow flex items-center gap-2"><ShoppingBag size={12} /> {t('XP Rewards Shop')}</p>
           <h1 className="mt-2 text-[2.2rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">{t('Rewards Shop')}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-400">
-            {t('Your XP is never spent. Reach the XP, unlock the reward forever, and equip it whenever you like.')}
+            {t('Reach XP to unlock rewards forever. Spendable XP can also change your pet — your total XP and unlocks never go down.')}
           </p>
         </div>
         <Link to="/achievements" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:underline">
@@ -73,10 +76,14 @@ export default function ShopPage() {
       </div>
 
       <Card className="flex flex-wrap items-center gap-5">
-        <SaifAvatar outfitId={outfit?.id} framed={!!frame} />
+        <HorangiAvatar outfitId={outfit?.id} framed={!!frame} name={petNameOf(state)} species={petSpeciesOf(state)} />
         <div className="min-w-0 flex-1">
-          <p className="text-sm text-slate-400">{t('Your lifetime XP')}</p>
+          <p className="text-sm text-slate-400">{t('Your total XP')}</p>
           <p className="text-3xl font-bold text-ivory">{xp} <span className="text-base text-accent">XP</span></p>
+          <p className="mt-1 text-sm font-semibold text-ivory">
+            {t('Spendable XP')}: <span className="text-accent">{spendableXp(state, xp)}</span>
+            <span className="ml-2 text-xs font-normal text-slate-400">{t('for pet changes and purchases')}</span>
+          </p>
           {title && <p className="mt-1 text-sm font-semibold text-accent">⭐ {t(title.name)}</p>}
           <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-slate-400">
             <Shield size={13} className="text-jade" />
@@ -100,6 +107,8 @@ export default function ShopPage() {
         )}
       </Card>
 
+      <PetCard compact />
+
       <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {REWARD_ITEMS.map((item) => {
           const unlocked = isUnlocked(item, xp);
@@ -110,9 +119,11 @@ export default function ShopPage() {
               <div className={`relative h-full overflow-hidden rounded-2xl border p-4 ${unlocked ? 'border-accent/35 bg-white/[.035]' : 'border-white/[.06] bg-white/[.015]'}`}>
                 <div className="flex items-start gap-3">
                   {item.kind === 'outfit' || item.kind === 'frame' ? (
-                    <SaifAvatar
+                    <HorangiAvatar
                       outfitId={item.kind === 'outfit' ? item.id : outfit?.id}
                       framed={item.kind === 'frame'}
+                      name={petNameOf(state)}
+                      species={petSpeciesOf(state)}
                       className="h-14 w-14"
                     />
                   ) : item.kind === 'theme' && item.themeId ? (

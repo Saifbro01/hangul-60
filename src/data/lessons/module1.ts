@@ -430,7 +430,7 @@ export const MODULE1: LessonData[] = [
       { korean: '나라', romanization: 'nara', bangla: 'নারা', english: 'country' },
     ],
     dialogue: [
-      { speaker: 'A', korean: '안녕하세요. 저는 사이프입니다.', english: 'Hello. I am Saif.' , bangla: 'হ্যালো। আমি সাইফ।' },
+      { speaker: 'A', korean: '안녕하세요. 저는 라힘입니다.', english: 'Hello. I am Rahim.' , bangla: 'হ্যালো। আমি রহিম।' },
       { speaker: 'B', korean: '안녕하세요. 저는 민수입니다. 반갑습니다.', english: 'Hello. I am Minsu. Nice to meet you.' , bangla: 'হ্যালো। আমি মিনসু। আপনার সাথে পরিচিত হয়ে ভালো লাগলো।' },
       { speaker: 'A', korean: '이름이 뭐예요?', english: 'What is your name?' , bangla: 'আপনার নাম কী?' },
     ],

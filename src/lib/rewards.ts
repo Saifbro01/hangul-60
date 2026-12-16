@@ -1,11 +1,12 @@
-// XP Rewards Shop — lifetime-XP threshold unlocks.
+// XP Rewards Shop — lifetime-XP threshold unlocks + spendable XP.
 //
-// Total XP is a lifetime achievement metric (achievements, levels and the
-// share card all read it), so XP is never spent or deducted here. Reaching
-// a threshold permanently unlocks the reward; equipping is free and can be
-// changed any time. Equipped choices + used streak freezes live in
-// ProgressState.rewards, so they travel with export/import and merge like
-// daily missions (per-user progress, no migration).
+// Total XP is a lifetime achievement metric (achievements, levels, shop
+// unlocks and the share card all read it), so it is never reduced.
+// Reaching a threshold permanently unlocks the reward; equipping is free.
+// Separately, learners have a SPENDABLE balance = lifetime XP earned minus
+// XP spent (pet changes and future purchases deduct from spendable only).
+// Equips, freezes and spentXp live in ProgressState.rewards, so they
+// travel with export/import and merge (per-user progress, no migration).
 
 import type { ProgressState, RewardsState } from '../types';
 import { addDays } from './localDate';
@@ -28,17 +29,17 @@ export interface RewardItem {
 
 export const REWARD_ITEMS: RewardItem[] = [
   { id: 'title-hangul-hero', kind: 'title', name: 'Hangul Hero', description: 'A proud title under your name on your profile.', xp: 100 },
-  { id: 'outfit-cap', kind: 'outfit', name: 'Saif’s Seoul cap', description: 'Saif wears a Seoul cap on your dashboard and profile.', xp: 200 },
+  { id: 'outfit-cap', kind: 'outfit', name: 'Horangi’s Seoul cap', description: 'Your pet Horangi wears a Seoul cap on your dashboard and profile.', xp: 200 },
   { id: 'freeze-1', kind: 'freeze', name: 'Streak freeze', description: 'Protects your streak for one missed day, automatically.', xp: 300 },
   { id: 'theme-seoul-sunset', kind: 'theme', name: 'Seoul Sunset theme', description: 'Warm sunset colours across the whole app.', xp: 500, themeId: 'seoul-sunset' },
   { id: 'title-seoul-explorer', kind: 'title', name: 'Seoul Explorer', description: 'Show everyone you are exploring Seoul, one lesson at a time.', xp: 750 },
-  { id: 'outfit-hanbok', kind: 'outfit', name: 'Saif’s hanbok', description: 'Saif dresses up in a traditional hanbok.', xp: 1000 },
+  { id: 'outfit-hanbok', kind: 'outfit', name: 'Horangi’s hanbok', description: 'Your pet Horangi dresses up in a traditional hanbok.', xp: 1000 },
   { id: 'freeze-2', kind: 'freeze', name: 'Second streak freeze', description: 'One more automatic shield for a missed day.', xp: 1200 },
   { id: 'theme-royal-hanbok', kind: 'theme', name: 'Royal Hanbok theme', description: 'Deep royal red and gold, like a palace ceremony.', xp: 1500, themeId: 'royal-hanbok' },
   { id: 'title-korean-star', kind: 'title', name: 'Korean Star', description: 'The star title for serious Korean learners.', xp: 2000 },
-  { id: 'outfit-crown', kind: 'outfit', name: 'Saif’s golden crown', description: 'A golden crown for Saif, earned the hard way.', xp: 2500 },
+  { id: 'outfit-crown', kind: 'outfit', name: 'Horangi’s golden crown', description: 'A golden crown for your pet Horangi, earned the hard way.', xp: 2500 },
   { id: 'theme-galaxy-seoul', kind: 'theme', name: 'Galaxy Seoul theme', description: 'Seoul at night under a galaxy of stars.', xp: 3000, themeId: 'galaxy-seoul' },
-  { id: 'frame-golden', kind: 'frame', name: 'Golden profile frame', description: 'A shining golden frame around Saif on your profile.', xp: 3500 },
+  { id: 'frame-golden', kind: 'frame', name: 'Golden profile frame', description: 'A shining golden frame around your pet Horangi on your profile.', xp: 3500 },
 ];
 
 export function rewardById(id: string): RewardItem | undefined {
@@ -69,7 +70,35 @@ export const XP_THEME_LOCKS: Partial<Record<ThemeId, number>> = Object.fromEntri
 );
 
 export function emptyRewards(): RewardsState {
-  return { title: null, outfit: null, frame: null, freezesUsed: [], updatedAt: null };
+  return { title: null, outfit: null, frame: null, spentXp: 0, freezesUsed: [], updatedAt: null };
+}
+
+/** XP already spent from the spendable balance. */
+export function spentXpOf(state: ProgressState): number {
+  const spent = state.rewards?.spentXp;
+  return typeof spent === 'number' && Number.isFinite(spent) ? Math.max(0, Math.floor(spent)) : 0;
+}
+
+/** Spendable balance: lifetime XP earned minus XP spent. Never negative. */
+export function spendableXp(state: ProgressState, lifetimeXp: number): number {
+  return Math.max(0, lifetimeXp - spentXpOf(state));
+}
+
+/**
+ * Spend from the spendable balance. Returns the new state, or null when
+ * the balance is insufficient (nothing is deducted). Lifetime XP and
+ * threshold unlocks are untouched.
+ */
+export function spendXp(
+  state: ProgressState,
+  amount: number,
+  lifetimeXp: number,
+): ProgressState | null {
+  const cost = Math.max(0, Math.floor(amount));
+  if (cost === 0) return state;
+  if (spendableXp(state, lifetimeXp) < cost) return null;
+  const rewards = rewardsOf(state);
+  return { ...state, rewards: { ...rewards, spentXp: spentXpOf(state) + cost } };
 }
 
 export function rewardsOf(state: ProgressState): RewardsState {
@@ -151,6 +180,8 @@ export function mergeRewards(a?: RewardsState, b?: RewardsState): RewardsState {
     title: newer.title,
     outfit: newer.outfit,
     frame: newer.frame,
+    // Spending only ever grows; max stops a stale copy refunding a purchase.
+    spentXp: Math.max(ra.spentXp ?? 0, rb.spentXp ?? 0),
     freezesUsed: [...new Set([...ra.freezesUsed, ...rb.freezesUsed])].sort(),
     updatedAt: newer.updatedAt,
   };
@@ -170,6 +201,10 @@ export function parseRewards(raw: unknown): RewardsState {
       ...new Set(r.freezesUsed.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d))),
     ].sort();
   }
+  out.spentXp =
+    typeof r.spentXp === 'number' && Number.isFinite(r.spentXp)
+      ? Math.max(0, Math.min(10000000, Math.floor(r.spentXp)))
+      : 0;
   out.updatedAt = typeof r.updatedAt === 'string' ? r.updatedAt : null;
   return out;
 }

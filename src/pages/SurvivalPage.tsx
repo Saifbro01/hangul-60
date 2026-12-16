@@ -53,19 +53,19 @@ export default function SurvivalPage() {
   const { fullName } = useAuth();
   const firstName = fullName.trim().split(/\s+/)[0] ?? '';
 
-  // The introduction phrases use the example name "Saif"; show the learner's
+  // The introduction phrases use the example name "Rahim"; show the learner's
   // own first name in the translations. The Korean keeps the example name
   // (its note explains the swap) because transliterating any name into
   // Hangul automatically would often be wrong.
   const personalize = <T extends SurvivalPhrase>(phrase: T): T => {
-    if (!firstName || firstName === 'Saif') return phrase;
+    if (!firstName || firstName === 'Rahim') return phrase;
     return {
       ...phrase,
-      english: phrase.english.replace(/\bSaif\b/g, firstName),
-      bangla: phrase.bangla.replace(/সাইফ/g, firstName),
+      english: phrase.english.replace(/\bRahim\b/g, firstName),
+      bangla: phrase.bangla.replace(/রহিম/g, firstName),
       note: phrase.note?.replace(
-        'Replace 사이프 with your own name.',
-        `Say your own name (${firstName}) in place of 사이프.`,
+        'Replace 라힘 with your own name.',
+        `Say your own name (${firstName}) in place of 라힘.`,
       ),
     };
   };

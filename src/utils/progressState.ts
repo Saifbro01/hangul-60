@@ -2,6 +2,7 @@ import type { LessonProgress, ProgressState, QuizAttempt, ReviewCard, Vocab } fr
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { PASS_PERCENT } from '../data/courseMeta';
 import { emptyRewards, mergeRewards, parseRewards } from '../lib/rewards';
+import { emptyPet, mergePet, parsePet } from '../lib/pet';
 
 export const TOTAL_LESSONS = 60;
 
@@ -25,6 +26,7 @@ export function emptyState(): ProgressState {
     missions: {},
     missionActivity: {},
     rewards: emptyRewards(),
+    pet: emptyPet(),
   };
 }
 
@@ -245,6 +247,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     missions: mergeMissions(a.missions, b.missions),
     missionActivity: mergeMissionActivity(a.missionActivity, b.missionActivity),
     rewards: mergeRewards(a.rewards, b.rewards),
+    pet: mergePet(a.pet, b.pet),
   };
 }
 
@@ -467,5 +470,5 @@ export function validateImport(raw: unknown): ProgressState | string {
     }
   }
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity, rewards: parseRewards(r.rewards) };
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity, rewards: parseRewards(r.rewards), pet: parsePet(r.pet) };
 }

@@ -337,7 +337,7 @@ export default function LandingPage() {
           <span className="inline-flex items-center gap-2">
             <Sparkles size={13} className="text-accent/70" /> HANGUL 60 · Seoul Atelier
           </span>
-          <span>{t('Made for Saif and every absolute beginner.')}</span>
+          <span>{t('Made with love for every absolute beginner.')}</span>
           <span className="flex items-center gap-3">
             <Link to="/privacy" className="transition hover:text-ivory">{t('Privacy')}</Link>
             <span aria-hidden="true" className="text-[#4a463e]">·</span>

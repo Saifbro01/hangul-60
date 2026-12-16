@@ -1,4 +1,4 @@
-// First-login character tour ("Saif" the guide), Clash-of-Clans style:
+// First-login character tour (Horangi the pet tiger), Clash-of-Clans style:
 // a friendly character pops up, offers Watch/Skip, then walks through the
 // main features one speech bubble at a time. Auto-shows exactly once, only
 // on the first login after a NEW account is created — never to guests and
@@ -25,8 +25,8 @@ export interface TourStep {
 export const TOUR_STEPS: TourStep[] = [
   {
     id: 'welcome',
-    title: "Hi, I'm Saif! Welcome to Hangul 60",
-    body: 'I will show you around in under a minute — or tap Skip and explore on your own.',
+    title: "Hi, I'm Horangi, your pet tiger! Welcome to Hangul 60",
+    body: '호랑이 means tiger in Korean. I will show you around in under a minute — or tap Skip and explore on your own.',
   },
   {
     id: 'lessons',

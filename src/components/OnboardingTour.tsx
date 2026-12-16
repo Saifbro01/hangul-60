@@ -26,13 +26,13 @@ import { completedDays } from '../utils/progressState';
 
 const STEP_ICONS = [Sparkles, GraduationCap, Mic, Gamepad2, BookOpen, Award, BellRing];
 
-/** Saif, the Hangul 60 guide — inline SVG so it works offline, no images. */
-export function SaifCharacter() {
+/** Horangi, the pet tiger — inline SVG so it works offline, no images. */
+export function HorangiCharacter() {
   return (
     <svg
       viewBox="0 0 120 120"
       role="img"
-      aria-label="Saif"
+      aria-label="Horangi"
       className="h-24 w-24 shrink-0 animate-bounce motion-reduce:animate-none sm:h-28 sm:w-28"
     >
       {/* ears */}
@@ -72,7 +72,7 @@ export function SaifCharacter() {
 }
 
 /**
- * Clash-of-Clans-style first-login tour: Saif pops up with a speech bubble,
+ * Clash-of-Clans-style first-login tour: Horangi pops up with a speech bubble,
  * offers Watch/Skip, then walks through the main features. Auto-shows
  * exactly once, only for a signed-in brand-new account (never guests,
  * never existing/returning learners), and is marked seen the moment the
@@ -154,13 +154,13 @@ export function OnboardingTour() {
         </button>
 
         <div className="flex items-start gap-3 sm:gap-4">
-          <SaifCharacter />
+          <HorangiCharacter />
           {/* Speech bubble */}
           <div className="relative min-w-0 flex-1 rounded-2xl rounded-bl-sm bg-white p-4 text-slate-900">
             {tour.phase === 'offer' ? (
               <>
                 <p className="text-base font-bold leading-snug">
-                  {t("Hi, I'm Saif! Welcome to Hangul 60")}
+                  {t("Hi, I'm Horangi, your pet tiger! Welcome to Hangul 60")}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {t('Want a quick tour of the main features? It takes under a minute.')}

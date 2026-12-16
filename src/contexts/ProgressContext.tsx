@@ -7,6 +7,8 @@ import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
 import { XP_VALUES, activeDaySet, emptyState, lessonOf, mergeStates, reconcileXp, totalXp, withCompletion } from '../utils/progressState';
 import { consumeStreakFreeze, equipReward } from '../lib/rewards';
+import { choosePetSpecies, renamePet } from '../lib/pet';
+import type { PetSpecies } from '../types';
 import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
 import { applyMissionActivity, applyMissionClaim } from '../lib/dailyMission';
@@ -36,6 +38,8 @@ interface ProgressValue {
   resetState: () => void;
   recordLogin: () => void;
   equipRewardItem: (itemId: string) => void;
+  renamePetTo: (name: string) => void;
+  choosePet: (species: PetSpecies) => void;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -404,6 +408,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     equipRewardItem(itemId) {
       update((s) => equipReward(s, itemId, totalXp(s)));
+    },
+
+    renamePetTo(name) {
+      update((s) => renamePet(s, name));
+    },
+
+    choosePet(species) {
+      update((s) => choosePetSpecies(s, species, totalXp(s)));
     },
 
     resetState() {

@@ -14,6 +14,7 @@ import { InstallSection } from '../components/settings/InstallSection';
 import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { TOUR_REPLAY_EVENT } from '../lib/tour';
+import { PetCard } from '../components/PetCard';
 import { isOwnerEmail } from '../lib/adminStats';
 
 /**
@@ -81,7 +82,7 @@ export default function SettingsPage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-ivory">{t('Welcome tour')}</p>
-                <p className="text-xs text-slate-400">{t('Let Saif show you the main features again.')}</p>
+                <p className="text-xs text-slate-400">{t('Let Horangi show you the main features again.')}</p>
               </div>
             </div>
             <button
@@ -109,6 +110,8 @@ export default function SettingsPage() {
               </Link>
             </Card>
           )}
+
+          <PetCard compact />
 
           <Card className="p-6 md:p-7">
             <AudioSection />

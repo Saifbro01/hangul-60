@@ -3,9 +3,9 @@
  *
  * The card is generated entirely on the device (1200×630 PNG, the size
  * Facebook/WhatsApp previews like). No stats leave the browser unless the
- * learner taps Share/Download themselves. Saif the tiger is drawn with
- * canvas primitives mirroring the inline SVG in OnboardingTour, so the
- * exported image matches the character learners already know.
+ * learner taps Share/Download themselves. The learner's pet (species,
+ * outfit and name) is drawn with canvas primitives mirroring the inline
+ * SVG pet avatar, so the exported image shows off their pet.
  */
 
 export const SITE_URL = 'https://hangul60.pages.dev/';
@@ -15,6 +15,11 @@ export const SHARE_CARD_HEIGHT = 630;
 
 export interface ShareCardData {
   name: string;
+  /** Pet shown off on the card. */
+  petName: string;
+  petSpecies: string;
+  petKorean: string;
+  outfitId: string | null;
   streak: number;
   xp: number;
   lessonsDone: number;
@@ -55,12 +60,20 @@ export function buildShareCardData(input: {
   xp: number;
   lessonsDone: number;
   totalLessons?: number;
+  petName?: string;
+  petSpecies?: string;
+  petKorean?: string;
+  outfitId?: string | null;
 }): ShareCardData {
   const totalLessons = clampInt(input.totalLessons ?? 60, 1, 1000);
   const lessonsDone = clampInt(input.lessonsDone, 0, totalLessons);
   const name = input.name.trim().slice(0, 40) || 'Learner';
   return {
     name,
+    petName: (input.petName ?? 'Horangi').trim().slice(0, 24) || 'Horangi',
+    petSpecies: input.petSpecies ?? 'tiger',
+    petKorean: input.petKorean ?? '호랑이',
+    outfitId: input.outfitId ?? null,
     streak: clampInt(input.streak, 0, 100000),
     xp: clampInt(input.xp, 0, 10000000),
     lessonsDone,
@@ -110,45 +123,104 @@ function circle(ctx: Ctx, x: number, y: number, r: number, fill: string): void {
   ctx.fill();
 }
 
+const PET_CANVAS: Record<string, { face: string; ear: string; inner: string }> = {
+  tiger: { face: '#fbbf24', ear: '#f59e0b', inner: '#fde68a' },
+  cat: { face: '#cbd5e1', ear: '#94a3b8', inner: '#fda4af' },
+  dog: { face: '#d6a05a', ear: '#92400e', inner: '#fde68a' },
+  rabbit: { face: '#f1f5f9', ear: '#e2e8f0', inner: '#fda4af' },
+  panda: { face: '#f8fafc', ear: '#1f2937', inner: '#374151' },
+  fox: { face: '#fb923c', ear: '#ea580c', inner: '#ffedd5' },
+};
+
 /**
- * Saif the tiger, drawn in a 120×120 box at (x, y) scaled to `size` —
- * the same shapes/colours as the OnboardingTour SVG.
+ * The learner's pet, drawn in a 120×120 box at (x, y) scaled to `size` —
+ * species colours/ears and XP-shop outfit mirroring the SVG pet avatar.
  */
-export function drawSaif(ctx: Ctx, x: number, y: number, size: number): void {
+export function drawPet(
+  ctx: Ctx,
+  x: number,
+  y: number,
+  size: number,
+  species = 'tiger',
+  outfitId: string | null = null,
+): void {
+  const c = PET_CANVAS[species] ?? PET_CANVAS.tiger;
   const s = size / 120;
   const px = (v: number) => x + v * s;
   const py = (v: number) => y + v * s;
   const pr = (v: number) => v * s;
 
-  // Ears
-  circle(ctx, px(28), py(26), pr(13), '#f59e0b');
-  circle(ctx, px(92), py(26), pr(13), '#f59e0b');
-  circle(ctx, px(28), py(26), pr(6), '#fde68a');
-  circle(ctx, px(92), py(26), pr(6), '#fde68a');
+  // Ears, per species
+  if (species === 'rabbit') {
+    for (const ex of [40, 80]) {
+      ctx.beginPath();
+      ctx.ellipse(px(ex), py(16), pr(9), pr(18), 0, 0, Math.PI * 2);
+      ctx.fillStyle = c.ear;
+      ctx.fill();
+      ctx.beginPath();
+      ctx.ellipse(px(ex), py(18), pr(4), pr(12), 0, 0, Math.PI * 2);
+      ctx.fillStyle = c.inner;
+      ctx.fill();
+    }
+  } else if (species === 'dog') {
+    for (const ex of [18, 102]) {
+      ctx.beginPath();
+      ctx.ellipse(px(ex), py(52), pr(11), pr(24), 0, 0, Math.PI * 2);
+      ctx.fillStyle = c.ear;
+      ctx.fill();
+    }
+  } else if (species === 'cat' || species === 'fox') {
+    for (const [x1, x2, x3] of [[22, 30, 52], [98, 90, 68]] as const) {
+      ctx.beginPath();
+      ctx.moveTo(px(x1), py(44));
+      ctx.lineTo(px(x2), py(12));
+      ctx.lineTo(px(x3), py(30));
+      ctx.closePath();
+      ctx.fillStyle = c.ear;
+      ctx.fill();
+    }
+  } else {
+    circle(ctx, px(28), py(26), pr(13), c.ear);
+    circle(ctx, px(92), py(26), pr(13), c.ear);
+    circle(ctx, px(28), py(26), pr(6), c.inner);
+    circle(ctx, px(92), py(26), pr(6), c.inner);
+  }
   // Face
-  circle(ctx, px(60), py(62), pr(44), '#fbbf24');
-  // Stripes
-  ctx.strokeStyle = '#92400e';
-  ctx.lineWidth = pr(5);
-  ctx.lineCap = 'round';
-  ctx.beginPath();
-  ctx.moveTo(px(60), py(20));
-  ctx.lineTo(px(60), py(32));
-  ctx.moveTo(px(42), py(24));
-  ctx.lineTo(px(47), py(34));
-  ctx.moveTo(px(78), py(24));
-  ctx.lineTo(px(73), py(34));
-  ctx.stroke();
+  circle(ctx, px(60), py(62), pr(44), c.face);
+  if (species === 'tiger') {
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = pr(5);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(px(60), py(20));
+    ctx.lineTo(px(60), py(32));
+    ctx.moveTo(px(42), py(24));
+    ctx.lineTo(px(47), py(34));
+    ctx.moveTo(px(78), py(24));
+    ctx.lineTo(px(73), py(34));
+    ctx.stroke();
+  }
+  if (species === 'panda') {
+    for (const ex of [44, 76]) {
+      ctx.beginPath();
+      ctx.ellipse(px(ex), py(58), pr(10), pr(13), 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#1f2937';
+      ctx.fill();
+    }
+  }
   // Muzzle
   ctx.beginPath();
   ctx.ellipse(px(60), py(82), pr(22), pr(15), 0, 0, Math.PI * 2);
   ctx.fillStyle = '#fffbeb';
   ctx.fill();
   // Eyes
-  circle(ctx, px(44), py(58), pr(5), '#1f2937');
-  circle(ctx, px(76), py(58), pr(5), '#1f2937');
-  circle(ctx, px(46), py(56), pr(1.8), '#ffffff');
-  circle(ctx, px(78), py(56), pr(1.8), '#ffffff');
+  const eye = species === 'panda' ? '#ffffff' : '#1f2937';
+  circle(ctx, px(44), py(58), pr(5), eye);
+  circle(ctx, px(76), py(58), pr(5), eye);
+  if (species !== 'panda') {
+    circle(ctx, px(46), py(56), pr(1.8), '#ffffff');
+    circle(ctx, px(78), py(56), pr(1.8), '#ffffff');
+  }
   // Nose + smile
   ctx.beginPath();
   ctx.moveTo(px(55), py(76));
@@ -173,15 +245,56 @@ export function drawSaif(ctx: Ctx, x: number, y: number, size: number): void {
   circle(ctx, px(88), py(74), pr(6), '#fda4af');
   ctx.globalAlpha = 1;
   // Waving paw
-  circle(ctx, px(104), py(80), pr(11), '#f59e0b');
-  circle(ctx, px(104), py(80), pr(5), '#fde68a');
-  // 한 badge
-  circle(ctx, px(60), py(104), pr(11), '#7c3aed');
-  ctx.fillStyle = '#ffffff';
-  ctx.font = `700 ${pr(12)}px sans-serif`;
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-  ctx.fillText('한', px(60), py(105));
+  circle(ctx, px(104), py(80), pr(11), c.ear);
+  circle(ctx, px(104), py(80), pr(5), c.inner);
+  // XP-shop outfit
+  if (outfitId === 'outfit-cap') {
+    ctx.beginPath();
+    ctx.arc(px(60), py(34), pr(34), Math.PI, 0);
+    ctx.closePath();
+    ctx.fillStyle = '#2563eb';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(px(92), py(36), pr(18), pr(6), 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#1d4ed8';
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `800 ${pr(13)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('서울', px(60), py(24));
+  } else if (outfitId === 'outfit-crown') {
+    ctx.beginPath();
+    const crown: [number, number][] = [[34, 30], [42, 12], [54, 24], [60, 4], [66, 24], [78, 12], [86, 30]];
+    crown.forEach(([cx, cy], i) => (i === 0 ? ctx.moveTo(px(cx), py(cy)) : ctx.lineTo(px(cx), py(cy))));
+    ctx.closePath();
+    ctx.fillStyle = '#facc15';
+    ctx.fill();
+    circle(ctx, px(60), py(22), pr(4), '#e11d48');
+  } else if (outfitId === 'outfit-hanbok') {
+    ctx.beginPath();
+    ctx.moveTo(px(22), py(108));
+    ctx.bezierCurveTo(px(28), py(94), px(42), py(88), px(60), py(88));
+    ctx.bezierCurveTo(px(78), py(88), px(92), py(94), px(98), py(108));
+    ctx.closePath();
+    ctx.fillStyle = '#0f766e';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(px(60), py(88));
+    ctx.lineTo(px(46), py(108));
+    ctx.lineTo(px(74), py(108));
+    ctx.closePath();
+    ctx.fillStyle = '#f43f5e';
+    ctx.fill();
+  } else {
+    // 한 badge
+    circle(ctx, px(60), py(104), pr(11), '#7c3aed');
+    ctx.fillStyle = '#ffffff';
+    ctx.font = `700 ${pr(12)}px sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('한', px(60), py(105));
+  }
 }
 
 /**
@@ -299,15 +412,15 @@ export function drawShareCard(canvas: HTMLCanvasElement, data: ShareCardData, la
     ctx.fill();
   }
 
-  // Saif + speech line on the right
-  drawSaif(ctx, 856, 150, 280);
+  // Pet + speech line on the right
+  drawPet(ctx, 856, 150, 280, data.petSpecies, data.outfitId);
   ctx.textAlign = 'center';
   ctx.fillStyle = '#f5efe2';
   ctx.font = '700 27px sans-serif';
   ctx.fillText(language === 'bn' ? 'দারুণ এগোচ্ছেন!' : 'Keep going!', 996, 478);
   ctx.fillStyle = '#a9a295';
   ctx.font = '600 22px sans-serif';
-  ctx.fillText('— Saif · সাইফ', 996, 510);
+  ctx.fillText(`— ${data.petName} · ${data.petKorean}`, 996, 510);
 
   // Footer branding
   ctx.textAlign = 'right';

@@ -34,7 +34,7 @@ import {
 } from '../engine/curriculum';
 import type { SessionResult } from '../engine/types';
 import { isFirstWeekDay } from '../lib/firstWeek';
-import { MilestoneCard, SaifTip } from '../components/FirstWeek';
+import { MilestoneCard, HorangiTip } from '../components/FirstWeek';
 
 type Tab = 'learn' | 'practice';
 
@@ -131,7 +131,7 @@ export default function LessonEnginePage() {
         </div>
       </header>
 
-      {firstWeek && <SaifTip day={lesson.day} />}
+      {firstWeek && <HorangiTip day={lesson.day} />}
 
       <div className="flex gap-2 overflow-x-auto pb-1" role="tablist" aria-label={t('Lesson mode')}>
         <button

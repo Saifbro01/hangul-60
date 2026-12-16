@@ -33,11 +33,11 @@ const content ={
           "note": "Formal; useful at a first meeting."
         },
         {
-          "korean": "저는 사이프라고 합니다.",
+          "korean": "저는 라힘이라고 합니다.",
           "romanization": "jeoneun saipeurago hamnida",
-          "bangla": "আমার নাম সাইফ।",
-          "english": "My name is Saif.",
-          "note": "Replace 사이프 with your own name."
+          "bangla": "আমার নাম রহিম।",
+          "english": "My name is Rahim.",
+          "note": "Replace 라힘 with your own name."
         },
         {
           "korean": "방글라데시에서 왔어요.",
@@ -92,10 +92,10 @@ const content ={
         },
         {
           "speaker": "Visitor",
-          "korean": "저는 사이프라고 합니다.",
+          "korean": "저는 라힘이라고 합니다.",
           "romanization": "jeoneun saipeurago hamnida",
-          "bangla": "আমার নাম সাইফ।",
-          "english": "My name is Saif."
+          "bangla": "আমার নাম রহিম।",
+          "english": "My name is Rahim."
         },
         {
           "speaker": "Local",
@@ -134,15 +134,15 @@ const content ={
           "explanation": "“처음 뵙겠습니다.” means “Nice to meet you.” — আপনার সঙ্গে প্রথম দেখা হয়ে ভালো লাগছে।"
         },
         {
-          "question": "“저는 사이프라고 합니다.” — এর সঠিক অর্থ কোনটি?",
+          "question": "“저는 라힘이라고 합니다.” — এর সঠিক অর্থ কোনটি?",
           "options": [
             "দয়া করে একটু ধীরে কথা বলবেন?",
             "দয়া করে আরেকবার বলবেন?",
-            "আমার নাম সাইফ।",
+            "আমার নাম রহিম।",
             "আপনার সঙ্গে দেখা হয়ে ভালো লাগল।"
           ],
           "answer": 2,
-          "explanation": "“저는 사이프라고 합니다.” means “My name is Saif.” — আমার নাম সাইফ।"
+          "explanation": "“저는 라힘이라고 합니다.” means “My name is Rahim.” — আমার নাম রহিম।"
         }
       ]
     },

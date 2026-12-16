@@ -7,7 +7,9 @@ import { Avatar } from '../components/Avatar';
 import { AdSlot } from '../components/AdSlot';
 import { WeekRecap } from '../components/WeekRecap';
 import { ShareProgressCard } from '../components/ShareProgressCard';
-import { SaifAvatar } from '../components/SaifAvatar';
+import { HorangiAvatar } from '../components/SaifAvatar';
+import { PetCard } from '../components/PetCard';
+import { petNameOf, petSpeciesOf } from '../lib/pet';
 import { equippedReward } from '../lib/rewards';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
@@ -76,10 +78,10 @@ export default function ProfilePage() {
         </div>
 
         <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-accent/25 bg-accent/[.05] p-3">
-          <SaifAvatar outfitId={equippedOutfit?.id} framed={!!equippedFrame} className="h-14 w-14" />
+          <HorangiAvatar outfitId={equippedOutfit?.id} framed={!!equippedFrame} name={petNameOf(state)} species={petSpeciesOf(state)} className="h-14 w-14" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-ivory">{t('XP Rewards Shop')}</p>
-            <p className="text-xs text-slate-400">{t('Earn XP to unlock themes, Saif outfits, titles and streak freezes.')}</p>
+            <p className="text-xs text-slate-400">{t('Earn XP to unlock themes, pet outfits, titles and streak freezes.')}</p>
           </div>
           <Link to="/shop" className="inline-flex min-h-10 items-center rounded-xl border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/20">
             {t('Open shop')}
@@ -111,6 +113,8 @@ export default function ProfilePage() {
           </ul>
         </div>
       </Card>
+
+      <PetCard />
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>

@@ -123,8 +123,8 @@ describe('tourReducer', () => {
     expect(tourReducer({ phase: 'done', step: 3 }, 'replay')).toEqual({ phase: 'steps', step: 0 });
   });
 
-  it('guide is named Saif', () => {
-    expect(TOUR_STEPS[0].title).toBe("Hi, I'm Saif! Welcome to Hangul 60");
+  it('guide is Horangi the pet tiger', () => {
+    expect(TOUR_STEPS[0].title).toBe("Hi, I'm Horangi, your pet tiger! Welcome to Hangul 60");
   });
 
   it('has 6-8 steps covering the main features', () => {
