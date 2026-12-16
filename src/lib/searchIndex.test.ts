@@ -27,9 +27,9 @@ describe('search index', () => {
     expect(results.some((entry) => entry.kind === 'word' && entry.title === '물')).toBe(true);
   });
 
-  it('finds a word by its Bangla spelling', () => {
-    // Lesson vocabulary stores Bangla as a transliteration (물 -> মুল).
-    const results = searchEntries(SEARCH_INDEX, 'মুল');
+  it('finds a word by its Bangla meaning', () => {
+    // Lesson vocabulary stores the Bangla meaning (물 -> পানি).
+    const results = searchEntries(SEARCH_INDEX, 'পানি');
     expect(results.some((entry) => entry.kind === 'word' && entry.title === '물')).toBe(true);
   });
 
