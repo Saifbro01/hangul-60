@@ -63,7 +63,13 @@ export default function CertificatePage() {
         <Button onClick={() => window.print()}>{t('Print or save as PDF')}</Button>
       </div>
 
-      <CertificateCard name={facts.name} score={facts.score} dateLabel={dateLabel} id={id} />
+      <CertificateCard
+        name={facts.name}
+        score={facts.score}
+        dateLabel={dateLabel}
+        id={id}
+        shareUrl={buildShareUrl(window.location.origin, window.location.pathname, facts)}
+      />
 
       <p className="mx-auto max-w-3xl text-center text-xs leading-relaxed text-[#8f897d] print:hidden">
         {t('The share link shows this certificate to anyone who opens it. Its reference ID is worked out from the name, date and score above, so if any of those are edited in the link, the shared page flags it as invalid. It is a tamper-evident reference, not a server-verified credential.')}

@@ -25,11 +25,18 @@ export default function CertificateSharePage() {
 
       {check.status === 'valid' ? (
         <>
+          <p className="flex justify-center">
+            <span className="inline-flex items-center gap-2 rounded-full border border-jade/40 bg-jade/10 px-4 py-1.5 text-sm font-bold text-jade">
+              <BadgeCheck size={18} aria-hidden="true" />
+              {t('Certificate verified')}
+            </span>
+          </p>
           <CertificateCard
             name={check.facts.name}
             score={check.facts.score}
             dateLabel={certificateDateLabel(check.facts.date, settings.language)}
             id={check.id}
+            shareUrl={window.location.href}
           />
           <p className="mx-auto flex max-w-3xl items-start justify-center gap-2 text-center text-xs leading-relaxed text-[#8f897d]">
             <BadgeCheck size={16} aria-hidden="true" className="mt-0.5 shrink-0 text-jade" />

@@ -1,3 +1,5 @@
+import { encode } from 'uqr';
+
 // Certificate reference ID and share-link encoding.
 //
 // The ID is derived deterministically from what is already printed on the
@@ -71,6 +73,24 @@ export function encodeShareParams(facts: CertificateFacts): string {
 /** Full share URL for the current deployment (HashRouter, so the route lives in the hash). */
 export function buildShareUrl(origin: string, pathname: string, facts: CertificateFacts): string {
   return `${origin}${pathname}#/certificate/share?${encodeShareParams(facts)}`;
+}
+
+/**
+ * QR code for the share URL, as an SVG path of dark modules on a
+ * `size` x `size` grid (quiet-zone border included). Generated locally
+ * with uqr — no external QR service — so it prints and works offline.
+ * Scanning it opens the public share page, which shows the verified
+ * state when the reference ID matches.
+ */
+export function shareQrPath(url: string): { size: number; path: string } {
+  const qr = encode(url, { ecc: 'M', border: 2 });
+  let path = '';
+  qr.data.forEach((row, y) => {
+    row.forEach((dark, x) => {
+      if (dark) path += `M${x} ${y}h1v1h-1z`;
+    });
+  });
+  return { size: qr.size, path };
 }
 
 export type ShareCheck =

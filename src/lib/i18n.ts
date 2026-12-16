@@ -1260,6 +1260,8 @@ const BN: Record<string, string> = {
   'The reference ID does not match the name, date and score in the link, or the link is incomplete. Ask the learner to copy a fresh share link from their certificate page.':
     'রেফারেন্স আইডি লিংকের নাম, তারিখ ও স্কোরের সাথে মেলেনি, অথবা লিংকটি অসম্পূর্ণ। শিক্ষার্থীকে তার সার্টিফিকেট পেজ থেকে নতুন শেয়ার লিংক কপি করতে বলুন।',
   'Visit Hangul 60': 'Hangul 60 দেখুন',
+  'Scan to verify this certificate': 'এই সার্টিফিকেট যাচাই করতে স্ক্যান করুন',
+  'Certificate verified': 'সার্টিফিকেট যাচাইকৃত',
 
 };
 

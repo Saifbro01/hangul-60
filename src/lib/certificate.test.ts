@@ -5,6 +5,7 @@ import {
   decodeShareParams,
   encodeShareParams,
   isCertificateId,
+  shareQrPath,
   type CertificateFacts,
 } from './certificate';
 
@@ -61,5 +62,33 @@ describe('certificate share link', () => {
     const badScore = new URLSearchParams(encodeShareParams(FACTS));
     badScore.set('score', '101');
     expect(decodeShareParams(badScore).status).toBe('invalid');
+  });
+});
+
+describe('certificate QR code', () => {
+  it('encodes the share URL as a non-empty SVG module path', () => {
+    const url = buildShareUrl('https://hangul60.pages.dev', '/', FACTS);
+    const qr = shareQrPath(url);
+    expect(qr.size).toBeGreaterThan(21);
+    expect(qr.path.length).toBeGreaterThan(100);
+    expect(qr.path).toMatch(/^M\d+ \d+h1v1h-1z/);
+    // Deterministic: same learner, same QR.
+    expect(shareQrPath(url)).toEqual(qr);
+  });
+
+  it('is unique per learner: name, date or score changes the QR', () => {
+    const base = shareQrPath(buildShareUrl('https://hangul60.pages.dev', '/', FACTS)).path;
+    const otherName = shareQrPath(
+      buildShareUrl('https://hangul60.pages.dev', '/', { ...FACTS, name: 'Other Learner' }),
+    ).path;
+    const otherScore = shareQrPath(
+      buildShareUrl('https://hangul60.pages.dev', '/', { ...FACTS, score: 94 }),
+    ).path;
+    const otherDate = shareQrPath(
+      buildShareUrl('https://hangul60.pages.dev', '/', { ...FACTS, date: '2026-12-17' }),
+    ).path;
+    expect(otherName).not.toBe(base);
+    expect(otherScore).not.toBe(base);
+    expect(otherDate).not.toBe(base);
   });
 });
