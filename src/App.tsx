@@ -37,6 +37,7 @@ const DictationPage = lazy(() => import('./pages/DictationPage'));
 const SentenceBuilderPage = lazy(() => import('./pages/SentenceBuilderPage'));
 const TopikMockPage = lazy(() => import('./pages/TopikMockPage'));
 const DeckPage = lazy(() => import('./pages/DeckPage'));
+const StoriesPage = lazy(() => import('./pages/StoriesPage'));
 const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
 const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -47,6 +48,7 @@ import { ReminderWatcher } from './components/ReminderWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
 import { OnboardingTour } from './components/OnboardingTour';
 import { PWAUpdatePrompt } from './components/PWAUpdatePrompt';
+import { OfflineBanner } from './components/OfflineBanner';
 import { SkipLink } from './components/SkipLink';
 import { RouteAnnouncer } from './components/RouteAnnouncer';
 import { Skeleton } from './components/ui';
@@ -130,6 +132,7 @@ export default function App() {
       <NewUserRedirect />
       <OnboardingTour />
       <PWAUpdatePrompt />
+      <OfflineBanner />
       <Suspense fallback={<PageFallback />}>
       <Routes>
         <Route path="/" element={<LandingPage />} />
@@ -186,6 +189,8 @@ export default function App() {
           <Route path="/builder" element={<SentenceBuilderPage />} />
           <Route path="/topik" element={<TopikMockPage />} />
           <Route path="/deck" element={<DeckPage />} />
+          <Route path="/stories" element={<StoriesPage />} />
+          <Route path="/stories/:id" element={<StoriesPage />} />
           <Route path="/day61" element={<Day61Page />} />
           <Route path="/grammar" element={<GrammarPage />} />
           {/* Owner-only; the admin_stats RPC enforces access server-side. */}

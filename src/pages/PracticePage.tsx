@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Layers, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Blocks, BookOpen, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Layers, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -94,6 +94,14 @@ const LABS: PracticeItem[] = [
     meta: '10 scenarios · 80 phrases',
     icon: Compass,
     tone: 'border-orange-300/20 bg-orange-400/[.04] hover:border-orange-300/40 hover:bg-orange-400/[.08] text-orange-200',
+  },
+  {
+    to: '/stories',
+    title: 'Story mode',
+    desc: 'Short original Korean stories with audio, translations and questions.',
+    meta: '8 stories · 3 levels · XP',
+    icon: BookOpen,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
     to: '/reading',

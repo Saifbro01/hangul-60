@@ -34,6 +34,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-mistakes', title: 'Mistake Notebook', subtitle: 'Wrong answers and weak skills', to: '/mistakes', keywords: 'errors weak review' },
   { id: 'page-challenge', title: 'Daily challenge', subtitle: "Today's mission and eight mixed questions", to: '/challenge', keywords: 'quiz daily streak mission bonus xp claim' },
   { id: 'page-deck', title: 'Vocabulary deck', subtitle: 'Anki-style spaced-repetition flip cards', to: '/deck', keywords: 'anki deck srs flashcards vocabulary saved words again hard good easy' },
+  { id: 'page-stories', title: 'Story mode', subtitle: 'Short Korean stories with audio and questions', to: '/stories', keywords: 'story stories reading book tale momo busan kimchi graded reader comprehension' },
   { id: 'page-reading', title: 'Reading lab', subtitle: 'Sprints and short passages', to: '/reading', keywords: 'speed reading hangul' },
   { id: 'page-typing', title: 'Typing trainer', subtitle: '2-set keyboard drills', to: '/typing', keywords: 'keyboard wpm typing' },
   { id: 'page-listening', title: 'Listening lab', subtitle: 'Minimal-pair ear training', to: '/listening', keywords: 'audio ear sounds pronunciation' },

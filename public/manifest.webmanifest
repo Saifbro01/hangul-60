@@ -36,6 +36,7 @@
   "shortcuts": [
     { "name": "Continue learning", "short_name": "Continue", "url": "/#/dashboard" },
     { "name": "Saved words", "short_name": "Saved", "url": "/#/saved" },
-    { "name": "Smart revision", "short_name": "Revision", "url": "/#/revision" }
+    { "name": "Smart revision", "short_name": "Revision", "url": "/#/revision" },
+    { "name": "Story mode", "short_name": "Stories", "url": "/#/stories" }
   ]
 }

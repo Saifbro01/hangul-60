@@ -1550,6 +1550,46 @@ const BN: Record<string, string> = {
   'Due cards · Again/Hard/Good/Easy': 'বাকি কার্ড · আবার/কঠিন/ভালো/সহজ',
   'Anki-style spaced-repetition flip cards': 'Anki-স্টাইল স্পেসড-রিপিটিশন ফ্লিপ কার্ড',
 
+  // Story mode (feature 8)
+  'Story mode': 'গল্প মোড',
+  'Read real Korean': 'আসল কোরিয়ান পড়ুন',
+  'Short original stories from your course words. Tap a sentence to hear it, peek at the Bangla or English, then answer a few questions.':
+    'আপনার কোর্সের শব্দ দিয়ে তৈরি ছোট মৌলিক গল্প। বাক্যে ট্যাপ করে শুনুন, বাংলা বা ইংরেজি দেখুন, তারপর কয়েকটি প্রশ্নের উত্তর দিন।',
+  '{done} of {total} stories finished': '{total}টি গল্পের মধ্যে {done}টি শেষ',
+  'Best {best}/{total}': 'সেরা {best}/{total}',
+  '{n} min read': '{n} মিনিটের পড়া',
+  'From Day {n}': 'Day {n} থেকে',
+  'Level 1 · Starter': 'লেভেল ১ · শুরু',
+  'Level 2 · Growing': 'লেভেল ২ · এগিয়ে',
+  'Level 3 · TOPIK I': 'লেভেল ৩ · TOPIK I',
+  'All stories': 'সব গল্প',
+  'Finished before · best {best}/{total}': 'আগে শেষ করেছেন · সেরা {best}/{total}',
+  'Listen to the whole story': 'পুরো গল্পটি শুনুন',
+  'Korean only': 'শুধু কোরিয়ান',
+  'Tap a sentence to hear it. Tap the eye to peek at one translation.':
+    'শুনতে বাক্যে ট্যাপ করুন। একটি অনুবাদ দেখতে চোখের আইকনে ট্যাপ করুন।',
+  'Hear this sentence': 'এই বাক্যটি শুনুন',
+  'Show translation': 'অনুবাদ দেখুন',
+  'Hide translation': 'অনুবাদ লুকান',
+  'Key words': 'মূল শব্দ',
+  'Check your understanding': 'আপনার বোঝা যাচাই করুন',
+  'Check answers': 'উত্তর যাচাই করুন',
+  'Not quite.': 'ঠিক হয়নি।',
+  'Story finished: {correct} of {total} correct': 'গল্প শেষ: {total}টির মধ্যে {correct}টি সঠিক',
+  'No new XP this time — beat your best score to earn more.':
+    'এবার নতুন XP নেই — আরও পেতে আপনার সেরা স্কোর ছাড়িয়ে যান।',
+  'Read again': 'আবার পড়ুন',
+  'Next story': 'পরের গল্প',
+  'Short original Korean stories with audio, translations and questions.':
+    'অডিও, অনুবাদ ও প্রশ্নসহ ছোট মৌলিক কোরিয়ান গল্প।',
+  '8 stories · 3 levels · XP': '৮টি গল্প · ৩টি লেভেল · XP',
+  'Short Korean stories with audio and questions': 'অডিও ও প্রশ্নসহ ছোট কোরিয়ান গল্প',
+
+  // Offline mode (feature 10)
+  'You are offline. Lessons and stories still work from this device.':
+    'আপনি অফলাইনে আছেন। লেসন ও গল্প এই ডিভাইস থেকেই চলবে।',
+  'Back online. Your progress will sync again.': 'আবার অনলাইনে। আপনার অগ্রগতি আবার সিঙ্ক হবে।',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

@@ -1,51 +1,89 @@
-/* HANGUL 60 service worker.
+/* HANGUL 60 service worker — offline mode + Web Push.
  *
- * Runtime cache: on first visit the shell and the hashed JS/CSS bundle are
- * cached, so lessons keep working offline. Navigations are network-first so a
- * new deploy is picked up as soon as the device is online.
+ * Cache strategy (mirrors src/lib/offline.ts; keep the two in sync):
+ * - Navigations/HTML: network-first, cached shell fallback, so a new deploy
+ *   is picked up as soon as the device is online and the app opens offline.
+ * - Hashed build assets (/assets/*): cache-first. Vite fingerprints the
+ *   filenames, so a cached copy can never be stale. Lesson content is
+ *   bundled into these chunks; the build emits /precache-manifest.json
+ *   listing every chunk (including lazy lesson pages) and install precaches
+ *   them all, so lessons work offline after the first visit.
+ * - Other same-origin statics (icons, manifest, screenshots):
+ *   stale-while-revalidate.
+ * - Cross-origin (Supabase, audio), non-GET, /sw.js and the precache
+ *   manifest: network-only, never intercepted or cached.
+ *
+ * Updates: caches are versioned; activate deletes old hangul60-* caches and
+ * claims clients. A waiting worker activates via the SKIP_WAITING message
+ * from the in-app update prompt (PWAUpdatePrompt), so a learner is never
+ * reloaded mid-lesson; first installs activate immediately as usual.
+ * Push handlers below are unchanged — subscriptions keep working across
+ * updates because the registration scope and script URL never change.
  */
 
-const CACHE = 'hangul60-v3';
+const VERSION = 'v4';
+const SHELL_CACHE = `hangul60-shell-${VERSION}`;
+const ASSET_CACHE = `hangul60-assets-${VERSION}`;
+const RUNTIME_CACHE = `hangul60-runtime-${VERSION}`;
+const CURRENT_CACHES = [SHELL_CACHE, ASSET_CACHE, RUNTIME_CACHE];
 const APP_SHELL = [
   '/',
   '/index.html',
   '/manifest.webmanifest',
   '/favicon.svg',
   '/icons/icon-192.png',
+  '/icons/icon-512.png',
   '/icons/apple-touch-icon.png',
 ];
 
+async function precache() {
+  const shell = await caches.open(SHELL_CACHE);
+  for (const url of APP_SHELL) {
+    try {
+      await shell.add(new Request(url, { cache: 'reload' }));
+    } catch {
+      // Missing optional files must not block installation.
+    }
+  }
+  // Every hashed chunk from the build manifest: this is the lesson content.
+  try {
+    const response = await fetch('/precache-manifest.json', { cache: 'no-store' });
+    if (response.ok) {
+      const manifest = await response.json();
+      const files = Array.isArray(manifest.files) ? manifest.files : [];
+      const assets = files
+        .filter((file) => typeof file === 'string')
+        .map((file) => (file.startsWith('/') ? file : `/${file}`))
+        .filter((path) => path.startsWith('/assets/'));
+      const cache = await caches.open(ASSET_CACHE);
+      await Promise.all(
+        [...new Set(assets)].map((url) =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined),
+        ),
+      );
+      return;
+    }
+  } catch {
+    // Fall through to reading asset URLs out of the HTML.
+  }
+  try {
+    const response = await fetch('/index.html', { cache: 'no-store' });
+    const html = await response.text();
+    await shell.put('/index.html', new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+    const assets = [...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map(
+      (match) => new URL(match[1], `${self.location.origin}/`).pathname,
+    );
+    const cache = await caches.open(ASSET_CACHE);
+    await Promise.all(
+      assets.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined)),
+    );
+  } catch {
+    // Offline at install time: the next controlled visit fills the cache.
+  }
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE);
-      for (const url of APP_SHELL) {
-        try {
-          await cache.add(new Request(url, { cache: 'reload' }));
-        } catch {
-          // Missing optional files must not block installation.
-        }
-      }
-
-      // Vite hashes the bundle filenames, so read them from the built HTML
-      // instead of hard-coding a list that would go stale on every deploy.
-      try {
-        const response = await fetch('/index.html', { cache: 'no-store' });
-        const html = await response.text();
-        await cache.put('/index.html', new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
-        const assets = [...html.matchAll(/(?:src|href)="([^"]*\/assets\/[^"]+)"/g)].map(
-          (match) => new URL(match[1], `${self.location.origin}/`).pathname,
-        );
-        await Promise.all(
-          assets.map((url) => cache.add(new Request(url, { cache: 'reload' })).catch(() => undefined)),
-        );
-      } catch {
-        // Offline at install time: the next controlled visit fills the cache.
-      }
-
-      // Do not activate over an open copy until the learner accepts the update.
-    })(),
-  );
+  event.waitUntil(precache());
 });
 
 self.addEventListener('activate', (event) => {
@@ -53,11 +91,19 @@ self.addEventListener('activate', (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => key.startsWith('hangul60-') && key !== CACHE).map((key) => caches.delete(key))),
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith('hangul60-') && !CURRENT_CACHES.includes(key))
+            .map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
 });
+
+function cacheable(response) {
+  return response && response.status === 200 && (response.type === 'basic' || response.type === 'default');
+}
 
 self.addEventListener('fetch', (event) => {
   const request = event.request;
@@ -65,14 +111,17 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+  if (url.pathname === '/sw.js' || url.pathname === '/precache-manifest.json') return;
 
-  // Pages: try the network, fall back to the cached shell when offline.
-  if (request.mode === 'navigate') {
+  // Pages: network-first so new deploys land immediately; shell offline.
+  if (request.mode === 'navigate' || url.pathname === '/' || url.pathname.endsWith('.html')) {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE).then((cache) => cache.put('/index.html', copy)).catch(() => undefined);
+          if (cacheable(response)) {
+            const copy = response.clone();
+            caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy)).catch(() => undefined);
+          }
           return response;
         })
         .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')) || Response.error()),
@@ -80,20 +129,40 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static assets are hashed by Vite, so cache-first is safe and fast.
-  event.respondWith(
-    caches.match(request).then(
-      (cached) =>
-        cached ||
-        fetch(request).then((response) => {
-          if (response.ok) {
-            const copy = response.clone();
-            caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
-          }
-          return response;
-        }),
-    ),
-  );
+  // Hashed assets: cache-first (fingerprinted names cannot go stale).
+  if (url.pathname.startsWith('/assets/')) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request).then((response) => {
+            if (cacheable(response)) {
+              const copy = response.clone();
+              caches.open(ASSET_CACHE).then((cache) => cache.put(request, copy)).catch(() => undefined);
+            }
+            return response;
+          }),
+      ),
+    );
+    return;
+  }
+
+  // Other statics: stale-while-revalidate.
+  if (/\.(?:png|jpe?g|svg|webp|gif|ico|webmanifest|woff2?|ttf)$/i.test(url.pathname)) {
+    event.respondWith(
+      caches.open(RUNTIME_CACHE).then(async (cache) => {
+        const cached = await cache.match(request);
+        const network = fetch(request)
+          .then((response) => {
+            if (cacheable(response)) cache.put(request, response.clone()).catch(() => undefined);
+            return response;
+          })
+          .catch(() => cached || Response.error());
+        return cached || network;
+      }),
+    );
+  }
+  // Anything else same-origin: let the network handle it, uncached.
 });
 
 self.addEventListener('message', (event) => {
