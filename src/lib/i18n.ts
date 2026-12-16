@@ -1334,15 +1334,15 @@ const BN: Record<string, string> = {
   'Scan to verify this certificate': 'এই সার্টিফিকেট যাচাই করতে স্ক্যান করুন',
   'Certificate verified': 'সার্টিফিকেট যাচাইকৃত',
 
-  // Onboarding character tour (Hani)
+  // Onboarding character tour (Saif)
   'Welcome tour': 'স্বাগতম ট্যুর',
   'Watch tour': 'ট্যুর দেখুন',
   'Watch tour again': 'আবার ট্যুর দেখুন',
-  'Let Hani show you the main features again.': 'হানি আবার প্রধান ফিচারগুলো দেখিয়ে দিক।',
+  'Let Saif show you the main features again.': 'সাইফ আবার প্রধান ফিচারগুলো দেখিয়ে দিক।',
   Skip: 'এড়িয়ে যান',
   'Skip tour': 'ট্যুর এড়িয়ে যান',
   "Let's start!": 'চলুন শুরু করি!',
-  "Hi, I'm Hani! Welcome to Hangul 60": 'হাই, আমি হানি! Hangul 60-তে স্বাগতম',
+  "Hi, I'm Saif! Welcome to Hangul 60": 'হাই, আমি সাইফ! Hangul 60-তে স্বাগতম',
   'Want a quick tour of the main features? It takes under a minute.':
     'প্রধান ফিচারগুলোর একটা ছোট্ট ট্যুর দেখবেন? এক মিনিটেরও কম লাগবে।',
   'I will show you around in under a minute — or tap Skip and explore on your own.':

@@ -3,42 +3,102 @@ import {
   TOUR_STEPS,
   hasSeenTour,
   initialTourState,
+  isNewAccount,
   markTourSeen,
   shouldAutoShowTour,
+  tourAutoShowDecision,
   tourReducer,
 } from './tour';
 
 describe('tour seen flag', () => {
   beforeEach(() => localStorage.clear());
 
-  it('starts unseen and is seen after marking, for device and user', () => {
+  it('is per-user: another account on the same device still gets its one tour', () => {
     expect(hasSeenTour('user-1')).toBe(false);
     markTourSeen('user-1');
     expect(hasSeenTour('user-1')).toBe(true);
-    // Device flag means a later sign-in on the same device is not nagged.
-    expect(hasSeenTour('user-2')).toBe(true);
-    expect(hasSeenTour('guest')).toBe(true);
+    expect(hasSeenTour('user-2')).toBe(false);
+  });
+
+  it('regression: marking seen on display means no repeat without any interaction', () => {
+    // Component marks seen the moment the offer is shown; even if the app
+    // is closed / ignored, the next visit must not show it again.
+    const now = Date.parse('2026-12-16T12:00:00Z');
+    const input = {
+      pathname: '/dashboard',
+      seen: hasSeenTour('new-user'),
+      completedCount: 0,
+      authLoading: false,
+      signedIn: true,
+      accountCreatedAt: '2026-12-16T11:00:00Z',
+      progressReady: true,
+      now,
+    };
+    expect(tourAutoShowDecision(input)).toBe('show');
+    markTourSeen('new-user'); // done on display, before Skip/Watch
+    expect(tourAutoShowDecision({ ...input, seen: hasSeenTour('new-user') })).toBe('never');
   });
 });
 
-describe('shouldAutoShowTour', () => {
-  const base = { pathname: '/', seen: false, completedCount: 0, authLoading: false };
+describe('isNewAccount', () => {
+  const now = Date.parse('2026-12-16T12:00:00Z');
+  it('accepts accounts created within 7 days, rejects older/unknown', () => {
+    expect(isNewAccount('2026-12-16T11:59:00Z', now)).toBe(true);
+    expect(isNewAccount('2026-12-10T12:00:00Z', now)).toBe(true);
+    expect(isNewAccount('2026-12-08T12:00:00Z', now)).toBe(false);
+    expect(isNewAccount('2026-11-29T12:00:00Z', now)).toBe(false);
+    expect(isNewAccount(null, now)).toBe(false);
+    expect(isNewAccount('not-a-date', now)).toBe(false);
+  });
+});
 
-  it('shows on landing and first dashboard entry', () => {
-    expect(shouldAutoShowTour(base)).toBe(true);
-    expect(shouldAutoShowTour({ ...base, pathname: '/dashboard' })).toBe(true);
+describe('tourAutoShowDecision', () => {
+  const now = Date.parse('2026-12-16T12:00:00Z');
+  const newUser = {
+    pathname: '/dashboard',
+    seen: false,
+    completedCount: 0,
+    authLoading: false,
+    signedIn: true,
+    accountCreatedAt: '2026-12-16T10:00:00Z',
+    progressReady: true,
+    now,
+  };
+
+  it('shows once for a brand-new signed-in account', () => {
+    expect(tourAutoShowDecision(newUser)).toBe('show');
+    expect(shouldAutoShowTour({ ...newUser, pathname: '/' })).toBe(true);
   });
 
-  it('never blocks auth, share, legal or settings pages', () => {
-    for (const pathname of ['/login', '/signup', '/certificate/share', '/privacy', '/terms', '/settings', '/start']) {
-      expect(shouldAutoShowTour({ ...base, pathname })).toBe(false);
+  it('never shows to guests (no landing-page auto-show anymore)', () => {
+    expect(tourAutoShowDecision({ ...newUser, signedIn: false, pathname: '/' })).toBe('never');
+    expect(tourAutoShowDecision({ ...newUser, signedIn: false })).toBe('never');
+  });
+
+  it('never shows to existing/returning users, and suppresses silently', () => {
+    // Old account (owner case), even with no local progress loaded.
+    expect(
+      tourAutoShowDecision({ ...newUser, accountCreatedAt: '2026-11-29T10:00:00Z' }),
+    ).toBe('suppress');
+    // Any completed lesson, even on a new account.
+    expect(tourAutoShowDecision({ ...newUser, completedCount: 21 })).toBe('suppress');
+    // Unknown creation time is treated as existing, never nagged.
+    expect(tourAutoShowDecision({ ...newUser, accountCreatedAt: null })).toBe('suppress');
+  });
+
+  it('waits for auth and cloud progress instead of racing empty local state', () => {
+    expect(tourAutoShowDecision({ ...newUser, authLoading: true })).toBe('wait');
+    expect(tourAutoShowDecision({ ...newUser, progressReady: false })).toBe('wait');
+  });
+
+  it('never blocks auth, share, legal, settings or start pages', () => {
+    for (const pathname of ['/login', '/signup', '/certificate/share', '/privacy', '/terms', '/settings', '/start', '/lessons']) {
+      expect(shouldAutoShowTour({ ...newUser, pathname })).toBe(false);
     }
   });
 
-  it('skips returning learners and anyone who already saw it', () => {
-    expect(shouldAutoShowTour({ ...base, completedCount: 3 })).toBe(false);
-    expect(shouldAutoShowTour({ ...base, seen: true })).toBe(false);
-    expect(shouldAutoShowTour({ ...base, authLoading: true })).toBe(false);
+  it('already-seen users are never shown again', () => {
+    expect(tourAutoShowDecision({ ...newUser, seen: true })).toBe('never');
   });
 });
 
@@ -61,6 +121,10 @@ describe('tourReducer', () => {
     const mid = { phase: 'steps' as const, step: 3 };
     expect(tourReducer(mid, 'skip').phase).toBe('done');
     expect(tourReducer({ phase: 'done', step: 3 }, 'replay')).toEqual({ phase: 'steps', step: 0 });
+  });
+
+  it('guide is named Saif', () => {
+    expect(TOUR_STEPS[0].title).toBe("Hi, I'm Saif! Welcome to Hangul 60");
   });
 
   it('has 6-8 steps covering the main features', () => {

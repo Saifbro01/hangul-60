@@ -58,7 +58,7 @@ export default function SettingsPage() {
               </span>
               <div>
                 <p className="text-sm font-semibold text-ivory">{t('Welcome tour')}</p>
-                <p className="text-xs text-slate-400">{t('Let Hani show you the main features again.')}</p>
+                <p className="text-xs text-slate-400">{t('Let Saif show you the main features again.')}</p>
               </div>
             </div>
             <button

@@ -14,6 +14,8 @@ export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
 interface ProgressValue {
   state: ProgressState;
   sync: SyncStatus;
+  /** False until this user's cloud progress has loaded (or guest/local settled). */
+  progressReady: boolean;
   lesson: (day: number) => LessonProgress;
   setFlag: (day: number, flag: 'reading' | 'listening' | 'speaking') => void;
   recordQuiz: (day: number, score: number, total: number, wrong: string[]) => void;
@@ -81,6 +83,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
   const [state, setState] = useState<ProgressState>(() => loadLocal(scope));
   const [sync, setSync] = useState<SyncStatus>('local');
+  const [progressReady, setProgressReady] = useState(false);
 
   // Snapshot of what the server is known to hold, used to compute minimal pushes.
   const snapshot = useRef<{ scope: string; state: ProgressState } | null>(null);
@@ -116,12 +119,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   // Load progress whenever the logged-in user changes.
   useEffect(() => {
     if (authLoading) return;
+    setProgressReady(false);
     const local = loadLocal(scope);
     setState(local);
     snapshot.current = null;
 
     if (!user || !supabase) {
       setSync('local');
+      setProgressReady(true);
       recordLogin();
       return;
     }
@@ -146,6 +151,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         if (cancelled) return;
         snapshot.current = { scope, state: merged };
         setSync('synced');
+        setProgressReady(true);
         recordLogin();
       })
       .catch((err: unknown) => {
@@ -153,6 +159,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         recordLogin();
         const offline = typeof navigator !== 'undefined' && !navigator.onLine;
         setSync(offline ? 'offline' : 'error');
+        setProgressReady(true);
         show(
           offline
             ? 'You are offline. Progress is saved on this device and will sync later.'
@@ -195,6 +202,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const value: ProgressValue = {
     state,
     sync,
+    progressReady,
     recordLogin,
     lesson: (day) => lessonOf(state, day),
 

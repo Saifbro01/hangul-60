@@ -19,20 +19,20 @@ import {
   hasSeenTour,
   initialTourState,
   markTourSeen,
-  shouldAutoShowTour,
+  tourAutoShowDecision,
   tourReducer,
 } from '../lib/tour';
 import { completedDays } from '../utils/progressState';
 
 const STEP_ICONS = [Sparkles, GraduationCap, Mic, Gamepad2, BookOpen, Award, BellRing];
 
-/** Hani, the Hangul 60 guide — inline SVG so it works offline, no images. */
-function HaniCharacter() {
+/** Saif, the Hangul 60 guide — inline SVG so it works offline, no images. */
+function SaifCharacter() {
   return (
     <svg
       viewBox="0 0 120 120"
       role="img"
-      aria-label="Hani"
+      aria-label="Saif"
       className="h-24 w-24 shrink-0 animate-bounce motion-reduce:animate-none sm:h-28 sm:w-28"
     >
       {/* ears */}
@@ -72,43 +72,48 @@ function HaniCharacter() {
 }
 
 /**
- * Clash-of-Clans-style first-visit tour: Hani pops up with a speech bubble,
- * offers Watch/Skip, then walks through the main features. Auto-shows once
- * (landing or first dashboard entry, new learners only); replayable from
+ * Clash-of-Clans-style first-login tour: Saif pops up with a speech bubble,
+ * offers Watch/Skip, then walks through the main features. Auto-shows
+ * exactly once, only for a signed-in brand-new account (never guests,
+ * never existing/returning learners), and is marked seen the moment the
+ * offer appears so closing the app cannot make it repeat. Replayable from
  * Settings via the TOUR_REPLAY_EVENT window event.
  */
 export function OnboardingTour() {
   const { user, loading } = useAuth();
-  const { state } = useProgress();
+  const { state, progressReady } = useProgress();
   const { t } = useSettings();
   const { pathname } = useLocation();
   const scope = user?.id ?? 'guest';
   const [open, setOpen] = useState(false);
   const [tour, dispatch] = useReducer(tourReducer, initialTourState);
-  const decidedRef = useRef(false);
+  const decidedForRef = useRef<string | null>(null);
 
-  // Auto-open once for brand-new visitors/learners.
+  // Auto-open exactly once, only on first login of a brand-new account.
   useEffect(() => {
-    if (decidedRef.current || open) return;
-    const completedCount = completedDays(state).length;
-    if (completedCount > 0) {
-      // Returning learner: never interrupt, and don't ask again.
+    if (open || decidedForRef.current === scope) return;
+    const decision = tourAutoShowDecision({
+      pathname,
+      seen: hasSeenTour(scope),
+      completedCount: completedDays(state).length,
+      authLoading: loading,
+      signedIn: !!user,
+      accountCreatedAt: user?.created_at,
+      progressReady,
+    });
+    if (decision === 'wait') return;
+    decidedForRef.current = scope;
+    if (decision === 'show') {
+      // Mark seen IMMEDIATELY on display — not on Skip/finish — so closing
+      // the app, ignoring it, or navigating away never re-shows it.
       markTourSeen(scope);
-      decidedRef.current = true;
-      return;
-    }
-    if (
-      shouldAutoShowTour({
-        pathname,
-        seen: hasSeenTour(scope),
-        completedCount,
-        authLoading: loading,
-      })
-    ) {
-      decidedRef.current = true;
       setOpen(true);
+    } else if (decision === 'suppress') {
+      // Existing/returning learner: never interrupt, don't ask again.
+      markTourSeen(scope);
     }
-  }, [pathname, scope, state, loading, open]);
+    // 'never' (guest / already seen): show nothing, mark nothing.
+  }, [pathname, scope, state, loading, open, user, progressReady]);
 
   // Replay from Settings.
   useEffect(() => {
@@ -149,13 +154,13 @@ export function OnboardingTour() {
         </button>
 
         <div className="flex items-start gap-3 sm:gap-4">
-          <HaniCharacter />
+          <SaifCharacter />
           {/* Speech bubble */}
           <div className="relative min-w-0 flex-1 rounded-2xl rounded-bl-sm bg-white p-4 text-slate-900">
             {tour.phase === 'offer' ? (
               <>
                 <p className="text-base font-bold leading-snug">
-                  {t("Hi, I'm Hani! Welcome to Hangul 60")}
+                  {t("Hi, I'm Saif! Welcome to Hangul 60")}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
                   {t('Want a quick tour of the main features? It takes under a minute.')}

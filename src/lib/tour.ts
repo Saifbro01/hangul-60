@@ -1,9 +1,13 @@
-// First-visit character tour ("Hani" the guide), Clash-of-Clans style:
+// First-login character tour ("Saif" the guide), Clash-of-Clans style:
 // a friendly character pops up, offers Watch/Skip, then walks through the
-// main features one speech bubble at a time. Shown once per device/user;
-// replayable from Settings via the REPLAY_EVENT window event.
+// main features one speech bubble at a time. Auto-shows exactly once, only
+// on the first login after a NEW account is created — never to guests and
+// never to existing/returning learners. Replayable from Settings via the
+// REPLAY_EVENT window event.
 
 export const TOUR_SEEN_PREFIX = 'hangul60:tour-seen:';
+/** Auto-show window: account must have been created within this long. */
+export const TOUR_NEW_ACCOUNT_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
 export const TOUR_REPLAY_EVENT = 'hangul60:replay-tour';
 
 export interface TourStep {
@@ -21,7 +25,7 @@ export interface TourStep {
 export const TOUR_STEPS: TourStep[] = [
   {
     id: 'welcome',
-    title: "Hi, I'm Hani! Welcome to Hangul 60",
+    title: "Hi, I'm Saif! Welcome to Hangul 60",
     body: 'I will show you around in under a minute — or tap Skip and explore on your own.',
   },
   {
@@ -76,20 +80,22 @@ function storage(): Storage | null {
   }
 }
 
-/** Seen if either the device flag or this user's flag is set. */
+/**
+ * Seen for THIS user. Deliberately per-user only: a device flag left by a
+ * guest visit or another account must not suppress the one-time tour for a
+ * genuinely new account signing in on the same device.
+ */
 export function hasSeenTour(scope: string): boolean {
   const store = storage();
   if (!store) return false;
   try {
-    return (
-      store.getItem(`${TOUR_SEEN_PREFIX}device`) === '1' ||
-      store.getItem(`${TOUR_SEEN_PREFIX}${scope}`) === '1'
-    );
+    return store.getItem(`${TOUR_SEEN_PREFIX}${scope}`) === '1';
   } catch {
     return false;
   }
 }
 
+/** Persist per-user (and device, for legacy readers) that the tour is done. */
 export function markTourSeen(scope: string): void {
   const store = storage();
   if (!store) return;
@@ -107,13 +113,55 @@ export interface TourDecisionInput {
   /** Lessons already completed — returning learners are never interrupted. */
   completedCount: number;
   authLoading: boolean;
+  /** Only a signed-in learner can ever be auto-shown the tour. */
+  signedIn: boolean;
+  /** Supabase account creation time (user.created_at), if known. */
+  accountCreatedAt?: string | null;
+  /**
+   * Cloud progress has finished loading for this user. Deciding before that
+   * races the sync: local state starts empty, so a returning learner with
+   * completed lessons looked brand-new and got the tour again.
+   */
+  progressReady: boolean;
+  now?: number;
 }
 
-/** Tour auto-opens only on the landing page or first dashboard entry. */
+/** True only for an account created inside the new-account window. */
+export function isNewAccount(
+  accountCreatedAt: string | null | undefined,
+  now: number = Date.now(),
+): boolean {
+  if (!accountCreatedAt) return false;
+  const created = Date.parse(accountCreatedAt);
+  if (Number.isNaN(created)) return false;
+  const age = now - created;
+  return age >= -60_000 && age <= TOUR_NEW_ACCOUNT_WINDOW_MS;
+}
+
+export type TourAutoShowDecision =
+  /** Show the offer now (and mark seen immediately, before any interaction). */
+  | 'show'
+  /** Existing/returning learner: never show, mark seen silently. */
+  | 'suppress'
+  /** Not eligible right now (guest, already seen): never show, mark nothing. */
+  | 'never'
+  /** Too early to decide (auth/progress loading, or not on an entry route). */
+  | 'wait';
+
+export function tourAutoShowDecision(input: TourDecisionInput): TourAutoShowDecision {
+  if (input.authLoading) return 'wait';
+  if (!input.signedIn) return 'never';
+  if (input.seen) return 'never';
+  if (!input.progressReady) return 'wait';
+  if (input.completedCount > 0) return 'suppress';
+  if (!isNewAccount(input.accountCreatedAt, input.now)) return 'suppress';
+  if (input.pathname !== '/' && input.pathname !== '/dashboard') return 'wait';
+  return 'show';
+}
+
+/** Tour auto-opens only for a brand-new signed-in account, exactly once. */
 export function shouldAutoShowTour(input: TourDecisionInput): boolean {
-  if (input.authLoading || input.seen) return false;
-  if (input.completedCount > 0) return false;
-  return input.pathname === '/' || input.pathname === '/dashboard';
+  return tourAutoShowDecision(input) === 'show';
 }
 
 export type TourPhase = 'offer' | 'steps' | 'done';
