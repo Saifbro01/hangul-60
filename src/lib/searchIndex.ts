@@ -25,6 +25,7 @@ export interface SearchEntry {
 
 const PAGES: { id: string; title: string; subtitle: string; to: string; keywords?: string }[] = [
   { id: 'page-dashboard', title: 'Dashboard', subtitle: 'Today’s plan and progress', to: '/dashboard', keywords: 'home today streak plan' },
+  { id: 'page-word-of-day', title: 'Word of the day', subtitle: 'Today’s Korean word on the dashboard', to: '/dashboard', keywords: 'word of the day daily vocabulary today word' },
   { id: 'page-path', title: 'Learning path', subtitle: 'All eight modules at a glance', to: '/path', keywords: 'modules roadmap' },
   { id: 'page-lessons', title: 'All lessons', subtitle: 'Browse all 60 days', to: '/lessons', keywords: 'course days list' },
   { id: 'page-practice', title: 'Practice Lab', subtitle: 'Every practice mode in one place', to: '/practice', keywords: 'exercises labs training' },

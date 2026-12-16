@@ -16,6 +16,7 @@ import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { AdSlot } from '../components/AdSlot';
 import { RecommendedNext } from '../components/RecommendedNext';
+import { WordOfDayCard } from '../components/WordOfDayCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
@@ -109,6 +110,9 @@ export default function DashboardPage() {
 
       {/* Today: next lesson, short actions, progress and time */}
       <RecommendedNext />
+
+      {/* Word of the day */}
+      <WordOfDayCard />
 
       {/* Stat row */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
