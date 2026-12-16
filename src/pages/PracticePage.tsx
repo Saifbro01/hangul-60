@@ -64,6 +64,14 @@ const LABS: PracticeItem[] = [
     tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
+    to: '/eps',
+    title: 'EPS-TOPIK Special',
+    desc: 'Factory, safety and sign Korean for working in Korea, with a mini mock.',
+    meta: '48 words · listening + reading · XP',
+    icon: GraduationCap,
+    tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
+  },
+  {
     to: '/speed',
     title: 'Flashcard Speed Round',
     desc: 'Match Korean words to their meanings against the clock.',
