@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="HANGUL 60 — Zero to Korean Conversation">
+  <!-- Source artwork for og-image.png (1200x630). Social platforms need the PNG;
+       regenerate it from this layout if the branding changes. -->
+  <rect width="1200" height="630" fill="#0b0b10"/>
+  <circle cx="940" cy="-160" r="420" fill="#8b5cf6" opacity="0.11"/>
+  <circle cx="940" cy="-160" r="300" fill="#8b5cf6" opacity="0.14"/>
+  <circle cx="20" cy="610" r="240" fill="#8b5cf6" opacity="0.09"/>
+  <rect x="80" y="80" width="140" height="140" rx="32" fill="#8b5cf6"/>
+  <text x="150" y="182" font-size="96" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">한</text>
+  <text x="80" y="350" font-size="92" fill="#fff" font-family="sans-serif" font-weight="700">HANGUL 60</text>
+  <text x="84" y="408" font-size="40" fill="#c4b5fd" font-family="sans-serif" font-weight="700">Zero to Korean Conversation</text>
+  <text x="84" y="464" font-size="36" fill="#e2e8f0" font-family="sans-serif">৬০ দিনে কোরিয়ান শিখুন — বাংলায়, একদম শুরু থেকে</text>
+  <g font-size="26" font-family="sans-serif" font-weight="700" fill="#ede9fe">
+    <rect x="84" y="500" width="206" height="52" rx="26" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="106" y="535">60-day course</text>
+    <rect x="308" y="500" width="228" height="52" rx="26" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="330" y="535">Bangla + English</text>
+    <rect x="554" y="500" width="196" height="52" rx="26" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="2"/>
+    <text x="576" y="535">Free to start</text>
+  </g>
+  <text x="1116" y="586" font-size="30" text-anchor="end" fill="#a78bfa" font-family="sans-serif" font-weight="700">hangul60.pages.dev</text>
+</svg>

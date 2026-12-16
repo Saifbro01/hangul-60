@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -23,9 +24,32 @@ function precacheManifest(): Plugin {
   };
 }
 
+/**
+ * Emits og-image.png (the 1200x630 social preview image referenced by
+ * index.html) from its base64 source in assets/. The PNG is kept as text in
+ * the repo so it can travel through text-only tooling; public/og-image.svg
+ * is the editable artwork. Also served in dev at /og-image.png.
+ */
+function ogImage(): Plugin {
+  const png = () =>
+    Buffer.from(readFileSync(new URL('./assets/og-image.png.b64', import.meta.url), 'utf8'), 'base64');
+  return {
+    name: 'hangul60-og-image',
+    configureServer(server) {
+      server.middlewares.use('/og-image.png', (_req, res) => {
+        res.setHeader('Content-Type', 'image/png');
+        res.end(png());
+      });
+    },
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'og-image.png', source: png() });
+    },
+  };
+}
+
 // base './' lets the built app work under https://<user>.github.io/hangul-60/
 // HashRouter keeps routes working on GitHub Pages without a 404 fallback.
 export default defineConfig({
-  plugins: [react(), tailwindcss(), precacheManifest()],
+  plugins: [react(), tailwindcss(), precacheManifest(), ogImage()],
   base: './',
 });
