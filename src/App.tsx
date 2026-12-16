@@ -3,6 +3,7 @@ import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'r
 import { useAuth } from './contexts/AuthContext';
 import { useSettings } from './contexts/SettingsContext';
 import { trackPageView } from './lib/analytics';
+import { GOOGLE_OAUTH_PENDING_KEY, OAUTH_ERROR_KEY, parseOAuthReturnError } from './lib/googleAuth';
 import AppLayout from './layouts/AppLayout';
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
@@ -124,6 +125,42 @@ function AnalyticsTracker() {
   return null;
 }
 
+/**
+ * Google sign-in returns to the plain site URL (HashRouter-safe). Once the
+ * session is exchanged, continue to the dashboard; if Google/Supabase sent
+ * an error back, hand it to the login page to show in plain language.
+ */
+function OAuthRedirect() {
+  const { user, loading, recovering } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const oauthError = parseOAuthReturnError(window.location.search, window.location.hash);
+    if (oauthError) {
+      try {
+        localStorage.removeItem(GOOGLE_OAUTH_PENDING_KEY);
+        sessionStorage.setItem(OAUTH_ERROR_KEY, oauthError);
+      } catch {
+        /* ignore */
+      }
+      if (location.pathname !== '/login') navigate('/login', { replace: true });
+      return;
+    }
+    if (loading || recovering || !user) return;
+    let pending = false;
+    try {
+      pending = localStorage.getItem(GOOGLE_OAUTH_PENDING_KEY) === 'google';
+      if (pending) localStorage.removeItem(GOOGLE_OAUTH_PENDING_KEY);
+    } catch {
+      /* ignore */
+    }
+    if (pending && location.pathname !== '/dashboard') navigate('/dashboard', { replace: true });
+  }, [user, loading, recovering, location.pathname, navigate]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <HashRouter>
@@ -133,6 +170,7 @@ export default function App() {
       <ReminderWatcher />
       <ReferralWatcher />
       <RecoveryRedirect />
+      <OAuthRedirect />
       <NewUserRedirect />
       <OnboardingTour />
       <PWAUpdatePrompt />

@@ -912,6 +912,14 @@ const BN: Record<string, string> = {
   'An account with this email already exists. Try logging in instead.': 'এই ইমেইল দিয়ে অ্যাকাউন্ট আগেই আছে। লগ ইন করার চেষ্টা করুন।',
   'Too many attempts. Please wait a minute and try again.': 'অনেকবার চেষ্টা হয়েছে। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।',
   'Welcome back!': 'স্বাগতম!',
+  'Continue with Google': 'Google দিয়ে চালিয়ে যান',
+  or: 'অথবা',
+  'Google sign-in is not switched on yet. Please use email for now.':
+    'Google দিয়ে লগ ইন এখনও চালু হয়নি। আপাতত ইমেইল ব্যবহার করুন।',
+  'Google sign-in was cancelled. You can try again or use email.':
+    'Google লগ ইন বাতিল হয়েছে। আবার চেষ্টা করতে পারেন বা ইমেইল ব্যবহার করুন।',
+  'Google sign-in did not work. Please try again or use email.':
+    'Google লগ ইন কাজ করেনি। আবার চেষ্টা করুন বা ইমেইল ব্যবহার করুন।',
   'Password must be at least 8 characters.': 'পাসওয়ার্ড কমপক্ষে ৮ অক্ষরের হতে হবে।',
   'Your account is ready. Welcome!': 'আপনার অ্যাকাউন্ট তৈরি। স্বাগতম!',
   'Your password has been updated.': 'আপনার পাসওয়ার্ড আপডেট হয়েছে।',

@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session, User } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabase';
 import { parseAvatarValue } from '../lib/avatar';
+import { GOOGLE_OAUTH_PENDING_KEY, friendlyGoogleError, googleRedirectUrl } from '../lib/googleAuth';
 
 interface AuthValue {
   configured: boolean;
@@ -13,6 +14,7 @@ interface AuthValue {
   avatarUrl: string;
   signUp: (email: string, password: string, fullName: string) => Promise<{ error: string | null; signedIn: boolean }>;
   signIn: (email: string, password: string) => Promise<string | null>;
+  signInWithGoogle: () => Promise<string | null>;
   signOut: () => Promise<void>;
   sendReset: (email: string) => Promise<string | null>;
   setNewPassword: (password: string) => Promise<string | null>;
@@ -70,7 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq('id', uid)
       .maybeSingle()
       .then(({ data }) => {
-        setFullName(data?.full_name ?? (session?.user.user_metadata?.full_name as string) ?? '');
+        setFullName(data?.full_name || (session?.user.user_metadata?.full_name as string) || (session?.user.user_metadata?.name as string) || '');
         setAvatarUrl(data?.avatar_url ?? '');
       });
   }, [session?.user.id, session?.user.user_metadata]);
@@ -100,6 +102,30 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!supabase) return 'Cloud sign-in is not configured yet.';
       const { error } = await supabase.auth.signInWithPassword({ email, password });
       return error ? error.message : null;
+    },
+
+    async signInWithGoogle() {
+      if (!supabase) return 'Cloud sign-in is not configured yet.';
+      // Remember the trip so App can send the student to the dashboard when
+      // Google sends them back to the plain site URL (HashRouter-safe).
+      try {
+        localStorage.setItem(GOOGLE_OAUTH_PENDING_KEY, 'google');
+      } catch {
+        /* storage unavailable: sign-in still works, lands on the home page */
+      }
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: googleRedirectUrl(window.location.origin, window.location.pathname) },
+      });
+      if (error) {
+        try {
+          localStorage.removeItem(GOOGLE_OAUTH_PENDING_KEY);
+        } catch {
+          /* ignore */
+        }
+        return friendlyGoogleError(error.message);
+      }
+      return null; // browser is navigating to Google
     },
 
     async signOut() {
