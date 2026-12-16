@@ -44,6 +44,7 @@ const LegalPage = lazy(() => import('./pages/LegalPage'));
 const StartPage = lazy(() => import('./pages/StartPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
+const ShopPage = lazy(() => import('./pages/ShopPage'));
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
 import { OnboardingTour } from './components/OnboardingTour';
@@ -177,6 +178,7 @@ export default function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/profile/avatar" element={<AvatarPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
+          <Route path="/shop" element={<ShopPage />} />
           <Route path="/final" element={<FinalExamPage />} />
           <Route path="/certificate" element={<CertificatePage />} />
           <Route path="/survival" element={<SurvivalPage />} />

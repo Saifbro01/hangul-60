@@ -22,6 +22,7 @@ import {
   ScrollText,
   Search,
   Settings as SettingsIcon,
+  ShoppingBag,
   Sparkles,
   Target,
   User,
@@ -85,6 +86,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/profile', label: 'Profile', icon: User },
       { to: '/achievements', label: 'Achievements', icon: Award },
+      { to: '/shop', label: 'Rewards Shop', icon: ShoppingBag },
       { to: '/settings', label: 'Settings', icon: SettingsIcon },
     ],
   },
@@ -96,7 +98,7 @@ const MOBILE_NAV = [
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
   { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/deck', '/challenge', '/stories'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
-  { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
+  { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/shop', '/achievements'] },
 ];
 
 function SyncBadge({ compact = false }: { compact?: boolean }) {

@@ -138,6 +138,16 @@ export interface MissionRecord {
   claimedAt: string;
 }
 
+/** XP Rewards Shop state: equipped reward ids + streak-freeze days used. */
+export interface RewardsState {
+  title: string | null;
+  outfit: string | null;
+  frame: string | null;
+  /** Local dates (YYYY-MM-DD) a streak freeze protected. */
+  freezesUsed: string[];
+  updatedAt: string | null;
+}
+
 export interface ProgressState {
   version: 1;
   lessons: Record<string, LessonProgress>;
@@ -160,4 +170,6 @@ export interface ProgressState {
   missions?: Record<string, MissionRecord>;
   /** Per-day mission activity counters, e.g. { '2026-12-16': { game: 1 } }. */
   missionActivity?: Record<string, Record<string, number>>;
+  /** XP Rewards Shop equips/freezes. Older states omit this. */
+  rewards?: RewardsState;
 }

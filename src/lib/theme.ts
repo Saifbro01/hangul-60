@@ -16,7 +16,10 @@ export type ThemeId =
   | 'emerald-night'
   | 'rose-neon'
   | 'midnight-aurora'
-  | 'ivory-daylight';
+  | 'ivory-daylight'
+  | 'seoul-sunset'
+  | 'royal-hanbok'
+  | 'galaxy-seoul';
 
 export interface ThemeTokens {
   /** page background */
@@ -217,6 +220,64 @@ export const THEME_PRESETS: ThemePreset[] = [
     success: '#1f7a4d',
     warning: '#9a6206',
     error: '#b3261e',
+  },
+  // XP Rewards Shop themes — unlocked by lifetime XP (see lib/rewards.ts).
+  {
+    id: 'seoul-sunset',
+    name: 'Seoul Sunset',
+    description: 'Dusk · Coral · Amber',
+    swatches: ['#160b10', '#2a1420', '#fb7185', '#fbbf24'],
+    background: '#160b10',
+    surface: '#2a1420',
+    accent: '#fb7185',
+    accentSecondary: '#fbbf24',
+    text: '#fff5f0',
+    muted: '#c9a3a8',
+    border: 'rgba(251, 113, 133, 0.24)',
+    gradientStart: '#fda4af',
+    gradientEnd: '#f59e0b',
+    glow: 'rgba(251, 113, 133, 0.45)',
+    success: '#4ade80',
+    warning: '#fbbf24',
+    error: '#f87171',
+  },
+  {
+    id: 'royal-hanbok',
+    name: 'Royal Hanbok',
+    description: 'Palace Red · Gold · Cream',
+    swatches: ['#170608', '#2b0d12', '#e11d48', '#d9b878'],
+    background: '#170608',
+    surface: '#2b0d12',
+    accent: '#f43f5e',
+    accentSecondary: '#d9b878',
+    text: '#fff7ed',
+    muted: '#c4a49a',
+    border: 'rgba(217, 184, 120, 0.28)',
+    gradientStart: '#fda4af',
+    gradientEnd: '#b45309',
+    glow: 'rgba(225, 29, 72, 0.45)',
+    success: '#4ade80',
+    warning: '#fbbf24',
+    error: '#fb7185',
+  },
+  {
+    id: 'galaxy-seoul',
+    name: 'Galaxy Seoul',
+    description: 'Night Sky · Violet · Starlight',
+    swatches: ['#050510', '#10102a', '#a78bfa', '#67e8f9'],
+    background: '#050510',
+    surface: '#10102a',
+    accent: '#a78bfa',
+    accentSecondary: '#67e8f9',
+    text: '#f5f3ff',
+    muted: '#9d9bc4',
+    border: 'rgba(167, 139, 250, 0.26)',
+    gradientStart: '#c4b5fd',
+    gradientEnd: '#06b6d4',
+    glow: 'rgba(167, 139, 250, 0.5)',
+    success: '#34d399',
+    warning: '#fbbf24',
+    error: '#f87171',
   },
 ];
 

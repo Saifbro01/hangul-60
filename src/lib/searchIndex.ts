@@ -48,6 +48,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-grammar', title: 'Grammar reference', subtitle: 'Search every pattern from the 60 lessons', to: '/grammar', keywords: 'grammar patterns particles reference lookup' },
   { id: 'page-survival', title: 'Survival Korean', subtitle: 'Real-life Seoul and Busan phrases', to: '/survival', keywords: 'travel phrases scenarios' },
   { id: 'page-achievements', title: 'Achievements', subtitle: 'Badges and milestones', to: '/achievements', keywords: 'badges rewards' },
+  { id: 'page-shop', title: 'Rewards Shop', subtitle: 'Unlock themes, outfits and titles with XP', to: '/shop', keywords: 'shop rewards xp unlock theme outfit title streak freeze saif' },
   { id: 'page-profile', title: 'Profile', subtitle: 'Your account, week and progress file', to: '/profile', keywords: 'account stats week' },
   { id: 'page-final', title: 'Final exam', subtitle: 'Thirty questions to finish the course', to: '/final', keywords: 'test certificate exam' },
   { id: 'page-certificate', title: 'Certificate', subtitle: 'Print or save your certificate', to: '/certificate', keywords: 'print pdf completion' },

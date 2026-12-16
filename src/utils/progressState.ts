@@ -1,6 +1,7 @@
 import type { LessonProgress, ProgressState, QuizAttempt, ReviewCard, Vocab } from '../types';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { PASS_PERCENT } from '../data/courseMeta';
+import { emptyRewards, mergeRewards, parseRewards } from '../lib/rewards';
 
 export const TOTAL_LESSONS = 60;
 
@@ -23,6 +24,7 @@ export function emptyState(): ProgressState {
     day61: {},
     missions: {},
     missionActivity: {},
+    rewards: emptyRewards(),
   };
 }
 
@@ -159,7 +161,10 @@ export function activeDaySet(state: ProgressState): Set<string> {
 
 /** Current study streak — the one streak number shown across the app. */
 export function studyStreak(state: ProgressState, today = localDateKey()): number {
-  return currentStreak(activeDaySet(state), today);
+  const days = activeDaySet(state);
+  // Days a streak freeze protected count as covered, bridging one missed day.
+  for (const day of state.rewards?.freezesUsed ?? []) days.add(day);
+  return currentStreak(days, today);
 }
 
 export function weeklyMinutes(
@@ -239,6 +244,7 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     day61: mergeChallenges(a.day61, b.day61),
     missions: mergeMissions(a.missions, b.missions),
     missionActivity: mergeMissionActivity(a.missionActivity, b.missionActivity),
+    rewards: mergeRewards(a.rewards, b.rewards),
   };
 }
 
@@ -461,5 +467,5 @@ export function validateImport(raw: unknown): ProgressState | string {
     }
   }
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity };
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity, rewards: parseRewards(r.rewards) };
 }

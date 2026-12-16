@@ -7,6 +7,8 @@ import { Avatar } from '../components/Avatar';
 import { AdSlot } from '../components/AdSlot';
 import { WeekRecap } from '../components/WeekRecap';
 import { ShareProgressCard } from '../components/ShareProgressCard';
+import { SaifAvatar } from '../components/SaifAvatar';
+import { equippedReward } from '../lib/rewards';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, completedDays, courseComplete, passedFinal, studyStreak, totalXp } from '../utils/progressState';
@@ -27,6 +29,9 @@ export default function ProfilePage() {
   const percent = Math.round((done / TOTAL_LESSONS) * 100);
   const displayName = fullName || user?.email?.split('@')[0] || 'Guest';
   const avatar = useAvatar(displayName);
+  const equippedTitle = equippedReward(state, 'title', xp);
+  const equippedOutfit = equippedReward(state, 'outfit', xp);
+  const equippedFrame = equippedReward(state, 'frame', xp);
 
   const handleSignOut = async () => {
     await signOut();
@@ -47,6 +52,7 @@ export default function ProfilePage() {
             <Avatar preset={avatar.preset} initials={avatar.initials} hue={avatar.hue} size={64} />
             <div className="min-w-0">
               <p className="truncate text-xl font-bold">{displayName}</p>
+              {equippedTitle && <p className="text-sm font-semibold text-accent">⭐ {t(equippedTitle.name)}</p>}
               {!(configured && user) && (
                 <p className="truncate text-sm text-slate-400">{t('Guest — progress is saved on this device only')}</p>
               )}
@@ -67,6 +73,17 @@ export default function ProfilePage() {
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{done} / {TOTAL_LESSONS} {t('Lessons done')}</span>
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{t('Saved words')}: {state.bookmarks.length}</span>
           <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{t('Badges')}: {unlocked} / {badges.length}</span>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-accent/25 bg-accent/[.05] p-3">
+          <SaifAvatar outfitId={equippedOutfit?.id} framed={!!equippedFrame} className="h-14 w-14" />
+          <div className="min-w-0 flex-1">
+            <p className="text-sm font-semibold text-ivory">{t('XP Rewards Shop')}</p>
+            <p className="text-xs text-slate-400">{t('Earn XP to unlock themes, Saif outfits, titles and streak freezes.')}</p>
+          </div>
+          <Link to="/shop" className="inline-flex min-h-10 items-center rounded-xl border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent hover:bg-accent/20">
+            {t('Open shop')}
+          </Link>
         </div>
 
         <ProgressBar value={percent} label={t('Course progress')} />

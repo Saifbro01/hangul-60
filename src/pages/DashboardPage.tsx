@@ -21,6 +21,7 @@ import { DailyMissionCard } from '../components/DailyMissionCard';
 import { EasyStartCard } from '../components/FirstWeek';
 import { showEasyStart } from '../lib/firstWeek';
 import { ShareProgressCard } from '../components/ShareProgressCard';
+import { RewardShopCard } from '../components/RewardShopCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
@@ -132,6 +133,9 @@ export default function DashboardPage() {
         <Stat icon={Star} label={t('Total XP')} value={String(totalXp(state))} suffix="xp" />
         <Stat icon={Award} label={t('Badges')} value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
       </div>
+
+      {/* XP rewards teaser */}
+      <RewardShopCard />
 
       {/* Shareable progress card */}
       <ShareProgressCard />

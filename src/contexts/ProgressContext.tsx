@@ -5,7 +5,8 @@ import { useToast } from '../components/ui';
 import { supabase } from '../lib/supabase';
 import { currentStreak, localDateKey } from '../lib/localDate';
 import { pullRemote, pushChanges } from '../services/progressService';
-import { XP_VALUES, emptyState, lessonOf, mergeStates, reconcileXp, withCompletion } from '../utils/progressState';
+import { XP_VALUES, activeDaySet, emptyState, lessonOf, mergeStates, reconcileXp, totalXp, withCompletion } from '../utils/progressState';
+import { consumeStreakFreeze, equipReward } from '../lib/rewards';
 import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
 import { applyMissionActivity, applyMissionClaim } from '../lib/dailyMission';
@@ -34,6 +35,7 @@ interface ProgressValue {
   replaceState: (next: ProgressState) => void;
   resetState: () => void;
   recordLogin: () => void;
+  equipRewardItem: (itemId: string) => void;
 }
 
 const ProgressContext = createContext<ProgressValue | null>(null);
@@ -193,6 +195,17 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
+
+  // A streak freeze protects yesterday automatically when exactly one day
+  // was missed. consumeStreakFreeze is idempotent, so this settles at once.
+  useEffect(() => {
+    if (!progressReady) return;
+    setState((prev) => {
+      const next = consumeStreakFreeze(prev, activeDaySet(prev), totalXp(prev), localDateKey());
+      if (next !== prev) saveLocal(scopeRef.current, next);
+      return next;
+    });
+  }, [progressReady, state.daily, state.rewards]);
 
   const update = useCallback((fn: (s: ProgressState) => ProgressState) => {
     setState((prev) => {
@@ -387,6 +400,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
 
     replaceState(next) {
       update(() => reconcileXp(next));
+    },
+
+    equipRewardItem(itemId) {
+      update((s) => equipReward(s, itemId, totalXp(s)));
     },
 
     resetState() {

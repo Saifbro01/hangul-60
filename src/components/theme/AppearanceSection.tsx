@@ -3,6 +3,10 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { useSettings } from '../../contexts/SettingsContext';
 import { contrastRatio, isHexColor, normalizeHex, type CustomTheme, type ThemeId } from '../../lib/theme';
 import { Button, Card, Tag } from '../ui';
+import { Lock } from 'lucide-react';
+import { useProgress } from '../../contexts/ProgressContext';
+import { XP_THEME_LOCKS } from '../../lib/rewards';
+import { totalXp } from '../../utils/progressState';
 
 const CUSTOM_FIELDS: { key: keyof CustomTheme; label: string; hint: string }[] = [
   { key: 'accent', label: 'Primary accent', hint: 'Buttons, links, highlights' },
@@ -41,6 +45,8 @@ function LivePreview() {
 export function AppearanceSection() {
   const { t } = useSettings();
   const { preset, custom, presets, tokens, isDefault, setPreset, setCustom, clearCustom, resetToDefault, apply } = useTheme();
+  const { state } = useProgress();
+  const xp = totalXp(state);
   const [hexDraft, setHexDraft] = useState<Partial<Record<keyof CustomTheme, string>>>({});
   const [savedNote, setSavedNote] = useState<string | null>(null);
 
@@ -65,10 +71,13 @@ export function AppearanceSection() {
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {presets.map((p) => {
           const selected = preset === p.id;
+          const xpNeeded = XP_THEME_LOCKS[p.id];
+          const locked = xpNeeded !== undefined && xp < xpNeeded && !selected;
           return (
             <button
               key={p.id}
               type="button"
+              disabled={locked}
               onClick={() => { setPreset(p.id as ThemeId); setSavedNote(null); }}
               aria-pressed={selected}
               className={`group relative overflow-hidden rounded-2xl border p-4 text-left transition focus:outline-none focus-visible:ring-2 focus-visible:ring-accent ${
@@ -76,6 +85,7 @@ export function AppearanceSection() {
               }`}
             >
               {selected && <span className="absolute right-3 top-3 rounded-full border border-accent/40 bg-accent/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[.14em] text-accent">{t('Selected')}</span>}
+              {locked && <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/40 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[.14em] text-slate-300"><Lock size={10} /> {xpNeeded} XP</span>}
               <div className="flex items-center gap-1.5">
                 {p.swatches.map((c) => (
                   <span key={c} className="h-7 w-7 rounded-lg border border-white/10" style={{ background: c }} aria-hidden="true" />
@@ -83,6 +93,7 @@ export function AppearanceSection() {
               </div>
               <p className="mt-3 text-sm font-semibold text-ivory">{t(p.name)}</p>
               <p className="mt-0.5 text-xs text-slate-400">{t(p.description)}</p>
+              {locked && <p className="mt-1 text-[11px] font-semibold text-accent">{t('Unlock in the Rewards Shop at {n} XP', { n: xpNeeded })}</p>}
               <div className="mt-3 flex flex-wrap gap-1.5" aria-hidden="true">
                 {[p.background, p.surface, p.accent, p.accentSecondary, p.text, p.muted, p.success, p.warning, p.error].map((c, i) => (
                   <span key={i} className="h-3 w-3 rounded-full border border-white/10" style={{ background: c }} />
