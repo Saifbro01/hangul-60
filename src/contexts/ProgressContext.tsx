@@ -22,6 +22,7 @@ interface ProgressValue {
   recordSkills: (results: { type: string; correct: boolean }[]) => void;
   recordChallenge: (score: number, total: number) => void;
   recordDay61: (score: number, total: number) => void;
+  recordPracticeXp: (xp: number) => void;
   toggleBookmark: (vocab: Vocab) => void;
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
@@ -306,6 +307,14 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           { xp },
         );
       });
+    },
+
+    recordPracticeXp(xp) {
+      // XP from practice games (speed round, dictation). Capped per call and
+      // stored in the daily ledger, so it syncs like every other XP source.
+      const amount = Math.max(0, Math.min(50, Math.round(xp)));
+      if (!amount) return;
+      update((s) => bumpDaily(s, { xp: amount }));
     },
 
     recordFinal(score, total, wrong) {      // Final exam attempts use the id prefix "final-" and are stored against day 60.

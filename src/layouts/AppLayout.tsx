@@ -7,6 +7,7 @@ import {
   Bookmark,
   BookmarkCheck,
   Compass,
+  Ear,
   Flame,
   GraduationCap,
   Headphones,
@@ -24,6 +25,7 @@ import {
   User,
   Wifi,
   WifiOff,
+  Zap,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
@@ -62,6 +64,8 @@ const NAV_GROUPS = [
       { to: '/reading', label: 'Reading lab', icon: BookOpenCheck },
       { to: '/listening', label: 'Listening lab', icon: Headphones },
       { to: '/speaking', label: 'Speaking lab', icon: Mic },
+      { to: '/speed', label: 'Flashcard Speed Round', icon: Zap },
+      { to: '/dictation', label: 'Listening Dictation', icon: Ear },
       { to: '/grammar', label: 'Grammar reference', icon: ScrollText },
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
@@ -83,7 +87,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];

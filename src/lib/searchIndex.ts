@@ -37,6 +37,8 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-typing', title: 'Typing trainer', subtitle: '2-set keyboard drills', to: '/typing', keywords: 'keyboard wpm typing' },
   { id: 'page-listening', title: 'Listening lab', subtitle: 'Minimal-pair ear training', to: '/listening', keywords: 'audio ear sounds pronunciation' },
   { id: 'page-speaking', title: 'Speaking lab', subtitle: 'Shadow sentences and check yourself', to: '/speaking', keywords: 'speaking shadowing pronunciation microphone talk' },
+  { id: 'page-speed', title: 'Flashcard Speed Round', subtitle: 'Match words against the clock', to: '/speed', keywords: 'flashcard speed round game timed 60 seconds combo vocabulary' },
+  { id: 'page-dictation', title: 'Listening Dictation', subtitle: 'Hear it, then build or type it', to: '/dictation', keywords: 'dictation listening write type hear sentence game' },
   { id: 'page-day61', title: 'Day 61+', subtitle: 'Daily TOPIK I session after the course', to: '/day61', keywords: 'day 61 continue after graduation topik finisher advanced daily session' },
   { id: 'page-grammar', title: 'Grammar reference', subtitle: 'Search every pattern from the 60 lessons', to: '/grammar', keywords: 'grammar patterns particles reference lookup' },
   { id: 'page-survival', title: 'Survival Korean', subtitle: 'Real-life Seoul and Busan phrases', to: '/survival', keywords: 'travel phrases scenarios' },

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Flame, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -47,6 +47,22 @@ const REVIEW: PracticeItem[] = [
 ];
 
 const LABS: PracticeItem[] = [
+  {
+    to: '/speed',
+    title: 'Flashcard Speed Round',
+    desc: 'Match Korean words to their meanings against the clock.',
+    meta: '60 seconds · combos · best score',
+    icon: Zap,
+    tone: 'border-orange-300/20 bg-orange-400/[.04] hover:border-orange-300/40 hover:bg-orange-400/[.08] text-orange-200',
+  },
+  {
+    to: '/dictation',
+    title: 'Listening Dictation',
+    desc: 'Hear a Korean sentence, then build or type what you heard.',
+    meta: '10 sentences · tiles or typing',
+    icon: Ear,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
   {
     to: '/survival',
     title: 'Survival Korean',

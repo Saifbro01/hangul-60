@@ -30,6 +30,8 @@ const Day61Page = lazy(() => import('./pages/Day61Page'));
 const GrammarPage = lazy(() => import('./pages/GrammarPage'));
 const CertificateSharePage = lazy(() => import('./pages/CertificateSharePage'));
 const PracticePage = lazy(() => import('./pages/PracticePage'));
+const SpeedRoundPage = lazy(() => import('./pages/SpeedRoundPage'));
+const DictationPage = lazy(() => import('./pages/DictationPage'));
 const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
 const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -144,6 +146,8 @@ export default function App() {
           <Route path="/typing" element={<TypingPage />} />
           <Route path="/listening" element={<ListeningLabPage />} />
           <Route path="/speaking" element={<SpeakingLabPage />} />
+          <Route path="/speed" element={<SpeedRoundPage />} />
+          <Route path="/dictation" element={<DictationPage />} />
           <Route path="/day61" element={<Day61Page />} />
           <Route path="/grammar" element={<GrammarPage />} />
         </Route>
