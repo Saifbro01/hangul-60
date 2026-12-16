@@ -120,6 +120,14 @@ const LABS: PracticeItem[] = [
     tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
+    to: '/keyboard',
+    title: 'Korean keyboard practice',
+    desc: 'Type words and sentences on the on-screen 2-set keyboard.',
+    meta: '3 levels · timer · accuracy · XP',
+    icon: Keyboard,
+    tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
+  },
+  {
     to: '/listening',
     title: 'Listening lab',
     desc: 'Train your ear on sounds that are easy to mix up.',

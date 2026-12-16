@@ -100,7 +100,7 @@ export const SENTENCES: TypingSentence[] = [
   { korean: '안녕하세요.', bangla: 'নমস্কার।', keys: 'dkssudgktpdy.' },
   { korean: '감사합니다.', bangla: 'ধন্যবাদ।', keys: 'rkatkgkqslek.' },
   { korean: '저는 학생입니다.', bangla: 'আমি একজন শিক্ষার্থী।', keys: 'wjsms gkrtoddlqslek.' },
-  { korean: '저는 라힘입니다.', bangla: 'আমি রহিম।', keys: 'wjsms fkagladlqslek.' },
+  { korean: '저는 라힘입니다.', bangla: 'আমি রহিম।', keys: 'wjsms fkgladlqslek.' },
   { korean: '한국어를 공부해요.', bangla: 'আমি কোরিয়ান পড়াশোনা করি।', keys: 'gksrnrdjfmf rhdqngody.' },
   { korean: '물을 주세요.', bangla: 'পানি দিন, দয়া করে।', keys: 'anfdmf wntpdy.' },
   { korean: '학교에 가요.', bangla: 'স্কুলে যাই।', keys: 'gkrrydp rkdy.' },

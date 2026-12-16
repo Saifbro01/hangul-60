@@ -73,6 +73,7 @@ const NAV_GROUPS = [
       { to: '/topik', label: 'TOPIK Mock Timer', icon: GraduationCap },
       { to: '/grammar', label: 'Grammar reference', icon: ScrollText },
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
+      { to: '/keyboard', label: 'Korean keyboard practice', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
       { to: '/deck', label: 'Vocabulary deck', icon: Layers },
@@ -96,7 +97,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/deck', '/challenge', '/stories'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/keyboard', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/deck', '/challenge', '/stories'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/shop', '/achievements'] },
 ];

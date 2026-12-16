@@ -1769,6 +1769,39 @@ const BN: Record<string, string> = {
   'Wrong answers are fine: they show you exactly what to review.':
     'ভুল উত্তর ঠিক আছে: এগুলো দেখিয়ে দেয় ঠিক কী আবার দেখতে হবে।',
 
+  // Korean keyboard practice (/keyboard)
+  'Korean keyboard practice': 'কোরিয়ান কীবোর্ড অনুশীলন',
+  '두벌식 · 2-set keyboard game': '두벌식 · ২-সেট কীবোর্ড গেম',
+  'Tap the on-screen keys — or use your real keyboard — and watch jamo compose into syllables, just like a Korean keyboard.':
+    'স্ক্রিনের কীতে ট্যাপ করুন — বা আসল কীবোর্ড ব্যবহার করুন — আর দেখুন জ্যামো মিলে সিলেবল তৈরি হচ্ছে, ঠিক কোরিয়ান কীবোর্ডের মতো।',
+  'Level 1 · Short words': 'লেভেল ১ · ছোট শব্দ',
+  'Two-syllable words. Watch each syllable compose as you tap.':
+    'দুই সিলেবলের শব্দ। ট্যাপ করার সঙ্গে সঙ্গে প্রতিটি সিলেবল তৈরি হতে দেখুন।',
+  'Level 2 · Longer words': 'লেভেল ২ · বড় শব্দ',
+  'Three syllables and up, with batchim and tense consonants.':
+    'তিন বা তার বেশি সিলেবল, বাচিম ও টেন্স ব্যঞ্জনসহ।',
+  'Level 3 · Sentences': 'লেভেল ৩ · বাক্য',
+  'Full sentences with spaces and a full stop.': 'স্পেস ও দাঁড়িসহ পুরো বাক্য।',
+  'Finish as many as you can before the timer ends. Shift gives ㅃ ㅉ ㄸ ㄲ ㅆ and ㅒ ㅖ. Correct keystrokes build your accuracy — and your XP.':
+    'টাইমার শেষ হওয়ার আগে যতগুলো পারেন শেষ করুন। Shift দিলে ㅃ ㅉ ㄸ ㄲ ㅆ আর ㅒ ㅖ পাবেন। সঠিক কী চাপলেই বাড়বে আপনার নির্ভুলতা — আর XP।',
+  'Type this': 'এটি টাইপ করুন',
+  'Your typing': 'আপনার টাইপিং',
+  'Tap the keys below…': 'নিচের কীগুলোতে ট্যাপ করুন…',
+  'Next-key hint': 'পরের কী-র ইঙ্গিত',
+  'End round': 'রাউন্ড শেষ করুন',
+  Shift: 'Shift',
+  Space: 'স্পেস',
+  Backspace: 'ব্যাকস্পেস',
+  Keystrokes: 'কী চাপ',
+  'Play another round': 'আরেক রাউন্ড খেলুন',
+  'Change level': 'লেভেল বদলান',
+  'Real keyboard works too: q = ㅂ, k = ㅏ, Shift+q = ㅃ. Enter skips.':
+    'আসল কীবোর্ডও চলবে: q = ㅂ, k = ㅏ, Shift+q = ㅃ। Enter দিলে বাদ যাবে।',
+  'Type words and sentences on the on-screen 2-set keyboard.':
+    'স্ক্রিনের ২-সেট কীবোর্ডে শব্দ ও বাক্য টাইপ করুন।',
+  '3 levels · timer · accuracy · XP': '৩টি লেভেল · টাইমার · নির্ভুলতা · XP',
+  'Type words and sentences on the 2-set keyboard': '২-সেট কীবোর্ডে শব্দ ও বাক্য টাইপ করুন',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

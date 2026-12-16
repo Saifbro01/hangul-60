@@ -37,6 +37,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-stories', title: 'Story mode', subtitle: 'Short Korean stories with audio and questions', to: '/stories', keywords: 'story stories reading book tale momo busan kimchi graded reader comprehension' },
   { id: 'page-reading', title: 'Reading lab', subtitle: 'Sprints and short passages', to: '/reading', keywords: 'speed reading hangul' },
   { id: 'page-typing', title: 'Typing trainer', subtitle: '2-set keyboard drills', to: '/typing', keywords: 'keyboard wpm typing' },
+  { id: 'page-keyboard', title: 'Korean keyboard practice', subtitle: 'Type words and sentences on the 2-set keyboard', to: '/keyboard', keywords: 'keyboard korean typing game compose syllable jamo 두벌식 타자 키보드' },
   { id: 'page-listening', title: 'Listening lab', subtitle: 'Minimal-pair ear training', to: '/listening', keywords: 'audio ear sounds pronunciation' },
   { id: 'page-speaking', title: 'Speaking lab', subtitle: 'Shadow sentences and check yourself', to: '/speaking', keywords: 'speaking shadowing pronunciation microphone talk' },
   { id: 'page-speed', title: 'Flashcard Speed Round', subtitle: 'Match words against the clock', to: '/speed', keywords: 'flashcard speed round game timed 60 seconds combo vocabulary' },

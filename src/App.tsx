@@ -26,6 +26,7 @@ const MistakesPage = lazy(() => import('./pages/MistakesPage'));
 const ChallengePage = lazy(() => import('./pages/ChallengePage'));
 const ReadingLabPage = lazy(() => import('./pages/ReadingLabPage'));
 const TypingPage = lazy(() => import('./pages/TypingPage'));
+const KeyboardPage = lazy(() => import('./pages/KeyboardPage'));
 const ListeningLabPage = lazy(() => import('./pages/ListeningLabPage'));
 const SpeakingLabPage = lazy(() => import('./pages/SpeakingLabPage'));
 const Day61Page = lazy(() => import('./pages/Day61Page'));
@@ -186,6 +187,7 @@ export default function App() {
           <Route path="/survival" element={<SurvivalPage />} />
           <Route path="/reading" element={<ReadingLabPage />} />
           <Route path="/typing" element={<TypingPage />} />
+          <Route path="/keyboard" element={<KeyboardPage />} />
           <Route path="/listening" element={<ListeningLabPage />} />
           <Route path="/speaking" element={<SpeakingLabPage />} />
           <Route path="/speed" element={<SpeedRoundPage />} />
