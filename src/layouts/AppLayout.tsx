@@ -14,6 +14,7 @@ import {
   Headphones,
   Home,
   Keyboard,
+  Layers,
   LogOut,
   Mic,
   RefreshCw,
@@ -73,6 +74,8 @@ const NAV_GROUPS = [
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
+      { to: '/deck', label: 'Vocabulary deck', icon: Layers },
+      { to: '/challenge', label: 'Daily challenge', icon: Flame },
       { to: '/saved', label: 'Saved words', icon: BookmarkCheck },
     ],
   },
@@ -90,7 +93,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/deck', '/challenge'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];

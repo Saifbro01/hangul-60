@@ -17,6 +17,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { AdSlot } from '../components/AdSlot';
 import { RecommendedNext } from '../components/RecommendedNext';
 import { WordOfDayCard } from '../components/WordOfDayCard';
+import { DailyMissionCard } from '../components/DailyMissionCard';
 import { ShareProgressCard } from '../components/ShareProgressCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
@@ -111,6 +112,9 @@ export default function DashboardPage() {
 
       {/* Today: next lesson, short actions, progress and time */}
       <RecommendedNext />
+
+      {/* Daily mission */}
+      <DailyMissionCard />
 
       {/* Word of the day */}
       <WordOfDayCard />

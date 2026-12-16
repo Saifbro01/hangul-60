@@ -8,6 +8,7 @@ import { pullRemote, pushChanges } from '../services/progressService';
 import { XP_VALUES, emptyState, lessonOf, mergeStates, reconcileXp, withCompletion } from '../utils/progressState';
 import { emptyReviewCard, scheduleReview } from '../engine/reviewSchedule';
 import { translate } from '../lib/i18n';
+import { applyMissionActivity, applyMissionClaim } from '../lib/dailyMission';
 
 export type SyncStatus = 'local' | 'syncing' | 'synced' | 'offline' | 'error';
 
@@ -24,7 +25,9 @@ interface ProgressValue {
   recordSkills: (results: { type: string; correct: boolean }[]) => void;
   recordChallenge: (score: number, total: number) => void;
   recordDay61: (score: number, total: number) => void;
-  recordPracticeXp: (xp: number) => void;
+  recordPracticeXp: (xp: number, source?: 'game' | 'dictation') => void;
+  claimDailyMission: () => void;
+  recordMissionActivity: (kind: string) => void;
   toggleBookmark: (vocab: Vocab) => void;
   addStudyMinute: () => void;
   setLastLesson: (day: number) => void;
@@ -218,7 +221,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const wasCompleted = cur.completed;
         const nowCompleted = lessons[String(day)].completed;
         const xp = XP[flag] + (nowCompleted && !wasCompleted ? XP.lesson : 0);
-        return bumpDaily({ ...s, lessons, lastLessonDay: day }, { xp });
+        const next = bumpDaily({ ...s, lessons, lastLessonDay: day }, { xp });
+        return flag === 'speaking' ? applyMissionActivity(next, 'speaking') : next;
       });
     },
 
@@ -244,9 +248,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const wasCompleted = cur.completed;
         const nowCompleted = lessons[String(day)].completed;
         const xp = score * XP.quizPerCorrect + (nowCompleted && !wasCompleted ? XP.lesson : 0);
-        return bumpDaily(
-          { ...s, lessons, attempts: [attempt, ...s.attempts].slice(0, 200), lastLessonDay: day },
-          { xp },
+        return applyMissionActivity(
+          bumpDaily(
+            { ...s, lessons, attempts: [attempt, ...s.attempts].slice(0, 200), lastLessonDay: day },
+            { xp },
+          ),
+          'lesson',
         );
       });
     },
@@ -255,9 +262,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       update((s) => {
         const card = s.reviews?.[korean] ?? emptyReviewCard(korean);
         const next = scheduleReview(card, rating);
-        return bumpDaily(
-          { ...s, reviews: { ...(s.reviews ?? {}), [korean]: next } },
-          { xp: rating === 'again' ? 1 : 2 },
+        return applyMissionActivity(
+          bumpDaily(
+            { ...s, reviews: { ...(s.reviews ?? {}), [korean]: next } },
+            { xp: rating === 'again' ? 1 : 2 },
+          ),
+          'words',
         );
       });
     },
@@ -283,15 +293,18 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         const previous = s.challenges?.[date];
         if (previous && previous.score >= score) return s;
         const xp = previous ? Math.max(0, score - previous.score) * 2 : score * 2 + 10;
-        return bumpDaily(
-          {
-            ...s,
-            challenges: {
+        return applyMissionActivity(
+          bumpDaily(
+            {
+              ...s,
+              challenges: {
               ...(s.challenges ?? {}),
-              [date]: { date, score, total, completedAt: new Date().toISOString() },
+                [date]: { date, score, total, completedAt: new Date().toISOString() },
+              },
             },
-          },
-          { xp },
+            { xp },
+          ),
+          'challenge',
         );
       });
     },
@@ -317,12 +330,23 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       });
     },
 
-    recordPracticeXp(xp) {
+    recordPracticeXp(xp, source = 'game') {
       // XP from practice games (speed round, dictation). Capped per call and
       // stored in the daily ledger, so it syncs like every other XP source.
+      // Also stamps daily-mission activity (game vs dictation).
       const amount = Math.max(0, Math.min(50, Math.round(xp)));
       if (!amount) return;
-      update((s) => bumpDaily(s, { xp: amount }));
+      update((s) => applyMissionActivity(bumpDaily(s, { xp: amount }), source));
+    },
+
+    claimDailyMission() {
+      // Bonus XP once per day; applyMissionClaim no-ops when unfinished or
+      // already claimed, and writes the bonus into the synced daily ledger.
+      update((s) => applyMissionClaim(s));
+    },
+
+    recordMissionActivity(kind) {
+      update((s) => applyMissionActivity(s, kind));
     },
 
     recordFinal(score, total, wrong) {      // Final exam attempts use the id prefix "final-" and are stored against day 60.

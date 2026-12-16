@@ -21,6 +21,8 @@ export function emptyState(): ProgressState {
     skills: {},
     challenges: {},
     day61: {},
+    missions: {},
+    missionActivity: {},
   };
 }
 
@@ -235,7 +237,36 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     // Day 61+ records sync via day61_sessions (migration 0012); merging keeps
     // the best score per date so neither side can erase the other.
     day61: mergeChallenges(a.day61, b.day61),
+    missions: mergeMissions(a.missions, b.missions),
+    missionActivity: mergeMissionActivity(a.missionActivity, b.missionActivity),
   };
+}
+
+function mergeMissions(
+  a: ProgressState['missions'],
+  b: ProgressState['missions'],
+): NonNullable<ProgressState['missions']> {
+  const out: NonNullable<ProgressState['missions']> = { ...(a ?? {}) };
+  for (const [date, record] of Object.entries(b ?? {})) {
+    // A claim is a claim: keep the earlier one so XP is never double-counted.
+    if (!out[date] || record.claimedAt < out[date].claimedAt) out[date] = record;
+  }
+  return out;
+}
+
+function mergeMissionActivity(
+  a: ProgressState['missionActivity'],
+  b: ProgressState['missionActivity'],
+): NonNullable<ProgressState['missionActivity']> {
+  const out: NonNullable<ProgressState['missionActivity']> = {};
+  for (const source of [a ?? {}, b ?? {}]) {
+    for (const [date, kinds] of Object.entries(source)) {
+      const day = { ...(out[date] ?? {}) };
+      for (const [kind, count] of Object.entries(kinds)) day[kind] = Math.max(day[kind] ?? 0, count);
+      out[date] = day;
+    }
+  }
+  return out;
 }
 
 function mergeReviews(a: ProgressState['reviews'], b: ProgressState['reviews']): NonNullable<ProgressState['reviews']> {
@@ -403,5 +434,32 @@ export function validateImport(raw: unknown): ProgressState | string {
   const challenges = parseRecords(r.challenges);
   const day61 = parseRecords(r.day61);
 
-  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61 };
+  const missions: NonNullable<ProgressState['missions']> = {};
+  if (r.missions && typeof r.missions === 'object') {
+    const types = ['words', 'lesson', 'game', 'speaking', 'dictation', 'xp', 'challenge'];
+    for (const [date, value] of Object.entries(r.missions as Record<string, unknown>)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const v = value as { type?: unknown; xp?: unknown; claimedAt?: unknown };
+      if (typeof v.type !== 'string' || !types.includes(v.type)) continue;
+      missions[date] = {
+        date,
+        type: v.type as NonNullable<ProgressState['missions']>[string]['type'],
+        xp: Math.max(0, Math.min(1000, Number(v.xp) || 0)),
+        claimedAt: typeof v.claimedAt === 'string' ? v.claimedAt : new Date().toISOString(),
+      };
+    }
+  }
+  const missionActivity: NonNullable<ProgressState['missionActivity']> = {};
+  if (r.missionActivity && typeof r.missionActivity === 'object') {
+    for (const [date, value] of Object.entries(r.missionActivity as Record<string, unknown>)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !value || typeof value !== 'object') continue;
+      const day: Record<string, number> = {};
+      for (const [kind, count] of Object.entries(value as Record<string, unknown>)) {
+        if (kind.length <= 40) day[kind] = Math.max(0, Math.min(10000, Number(count) || 0));
+      }
+      missionActivity[date] = day;
+    }
+  }
+
+  return { version: 1, lessons, attempts, bookmarks, daily, loginDays, lastLessonDay, reviews, skills, challenges, day61, missions, missionActivity };
 }

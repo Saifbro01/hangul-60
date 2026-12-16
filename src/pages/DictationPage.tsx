@@ -89,7 +89,7 @@ export default function DictationPage() {
       setPhase('done');
       if (!awarded.current) {
         awarded.current = true;
-        recordPracticeXp(dictationXp(score));
+        recordPracticeXp(dictationXp(score), 'dictation');
         recordSkills(
           Array.from({ length: questions.length }, (_, i) => ({
             type: 'listening',

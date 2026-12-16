@@ -127,6 +127,17 @@ export interface ChallengeRecord {
   completedAt: string;
 }
 
+export type MissionType = 'words' | 'lesson' | 'game' | 'speaking' | 'dictation' | 'xp' | 'challenge';
+
+/** One claimed daily mission (feature 5). Stored in progress state; the
+ *  daily_challenges table only holds quiz score/total, so no migration. */
+export interface MissionRecord {
+  date: string;
+  type: MissionType;
+  xp: number;
+  claimedAt: string;
+}
+
 export interface ProgressState {
   version: 1;
   lessons: Record<string, LessonProgress>;
@@ -145,4 +156,8 @@ export interface ProgressState {
    * (export/import carries it either way).
    */
   day61?: Record<string, ChallengeRecord>;
+  /** Claimed daily missions by local date. Older states omit this. */
+  missions?: Record<string, MissionRecord>;
+  /** Per-day mission activity counters, e.g. { '2026-12-16': { game: 1 } }. */
+  missionActivity?: Record<string, Record<string, number>>;
 }

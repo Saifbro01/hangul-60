@@ -9,6 +9,7 @@ import { buildWordSession } from '../engine/curriculum';
 import { challengeRecord, challengeSeed, challengeWords } from '../engine/revision';
 import { localDateKey } from '../lib/localDate';
 import type { SessionResult } from '../engine/types';
+import { DailyMissionCard } from '../components/DailyMissionCard';
 
 export default function ChallengePage() {
   const { state, recordChallenge, recordSkills } = useProgress();
@@ -55,6 +56,8 @@ export default function ChallengePage() {
           </div>
         </div>
       </header>
+
+      <DailyMissionCard />
 
       {started ? (
         result ? (

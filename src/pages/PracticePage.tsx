@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Layers, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -29,6 +29,14 @@ const REVIEW: PracticeItem[] = [
     tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
   },
   {
+    to: '/deck',
+    title: 'Vocabulary deck',
+    desc: 'Anki-style flip cards from saved and course words.',
+    meta: 'Due cards · Again/Hard/Good/Easy',
+    icon: Layers,
+    tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
+  },
+  {
     to: '/mistakes',
     title: 'Mistake Notebook',
     desc: 'Wrong answers and weak skills collected in one place.',
@@ -39,8 +47,8 @@ const REVIEW: PracticeItem[] = [
   {
     to: '/challenge',
     title: 'Daily challenge',
-    desc: "Eight mixed questions from today's date.",
-    meta: '8 questions · daily',
+    desc: "Today's rotating mission plus eight mixed questions.",
+    meta: 'Mission · 8 questions · bonus XP',
     icon: Flame,
     tone: 'border-orange-300/20 bg-orange-400/[.04] hover:border-orange-300/40 hover:bg-orange-400/[.08] text-orange-200',
   },
