@@ -11,6 +11,7 @@ const PRIVACY: Section[] = [
       'If you create an account: your email address, display name, optional avatar choice, and language preference.',
       'Learning data: lesson progress, quiz scores, XP, streaks, bookmarks, revision cards and study minutes. This is what makes the dashboard, revision and certificates work.',
       'Device settings: theme, audio voice and speed, reminder time, and advertising consent are stored in your browser (localStorage).',
+      'Anonymous visit statistics: which page was viewed (path only, never the full link), the hostname you arrived from, interface language, coarse device type (phone, tablet or desktop), country code, whether you were signed in, and a random session id that disappears when the tab closes. No IP address, no cookies, no user id and no third-party analytics tracker are involved, and browsers sending Do Not Track are not counted.',
     ],
   },
   {
@@ -18,7 +19,7 @@ const PRIVACY: Section[] = [
     body: [
       'Signed-in accounts are stored in Supabase (authentication and database). Row-level security limits every row to its owner.',
       'If you use the app without signing in, progress stays in your browser only.',
-      'We do not run a separate analytics tracker and we do not sell personal data.',
+      'Anonymous visit statistics are stored in our own Supabase database so we can see how many people use the site and where they come from. They cannot be read through the public app, and we do not sell personal data.',
     ],
   },
   {
@@ -107,7 +108,7 @@ const TERMS: Section[] = [
 
 const BN_SUMMARY: Record<'privacy' | 'terms', string> = {
   privacy:
-    'সারসংক্ষেপ: অ্যাকাউন্ট থাকলে ইমেইল, নাম, অ্যাভাটার ও শেখার অগ্রগতি Supabase-এ সংরক্ষিত হয়। অ্যাকাউন্ট না থাকলে সব শুধু আপনার ব্রাউজারে থাকে। কোনো ডেটা বিক্রি করা হয় না। বিজ্ঞাপন ঐচ্ছিক এবং সম্মতি ছাড়া চালু হয় না। Profile থেকে যেকোনো সময় শেখার ডেটা মুছে ফেলা যায়।',
+    'সারসংক্ষেপ: অ্যাকাউন্ট থাকলে ইমেইল, নাম, অ্যাভাটার ও শেখার অগ্রগতি Supabase-এ সংরক্ষিত হয়। অ্যাকাউন্ট না থাকলে সব শুধু আপনার ব্রাউজারে থাকে। সাইটে কতজন আসছেন ও কোথা থেকে আসছেন বোঝার জন্য নাম-পরিচয় ছাড়া বেনামি ভিজিট পরিসংখ্যান (পেজ, দেশ, ডিভাইসের ধরন) রাখা হয় — কোনো IP ঠিকানা বা কুকি রাখা হয় না। কোনো ডেটা বিক্রি করা হয় না। বিজ্ঞাপন ঐচ্ছিক এবং সম্মতি ছাড়া চালু হয় না। Profile থেকে যেকোনো সময় শেখার ডেটা মুছে ফেলা যায়।',
   terms:
     'সারসংক্ষেপ: HANGUL 60 একটি স্ব-শিক্ষার কোর্স; ফ্লুয়েন্সি বা পরীক্ষার ফলাফলের নিশ্চয়তা নেই। পাসওয়ার্ড গোপন রাখুন, কোর্সের কনটেন্ট নিজের নামে প্রকাশ করবেন না, এবং সেবার ক্ষতি করার চেষ্টা করবেন না। সেবা "যেমন আছে" তেমনই দেওয়া হয়।',
 };
@@ -134,7 +135,7 @@ export default function LegalPage({ kind }: { kind: 'privacy' | 'terms' }) {
             <h1 className="mt-1 text-[2rem] font-semibold leading-tight text-ivory md:text-[2.4rem]">
               {isPrivacy ? 'Privacy Policy' : 'Terms of Use'}
             </h1>
-            <p className="mt-2 text-sm text-slate-400">Effective 9 December 2026 · HANGUL 60</p>
+            <p className="mt-2 text-sm text-slate-400">Effective 16 December 2026 · HANGUL 60</p>
           </div>
         </div>
 

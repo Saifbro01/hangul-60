@@ -1,6 +1,8 @@
-import { Suspense, lazy, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useRef } from 'react';
 import { HashRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './contexts/AuthContext';
+import { useSettings } from './contexts/SettingsContext';
+import { trackPageView } from './lib/analytics';
 import AppLayout from './layouts/AppLayout';
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
@@ -88,11 +90,38 @@ function RecoveryRedirect() {
   return null;
 }
 
+/**
+ * Anonymous first-party visit stats (src/lib/analytics.ts): one row per
+ * route change, path only. Waits for auth to settle so signed-in visits are
+ * labelled correctly; language/sign-in changes alone never log a view.
+ */
+function AnalyticsTracker() {
+  const location = useLocation();
+  const { user, loading } = useAuth();
+  const { settings } = useSettings();
+  const languageRef = useRef(settings.language);
+  languageRef.current = settings.language;
+  const signedInRef = useRef(Boolean(user));
+  signedInRef.current = Boolean(user);
+
+  useEffect(() => {
+    if (loading) return;
+    trackPageView({
+      pathname: location.pathname,
+      language: languageRef.current,
+      isSignedIn: signedInRef.current,
+    });
+  }, [location.pathname, loading]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <HashRouter>
       <SkipLink />
       <RouteAnnouncer />
+      <AnalyticsTracker />
       <ReminderWatcher />
       <RecoveryRedirect />
       <NewUserRedirect />
