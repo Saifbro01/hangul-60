@@ -22,7 +22,6 @@ import { EasyStartCard } from '../components/FirstWeek';
 import { showEasyStart } from '../lib/firstWeek';
 import { RewardShopCard } from '../components/RewardShopCard';
 import { InviteFriendsCard } from '../components/InviteFriendsCard';
-import { PetCard } from '../components/PetCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
@@ -115,13 +114,11 @@ export default function DashboardPage() {
       </header>
 
       {/*
-        Home hierarchy, top to bottom: pet, today's lesson, daily
-        mission/challenge, word of the day. Everything below is
-        secondary. The share-progress card lives only in Profile
-        (compact), not here.
+        Home hierarchy, top to bottom: today's lesson first, then daily
+        mission/challenge and word of the day. Everything below is
+        secondary. The pet card lives in Profile (and Settings/Shop),
+        not here; the share-progress card is Profile-only too.
       */}
-      <PetCard />
-
       {/* Today: next lesson CTA, short actions, progress and time */}
       <RecommendedNext />
 

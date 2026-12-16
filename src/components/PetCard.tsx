@@ -36,11 +36,13 @@ const STAGE_LABEL: Record<PetStage, string> = {
   royal: 'Royal',
 };
 
+// Mobile avatar stays ~64-80px so the identity text beside it always has
+// room; growth sizes only open up on sm+ screens.
 const STAGE_SIZE: Record<PetStage, string> = {
   baby: 'h-16 w-16',
   young: 'h-20 w-20',
-  strong: 'h-24 w-24',
-  royal: 'h-28 w-28',
+  strong: 'h-20 w-20 sm:h-24 sm:w-24',
+  royal: 'h-20 w-20 sm:h-28 sm:w-28',
 };
 
 /**
@@ -123,7 +125,10 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
 
   return (
     <Card className="relative overflow-hidden">
-      <div className="flex flex-wrap items-center gap-4">
+      {/* Header row: fixed-size avatar + identity. An explicit grid (not
+          flex-wrap) so the text column can never collapse into a narrow
+          strip beside the avatar and the outfits link on mobile. */}
+      <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
         <div className="relative shrink-0">
           <button
             type="button"
@@ -150,88 +155,94 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
           )}
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0">
           <p className="eyebrow">{t('Your pet')}</p>
-          {editing ? (
-            <div className="mt-1.5 flex flex-wrap items-center gap-2">
-              <input
-                value={draft}
-                onChange={(e) => setDraft(e.target.value.slice(0, PET_NAME_MAX))}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') saveName();
-                  if (e.key === 'Escape') setEditing(false);
-                }}
-                placeholder={t('Pet name')}
-                aria-label={t('Pet name')}
-                autoFocus
-                className="min-h-10 w-40 rounded-xl border border-white/15 bg-white/[.05] px-3 text-sm font-semibold text-ivory outline-none focus:border-accent/60"
-              />
-              <button type="button" onClick={saveName} className="min-h-10 rounded-xl border border-accent/40 bg-accent/10 px-3 text-sm font-semibold text-accent hover:bg-accent/20">
-                {t('Save')}
-              </button>
-              <button type="button" onClick={() => setEditing(false)} className="min-h-10 rounded-xl border border-white/10 px-3 text-sm font-semibold text-slate-300 hover:bg-white/5">
-                {t('Cancel')}
-              </button>
-            </div>
-          ) : (
-            <h2 className="mt-1 flex flex-wrap items-center gap-2 text-xl font-semibold text-ivory">
-              {name}
-              <span className="korean-display text-base text-accent">{speciesInfo.korean}</span>
-              <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                {t(STAGE_LABEL[stage])}
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  setDraft(name);
-                  setEditing(true);
-                }}
-                aria-label={t('Rename your pet')}
-                className="inline-flex min-h-8 items-center gap-1 rounded-full border border-white/10 px-2.5 text-xs font-semibold text-slate-300 hover:bg-white/5"
-              >
-                <Pencil size={12} /> {t('Rename')}
-              </button>
-            </h2>
-          )}
-
-          {phrase ? (
-            <div className="mt-2 inline-flex flex-wrap items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-slate-900">
-              <span className="korean-display text-base font-bold">{phrase.korean}</span>
-              <span className="text-xs text-slate-600">{t(phrase.meaning)}</span>
-              <button
-                type="button"
-                onClick={() => speakKorean(phrase.korean, { rate: 0.9 })}
-                aria-label={t('Listen')}
-                className="rounded-full p-1 text-violet-700 hover:bg-violet-100"
-              >
-                <Volume2 size={15} />
-              </button>
-            </div>
-          ) : (
-            <p className="mt-1.5 text-sm leading-relaxed text-[#a9a295]">{moodMessage}</p>
-          )}
-
-          <div className="mt-3 max-w-sm">
-            <ProgressBar value={happiness} label={t('Happiness')} />
-          </div>
-          <p className="mt-1.5 text-xs text-slate-400">
-            {next
-              ? t('Grows to {stage} at {n} lessons ({done} done).', {
-                  stage: t(STAGE_LABEL[next.stage]),
-                  n: next.lessons,
-                  done: lessons,
-                })
-              : t('Fully grown — royal pet!')}
-            {' · '}
-            {t('Tap {name} to say hello.', { name })}
-          </p>
+          <h2 className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xl font-semibold text-ivory">
+            <span className="min-w-0 break-words">{name}</span>
+            <span className="korean-display text-base text-accent">{speciesInfo.korean}</span>
+            <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
+              {t(STAGE_LABEL[stage])}
+            </span>
+          </h2>
         </div>
+      </div>
 
+      {editing && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <input
+            value={draft}
+            onChange={(e) => setDraft(e.target.value.slice(0, PET_NAME_MAX))}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') saveName();
+              if (e.key === 'Escape') setEditing(false);
+            }}
+            placeholder={t('Pet name')}
+            aria-label={t('Pet name')}
+            autoFocus
+            className="min-h-10 min-w-0 flex-1 basis-40 rounded-xl border border-white/15 bg-white/[.05] px-3 text-sm font-semibold text-ivory outline-none focus:border-accent/60"
+          />
+          <button type="button" onClick={saveName} className="min-h-10 rounded-xl border border-accent/40 bg-accent/10 px-3 text-sm font-semibold text-accent hover:bg-accent/20">
+            {t('Save')}
+          </button>
+          <button type="button" onClick={() => setEditing(false)} className="min-h-10 rounded-xl border border-white/10 px-3 text-sm font-semibold text-slate-300 hover:bg-white/5">
+            {t('Cancel')}
+          </button>
+        </div>
+      )}
+
+      {/* Mood, happiness and growth span the full card width below the
+          header, so they read in normal lines on a phone. */}
+      {phrase ? (
+        <div className="mt-3 inline-flex max-w-full flex-wrap items-center gap-2 rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-slate-900">
+          <span className="korean-display text-base font-bold">{phrase.korean}</span>
+          <span className="text-xs text-slate-600">{t(phrase.meaning)}</span>
+          <button
+            type="button"
+            onClick={() => speakKorean(phrase.korean, { rate: 0.9 })}
+            aria-label={t('Listen')}
+            className="rounded-full p-1 text-violet-700 hover:bg-violet-100"
+          >
+            <Volume2 size={15} />
+          </button>
+        </div>
+      ) : (
+        <p className="mt-3 text-sm leading-relaxed text-[#a9a295]">{moodMessage}</p>
+      )}
+
+      <div className="mt-3 w-full">
+        <ProgressBar value={happiness} label={t('Happiness')} />
+      </div>
+      <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+        {next
+          ? t('Grows to {stage} at {n} lessons ({done} done).', {
+              stage: t(STAGE_LABEL[next.stage]),
+              n: next.lessons,
+              done: lessons,
+            })
+          : t('Fully grown — royal pet!')}
+        {' · '}
+        {t('Tap {name} to say hello.', { name })}
+      </p>
+
+      <div className="mt-3 flex flex-wrap gap-2">
+        {!editing && (
+          <button
+            type="button"
+            onClick={() => {
+              setDraft(name);
+              setEditing(true);
+            }}
+            aria-label={t('Rename your pet')}
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-white/10 px-3 text-xs font-semibold text-slate-300 hover:bg-white/5"
+          >
+            <Pencil size={12} /> {t('Rename')}
+          </button>
+        )}
         <Link
           to="/shop"
-          className="inline-flex min-h-10 items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/20"
+          className="inline-flex min-h-9 items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-3 text-xs font-semibold text-accent transition hover:bg-accent/20"
         >
-          <ShoppingBag size={14} /> {t('Pet outfits')}
+          <ShoppingBag size={13} /> {t('Pet outfits')}
         </Link>
       </div>
 
@@ -286,7 +297,7 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
           <div
             role="alertdialog"
             aria-label={t('Choose {animal} as your pet?', { animal: t(pendingInfo.animal) })}
-            className="mt-3 flex flex-wrap items-center gap-3 rounded-2xl border border-accent/40 bg-accent/[.07] px-4 py-3"
+            className="mt-3 flex flex-col gap-3 rounded-2xl border border-accent/40 bg-accent/[.07] px-4 py-3 sm:flex-row sm:items-center"
           >
             <HorangiAvatar species={pendingInfo.id} name={pendingInfo.defaultName} className="h-12 w-12 shrink-0" />
             <div className="min-w-0 flex-1">
@@ -307,19 +318,19 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
                 )}
               </p>
             </div>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex w-full shrink-0 gap-2 sm:w-auto">
               <button
                 type="button"
                 onClick={confirmChoice}
                 disabled={!prompt.affordable}
-                className="min-h-10 rounded-xl border border-accent/50 bg-accent/20 px-4 text-sm font-bold text-accent transition enabled:hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-45"
+                className="min-h-10 flex-1 rounded-xl border border-accent/50 bg-accent/20 px-4 text-sm font-bold text-accent transition enabled:hover:bg-accent/30 disabled:cursor-not-allowed disabled:opacity-45 sm:flex-none"
               >
                 {t('Confirm')}
               </button>
               <button
                 type="button"
                 onClick={() => setPending(null)}
-                className="min-h-10 rounded-xl border border-white/10 px-4 text-sm font-semibold text-slate-300 hover:bg-white/5"
+                className="min-h-10 flex-1 rounded-xl border border-white/10 px-4 text-sm font-semibold text-slate-300 hover:bg-white/5 sm:flex-none"
               >
                 {t('Cancel')}
               </button>
