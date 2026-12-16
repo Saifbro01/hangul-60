@@ -160,6 +160,12 @@ export interface PetState {
   species?: PetSpecies;
   /** True once the learner has made their free first pet choice. */
   chosen?: boolean;
+  /** Purchased pet outfit/room item ids (spendable XP). */
+  ownedItems?: string[];
+  /** Equipped purchased outfit id. */
+  outfitId?: string | null;
+  /** Equipped room background id. */
+  roomId?: string | null;
   updatedAt: string | null;
 }
 

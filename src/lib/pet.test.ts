@@ -219,3 +219,24 @@ describe('pet choice and spendable XP', () => {
     expect(spendXp(spent, 1, 400)).toBeNull();
   });
 });
+
+import { buyOrEquipPetItem, PET_SHOP_ITEMS } from './pet';
+describe('pet shop', () => {
+  it('buys outfit with spendable XP and equips, re-equip free', () => {
+    const s0 = { ...emptyState(), pet: { name:'Horangi', species:'tiger' as const, chosen:true, updatedAt:null } };
+    const s1 = buyOrEquipPetItem(s0 as never, 'pet-sunglasses', 1000);
+    expect(s1.pet?.outfitId).toBe('pet-sunglasses');
+    expect(s1.rewards?.spentXp).toBe(150);
+    const s2 = buyOrEquipPetItem(s1, 'room-cozy', 1000);
+    expect(s2.pet?.roomId).toBe('room-cozy');
+    expect(s2.rewards?.spentXp).toBe(350);
+    const s3 = buyOrEquipPetItem(s2, 'pet-sunglasses', 1000);
+    expect(s3.rewards?.spentXp).toBe(350);
+  });
+  it('refuses when insufficient and has rooms+outfits, no food', () => {
+    const s0 = { ...emptyState() } as never;
+    expect(buyOrEquipPetItem(s0,'room-galaxy',100)).toBe(s0);
+    expect(PET_SHOP_ITEMS.some(i=>i.kind==='room')).toBe(true);
+    expect(PET_SHOP_ITEMS.some(i=>/food|feed/i.test(i.nameEn))).toBe(false);
+  });
+});

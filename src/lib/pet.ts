@@ -62,6 +62,9 @@ export function petOf(state: ProgressState): PetState {
     name: cleanPetName(pet.name),
     species: isSpecies(pet.species) ? pet.species : 'tiger',
     chosen: pet.chosen === true,
+    ownedItems: pet.ownedItems?.filter((id) => typeof id === 'string'),
+    outfitId: pet.outfitId ?? null,
+    roomId: pet.roomId ?? null,
     updatedAt: pet.updatedAt ?? null,
   };
 }
@@ -111,6 +114,7 @@ export function choosePetSpecies(
   return {
     ...next,
     pet: {
+      ...pet,
       species,
       chosen: true,
       name: isDefaultName ? petSpeciesInfo(species).defaultName : pet.name,
@@ -168,12 +172,16 @@ export function mergePet(a?: PetState, b?: PetState): PetState {
           name: cleanPetName(x.name),
           species: isSpecies(x.species) ? x.species : 'tiger',
           chosen: x.chosen === true,
+          ownedItems: x.ownedItems?.filter((id) => typeof id === 'string'),
+          outfitId: x.outfitId ?? null,
+          roomId: x.roomId ?? null,
           updatedAt: x.updatedAt ?? null,
         }
       : emptyPet();
   const pa = norm(a);
   const pb = norm(b);
-  return (pb.updatedAt ?? '') > (pa.updatedAt ?? '') ? pb : pa;
+  const winner=(pb.updatedAt ?? '') > (pa.updatedAt ?? '') ? pb : pa;
+  return { ...winner, ownedItems: [...new Set([...(pa.ownedItems??[]),...(pb.ownedItems??[])])] };
 }
 
 /** Validate an imported pet blob. */
@@ -184,6 +192,9 @@ export function parsePet(raw: unknown): PetState {
     name: typeof r.name === 'string' ? cleanPetName(r.name) : DEFAULT_PET_NAME,
     species: isSpecies(r.species) ? r.species : 'tiger',
     chosen: r.chosen === true,
+    ownedItems: Array.isArray(r.ownedItems) ? r.ownedItems.filter((id): id is string => typeof id === 'string') : undefined,
+    outfitId: typeof r.outfitId === 'string' ? r.outfitId : null,
+    roomId: typeof r.roomId === 'string' ? r.roomId : null,
     updatedAt: typeof r.updatedAt === 'string' ? r.updatedAt : null,
   };
 }
@@ -245,3 +256,29 @@ export const PET_PHRASES: { korean: string; meaning: string }[] = [
   { korean: '천천히 해요.', meaning: "Take it slowly." },
   { korean: '오늘도 최고예요!', meaning: "You're the best today too!" },
 ];
+
+/** Purchasable pet outfits + room decor (spendable XP, no feeding). */
+export interface PetShopItem { id:string; kind:'outfit'|'room'; nameEn:string; nameBn:string; cost:number; icon:string; bg?:string }
+export const PET_SHOP_ITEMS: PetShopItem[] = [
+  { id:'pet-sunglasses', kind:'outfit', nameEn:'Sunglasses', nameBn:'সানগ্লাস', cost:150, icon:'🕶️' },
+  { id:'pet-scarf', kind:'outfit', nameEn:'Winter scarf', nameBn:'শীতের স্কার্ফ', cost:200, icon:'🧣' },
+  { id:'pet-party-hat', kind:'outfit', nameEn:'Party hat', nameBn:'পার্টি টুপি', cost:250, icon:'🥳' },
+  { id:'pet-bowtie', kind:'outfit', nameEn:'Bow tie', nameBn:'বো টাই', cost:300, icon:'🎀' },
+  { id:'pet-headphones', kind:'outfit', nameEn:'Headphones', nameBn:'হেডফোন', cost:400, icon:'🎧' },
+  { id:'pet-cape', kind:'outfit', nameEn:'Hero cape', nameBn:'হিরো কেপ', cost:600, icon:'🦸' },
+  { id:'room-cozy', kind:'room', nameEn:'Cozy room', nameBn:'আরামদায়ক ঘর', cost:200, icon:'🛋️', bg:'linear-gradient(135deg,#3b2f2f,#6b4f3a)' },
+  { id:'room-seoul-night', kind:'room', nameEn:'Seoul night', nameBn:'সিউলের রাত', cost:400, icon:'🌃', bg:'linear-gradient(135deg,#141b3d,#4a2a6d)' },
+  { id:'room-beach', kind:'room', nameEn:'Busan beach', nameBn:'বুসান বিচ', cost:500, icon:'🏖️', bg:'linear-gradient(135deg,#0e5a6d,#d9a441)' },
+  { id:'room-palace', kind:'room', nameEn:'Royal palace', nameBn:'রাজপ্রাসাদ', cost:800, icon:'🏯', bg:'linear-gradient(135deg,#5d1a1a,#b8860b)' },
+  { id:'room-galaxy', kind:'room', nameEn:'Galaxy room', nameBn:'গ্যালাক্সি ঘর', cost:1000, icon:'🌌', bg:'linear-gradient(135deg,#0b0033,#3d0a6d)' },
+];
+export const petShopItem = (id?:string|null)=>PET_SHOP_ITEMS.find(i=>i.id===id);
+export function ownedPetItems(state:ProgressState):string[]{ return state.pet?.ownedItems?.filter(id=>petShopItem(id)) ?? []; }
+/** Buy (if needed) and equip a pet outfit/room. Insufficient XP = unchanged. */
+export function buyOrEquipPetItem(state:ProgressState,itemId:string,lifetimeXp:number,now=new Date().toISOString()):ProgressState{
+  const item=petShopItem(itemId); if(!item) return state;
+  const owned=ownedPetItems(state); let next=state;
+  if(!owned.includes(itemId)){ const paid=spendXp(state,item.cost,lifetimeXp); if(!paid) return state; next=paid; }
+  const pet=petOf(next);
+  return {...next,pet:{...pet,ownedItems:[...new Set([...owned,itemId])],...(item.kind==='outfit'?{outfitId:itemId}:{roomId:itemId}),updatedAt:now}};
+}

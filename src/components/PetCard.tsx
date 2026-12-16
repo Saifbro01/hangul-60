@@ -25,6 +25,7 @@ import {
 } from '../lib/pet';
 import type { PetSpecies } from '../types';
 import { spendableXp } from '../lib/rewards';
+import { PET_SHOP_ITEMS, ownedPetItems, petShopItem } from '../lib/pet';
 import { localDateKey } from '../lib/localDate';
 import { speakKorean } from '../services/koreanAudio';
 import { activeDaySet, completedDays, totalXp } from '../utils/progressState';
@@ -52,7 +53,8 @@ const STAGE_SIZE: Record<PetStage, string> = {
  * pet. Tap the pet for hearts and a Korean phrase. No feeding mechanic.
  */
 export function PetCard({ compact = false }: { compact?: boolean }) {
-  const { state, renamePetTo, choosePet } = useProgress();
+  const { state, renamePetTo, choosePet, buyPetItem } = useProgress();
+  const { settings } = useSettings(); const bn = settings.language==='bn';
   const { t } = useSettings();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
@@ -123,8 +125,11 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
     setPending(null);
   };
 
+  const room = petShopItem(state.pet?.roomId); const petOutfit = petShopItem(state.pet?.outfitId); const owned = ownedPetItems(state);
   return (
-    <Card className="relative overflow-hidden">
+    <Card className="relative overflow-hidden" >
+      {room?.bg && <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60" style={{background:room.bg}} />}
+      <div className="relative">
       {/* Header row: fixed-size avatar + identity. An explicit grid (not
           flex-wrap) so the text column can never collapse into a narrow
           strip beside the avatar and the outfits link on mobile. */}
@@ -147,6 +152,7 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
               />
             </span>
           </button>
+          {petOutfit && <span className="absolute -right-1 -top-1 text-xl" aria-hidden>{petOutfit.icon}</span>}
           {taps > 0 && (
             <span key={`hearts-${taps}`} className="pointer-events-none absolute -top-2 left-1/2 flex -translate-x-1/2 gap-0.5" aria-hidden="true">
               <Heart size={14} className="animate-ping text-rose-400" fill="currentColor" />
@@ -346,6 +352,11 @@ export function PetCard({ compact = false }: { compact?: boolean }) {
             </p>
           )
         )}
+      </div>
+    {!compact && <div className="mt-4">
+        <p className="text-sm font-semibold">{bn?'পেটের পোশাক ও ঘর':'Pet outfits & room'} · {balance} XP</p>
+        <div className="mt-2 flex flex-wrap gap-2">{PET_SHOP_ITEMS.map(item=>{const has=owned.includes(item.id);const equipped=state.pet?.outfitId===item.id||state.pet?.roomId===item.id;const afford=has||balance>=item.cost;return <button key={item.id} disabled={!afford} onClick={()=>buyPetItem(item.id)} className={`rounded-full border px-3 py-1.5 text-xs ${equipped?'border-accent bg-accent/20':''} ${!afford?'opacity-40':''}`}>{item.icon} {bn?item.nameBn:item.nameEn} · {has?(equipped?(bn?'পরানো আছে':'Equipped'):(bn?'পরাও':'Equip')):`${item.cost} XP`}</button>})}</div>
+      </div>}
       </div>
     </Card>
   );
