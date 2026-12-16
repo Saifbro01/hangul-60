@@ -100,6 +100,10 @@ export function CertificateCard({
             <div className="min-w-36" />
           )}
         </div>
+
+        <p className="mt-8 text-center text-[11px] tracking-[0.2em] text-[#a8a29e]">
+          hangul60.pages.dev
+        </p>
       </div>
     </div>
   );
