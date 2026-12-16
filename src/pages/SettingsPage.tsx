@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Award, BellRing, Compass, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
+import { ArrowLeft, Award, BarChart3, BellRing, Compass, Languages, Palette, ShieldCheck, Volume2 } from 'lucide-react';
 import { Card } from '../components/ui';
 import { AppearanceSection } from '../components/theme/AppearanceSection';
 import { AudioSection } from '../components/settings/AudioSection';
@@ -10,6 +10,7 @@ import { InstallSection } from '../components/settings/InstallSection';
 import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
 import { TOUR_REPLAY_EVENT } from '../lib/tour';
+import { isOwnerEmail } from '../lib/adminStats';
 
 /**
  * Settings page. Public so guests and signed-in users both get theme,
@@ -68,6 +69,23 @@ export default function SettingsPage() {
               {t('Watch tour again')}
             </button>
           </Card>
+
+          {isOwnerEmail(user?.email) && (
+            <Card className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-accent">
+                  <BarChart3 size={17} />
+                </span>
+                <div>
+                  <p className="text-sm font-semibold text-ivory">{t('Admin dashboard')}</p>
+                  <p className="text-xs text-slate-400">{t('See learners, visits and learning numbers.')}</p>
+                </div>
+              </div>
+              <Link to="/admin" className="text-sm font-semibold text-accent hover:underline">
+                {t('Open admin dashboard')}
+              </Link>
+            </Card>
+          )}
 
           <Card className="p-6 md:p-7">
             <AudioSection />

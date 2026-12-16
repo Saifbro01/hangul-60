@@ -40,6 +40,7 @@ const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage
 const LegalPage = lazy(() => import('./pages/LegalPage'));
 const StartPage = lazy(() => import('./pages/StartPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
+const AdminPage = lazy(() => import('./pages/AdminPage'));
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
 import { OnboardingTour } from './components/OnboardingTour';
@@ -183,6 +184,8 @@ export default function App() {
           <Route path="/builder" element={<SentenceBuilderPage />} />
           <Route path="/day61" element={<Day61Page />} />
           <Route path="/grammar" element={<GrammarPage />} />
+          {/* Owner-only; the admin_stats RPC enforces access server-side. */}
+          <Route path="/admin" element={<AdminPage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
