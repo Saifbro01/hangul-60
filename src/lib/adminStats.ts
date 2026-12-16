@@ -7,7 +7,10 @@
 
 import { supabase } from './supabase';
 
-export const OWNER_EMAILS = ['saifullahalsaif@icloud.com'] as const;
+export const OWNER_EMAILS = [
+  'saifullahalsaif113@gmail.com',
+  'saifullahalsaif@icloud.com',
+] as const;
 
 export function isOwnerEmail(email: string | null | undefined): boolean {
   if (!email) return false;

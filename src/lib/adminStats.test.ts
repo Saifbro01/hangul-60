@@ -12,7 +12,8 @@ describe('isOwnerEmail', () => {
   it('matches only the owner allowlist, case/space-insensitively', () => {
     expect(isOwnerEmail('saifullahalsaif@icloud.com')).toBe(true);
     expect(isOwnerEmail(' SaifullahAlSaif@iCloud.com ')).toBe(true);
-    expect(isOwnerEmail('saifullahalsaif113@gmail.com')).toBe(false);
+    expect(isOwnerEmail('saifullahalsaif113@gmail.com')).toBe(true);
+    expect(isOwnerEmail(' SaifullahAlSaif113@Gmail.com ')).toBe(true);
     expect(isOwnerEmail('someone@example.com')).toBe(false);
     expect(isOwnerEmail(null)).toBe(false);
     expect(isOwnerEmail(undefined)).toBe(false);

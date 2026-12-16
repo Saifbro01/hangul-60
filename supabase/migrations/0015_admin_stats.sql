@@ -23,6 +23,7 @@ security definer
 set search_path = public, auth
 as $$
   select lower(coalesce(auth.jwt() ->> 'email', '')) in (
+    'saifullahalsaif113@gmail.com',
     'saifullahalsaif@icloud.com'
   );
 $$;

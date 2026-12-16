@@ -30,7 +30,8 @@ applied, the Visits section shows an "analytics collecting" placeholder.
 
 Server-side, not just a hidden page: `admin_stats()` is a security-definer
 RPC that raises `Not authorized` unless the caller's JWT email is on the
-allowlist in `is_site_owner()` (currently `saifullahalsaif@icloud.com`).
+allowlist in `is_site_owner()` (currently `saifullahalsaif113@gmail.com`
+— the owner's actual site account — and `saifullahalsaif@icloud.com`).
 Anon cannot execute it. To change the owner, edit that allowlist, re-run
 `0015_admin_stats.sql`, and update `OWNER_EMAILS` in `src/lib/adminStats.ts`
 so the Settings link matches.
