@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -62,6 +62,14 @@ const LABS: PracticeItem[] = [
     meta: '10 sentences · tiles or typing',
     icon: Ear,
     tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
+  {
+    to: '/builder',
+    title: 'Sentence Builder',
+    desc: 'Read the meaning and tap the Korean words in order.',
+    meta: '10 sentences · word tiles · combos',
+    icon: Blocks,
+    tone: 'border-jade/20 bg-jade/[.04] hover:border-jade/40 hover:bg-jade/[.08] text-jade',
   },
   {
     to: '/survival',

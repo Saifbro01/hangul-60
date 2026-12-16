@@ -129,6 +129,18 @@ const BN: Record<string, string> = {
   // Practice games (Speed Round + Dictation)
   'Flashcard Speed Round': 'ফ্ল্যাশকার্ড স্পিড রাউন্ড',
   'Listening Dictation': 'শুনে লিখুন (ডিকটেশন)',
+  'Sentence Builder': 'বাক্য সাজান (সেন্টেন্স বিল্ডার)',
+  'Build the sentence': 'বাক্যটি সাজান',
+  'Read the meaning and tap the Korean words in order.':
+    'অর্থটি পড়ুন এবং কোরিয়ান শব্দগুলো ক্রম অনুযায়ী ট্যাপ করুন।',
+  '10 sentences · word tiles · combos': '১০টি বাক্য · শব্দের টাইল · কম্বো',
+  'Correct! Great building.': 'সঠিক! দারুণ সাজিয়েছেন।',
+  'Not quite — here is the sentence.': 'ঠিক হয়নি — সঠিক বাক্যটি এই যে।',
+  'Perfect builder!': 'একদম নিখুঁত বিল্ডার!',
+  'Great building!': 'দারুণ সাজিয়েছেন!',
+  'Keep practising — word order gets easier every round.':
+    'অনুশীলন চালিয়ে যান — প্রতি রাউন্ডে শব্দের ক্রম সহজ হয়ে যাবে।',
+  'Tap Korean words into a sentence': 'কোরিয়ান শব্দ ট্যাপ করে বাক্য সাজান',
   'Match Korean words to their meanings against the clock.': 'ঘড়ির বিপরীতে কোরিয়ান শব্দের অর্থ মেলান।',
   '60 seconds · combos · best score': '৬০ সেকেন্ড · কম্বো · সেরা স্কোর',
   'Hear a Korean sentence, then build or type what you heard.': 'কোরিয়ান বাক্য শুনুন, তারপর যা শুনলেন তা সাজান বা লিখুন।',

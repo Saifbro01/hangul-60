@@ -3,7 +3,12 @@ import type { LessonData } from '../types';
 import { LESSONS } from '../data/lessons';
 import { SURVIVAL_SCENARIOS } from '../data/survival';
 import {
+  answerBuilder,
   answerSpeed,
+  builderAccuracy,
+  builderQuestions,
+  builderXp,
+  emptyBuilderState,
   checkDictation,
   dictationPool,
   dictationQuestions,
@@ -154,5 +159,52 @@ describe('dictation', () => {
     expect(partial.wordAccuracy).toBe(67);
     expect(dictationXp(10)).toBe(30);
     expect(dictationXp(4)).toBe(12);
+  });
+});
+
+describe('sentence builder', () => {
+  it('is deterministic, has no repeats, and tiles contain the sentence plus decoys', () => {
+    const pool = dictationPool(LESSONS, SURVIVAL_SCENARIOS);
+    const a = builderQuestions(pool, 42, 10, 60);
+    const b = builderQuestions(pool, 42, 10, 60);
+    expect(a).toEqual(b);
+    expect(a).toHaveLength(10);
+    expect(new Set(a.map((q) => q.sentence.korean)).size).toBe(10);
+    for (const q of a) {
+      const words = q.sentence.korean.split(/\s+/);
+      for (const word of words) expect(q.tiles).toContain(word);
+      expect(q.tiles.length).toBe(words.length + (words.length >= 3 ? 2 : 1));
+      // Prompt meaning always exists for the learner.
+      expect(q.sentence.english || q.sentence.bangla).toBeTruthy();
+    }
+  });
+
+  it('prefers sentences from lessons the learner has reached', () => {
+    const pool = dictationPool(LESSONS, []);
+    const qs = builderQuestions(pool, 7, 10, 30);
+    expect(qs.every((q) => q.sentence.lessonDay <= 30)).toBe(true);
+    expect(builderQuestions([], 1)).toEqual([]);
+  });
+
+  it('scores with combos, resets on wrong, and caps XP', () => {
+    let state = emptyBuilderState;
+    state = answerBuilder(state, true);
+    expect(state.score).toBe(10);
+    state = answerBuilder(state, true);
+    expect(state.score).toBe(22);
+    expect(state.bestCombo).toBe(2);
+    state = answerBuilder(state, false);
+    expect(state.combo).toBe(0);
+    expect(state.correct).toBe(2);
+    expect(builderAccuracy(state)).toBe(67);
+    expect(builderXp(10)).toBe(30);
+    expect(builderXp(3)).toBe(9);
+  });
+
+  it('carries a grammar note from the source lesson', () => {
+    const pool = dictationPool(LESSONS, []);
+    const withNote = pool.filter((s) => s.grammarEn);
+    expect(withNote.length).toBeGreaterThan(0);
+    expect(withNote[0].lessonDay).toBeGreaterThan(0);
   });
 });

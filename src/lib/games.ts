@@ -158,6 +158,9 @@ export interface DictationSentence {
   english: string;
   /** Lesson day it comes from, or 0 for survival phrases. */
   lessonDay: number;
+  /** Lesson title naming the grammar pattern, when from a lesson. */
+  grammarEn?: string;
+  grammarBn?: string;
 }
 
 export interface DictationQuestion {
@@ -194,10 +197,10 @@ export function dictationPool(
   };
   for (const lesson of lessons) {
     for (const e of lesson.examples ?? []) {
-      add({ korean: e.korean, bangla: e.bangla, english: e.english, lessonDay: lesson.day });
+      add({ korean: e.korean, bangla: e.bangla, english: e.english, lessonDay: lesson.day, grammarEn: lesson.title, grammarBn: lesson.titleBn });
     }
     for (const line of lesson.dialogue) {
-      add({ korean: line.korean, bangla: line.bangla ?? '', english: line.english, lessonDay: lesson.day });
+      add({ korean: line.korean, bangla: line.bangla ?? '', english: line.english, lessonDay: lesson.day, grammarEn: lesson.title, grammarBn: lesson.titleBn });
     }
   }
   for (const scenario of survival) {
@@ -272,5 +275,80 @@ export function checkDictation(answer: string, target: string): DictationCheck {
 
 /** XP for a finished dictation round. */
 export function dictationXp(correct: number): number {
+  return Math.min(30, correct * 3);
+}
+
+// ---------------------------------------------------------------------------
+// Sentence Builder
+// ---------------------------------------------------------------------------
+
+export interface BuilderQuestion {
+  sentence: DictationSentence;
+  /** The sentence's words plus 1–2 decoys, shuffled. */
+  tiles: string[];
+}
+
+export const BUILDER_ROUNDS = 10;
+
+/**
+ * Pick a round of sentence-builder questions from the dictation pool:
+ * meaning is the prompt, Korean word tiles are the answer. Same level
+ * preference as dictation (reached lessons first, survival always allowed),
+ * no repeats within a round, 1 decoy for short sentences and 2 otherwise.
+ */
+export function builderQuestions(
+  pool: readonly DictationSentence[],
+  seed: number,
+  count = BUILDER_ROUNDS,
+  maxDay = 0,
+): BuilderQuestion[] {
+  if (!pool.length) return [];
+  const rng = mulberry32(seed);
+  const reachable = pool.filter((s) => s.lessonDay === 0 || (maxDay > 0 && s.lessonDay <= maxDay));
+  const rest = pool
+    .filter((s) => !reachable.includes(s))
+    .sort((a, b) => a.lessonDay - b.lessonDay);
+  const picked = [
+    ...shuffle(reachable, rng),
+    ...shuffle(rest.slice(0, Math.max(0, count - reachable.length) * 3), rng),
+  ].slice(0, Math.min(count, pool.length));
+  const decoyWords = [...new Set(pool.flatMap((s) => sentenceWords(s.korean)))];
+  return picked.map((sentence) => {
+    const words = sentenceWords(sentence.korean);
+    const decoys = shuffle(
+      decoyWords.filter((w) => !words.includes(w)),
+      rng,
+    ).slice(0, words.length >= 3 ? 2 : 1);
+    return { sentence, tiles: shuffle([...words, ...decoys], rng) };
+  });
+}
+
+export interface BuilderState {
+  score: number;
+  combo: number;
+  bestCombo: number;
+  correct: number;
+  answered: number;
+}
+
+export const emptyBuilderState: BuilderState = {
+  score: 0,
+  combo: 0,
+  bestCombo: 0,
+  correct: 0,
+  answered: 0,
+};
+
+/** Same scoring as the speed round: 10 + combo bonus capped at +10. */
+export function answerBuilder(state: BuilderState, correct: boolean): BuilderState {
+  return answerSpeed(state, correct);
+}
+
+export function builderAccuracy(state: BuilderState): number {
+  return speedAccuracy(state);
+}
+
+/** XP for a finished builder round, capped like the other games. */
+export function builderXp(correct: number): number {
   return Math.min(30, correct * 3);
 }
