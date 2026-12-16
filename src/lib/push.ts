@@ -27,7 +27,21 @@ export interface PushResult {
   detail?: string;
 }
 
-const VAPID_PUBLIC_KEY = ((import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined) ?? '').trim();
+// Public VAPID key for hangul60.pages.dev — safe to ship in the bundle.
+// Baked in as a fallback because the Cloudflare build variable did not
+// reach the production build; VITE_VAPID_PUBLIC_KEY still takes precedence
+// so the key can be rotated via env without a code change.
+export const FALLBACK_VAPID_PUBLIC_KEY =
+  'BJYIWkQF9q2ne-7q4xzuhnYDhn0W9YZ_-mH7TbTqf1tGD5b_iblqTj3d7U7sHifO5umCuz2iBy3Hjbazs1XW6r0';
+
+export function resolveVapidPublicKey(envValue: string | undefined): string {
+  const fromEnv = (envValue ?? '').trim();
+  return fromEnv.length > 0 ? fromEnv : FALLBACK_VAPID_PUBLIC_KEY;
+}
+
+const VAPID_PUBLIC_KEY = resolveVapidPublicKey(
+  import.meta.env.VITE_VAPID_PUBLIC_KEY as string | undefined,
+);
 
 export function pushConfigured(): boolean {
   return VAPID_PUBLIC_KEY.length > 0;

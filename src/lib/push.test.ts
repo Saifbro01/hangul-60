@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { arrayBufferToBase64Url, urlBase64ToUint8Array } from './push';
+import {
+  arrayBufferToBase64Url,
+  FALLBACK_VAPID_PUBLIC_KEY,
+  pushConfigured,
+  resolveVapidPublicKey,
+  urlBase64ToUint8Array,
+} from './push';
 import { isPushDue, localDateIn, localParts, parseReminderMinutes } from './pushSchedule';
 
 describe('vapid key encoding', () => {
@@ -17,6 +23,19 @@ describe('vapid key encoding', () => {
 
   it('handles a missing key', () => {
     expect(arrayBufferToBase64Url(null)).toBe('');
+  });
+
+  it('falls back to the baked-in public key when env is missing', () => {
+    expect(resolveVapidPublicKey(undefined)).toBe(FALLBACK_VAPID_PUBLIC_KEY);
+    expect(resolveVapidPublicKey('')).toBe(FALLBACK_VAPID_PUBLIC_KEY);
+    expect(resolveVapidPublicKey('   ')).toBe(FALLBACK_VAPID_PUBLIC_KEY);
+    expect(pushConfigured()).toBe(true);
+    // 65-byte uncompressed P-256 point.
+    expect(urlBase64ToUint8Array(FALLBACK_VAPID_PUBLIC_KEY)).toHaveLength(65);
+  });
+
+  it('prefers the env key over the fallback', () => {
+    expect(resolveVapidPublicKey(' env-key ')).toBe('env-key');
   });
 });
 
