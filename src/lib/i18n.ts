@@ -1334,6 +1334,42 @@ const BN: Record<string, string> = {
   'Scan to verify this certificate': 'এই সার্টিফিকেট যাচাই করতে স্ক্যান করুন',
   'Certificate verified': 'সার্টিফিকেট যাচাইকৃত',
 
+  // Onboarding character tour (Hani)
+  'Welcome tour': 'স্বাগতম ট্যুর',
+  'Watch tour': 'ট্যুর দেখুন',
+  'Watch tour again': 'আবার ট্যুর দেখুন',
+  'Let Hani show you the main features again.': 'হানি আবার প্রধান ফিচারগুলো দেখিয়ে দিক।',
+  Skip: 'এড়িয়ে যান',
+  'Skip tour': 'ট্যুর এড়িয়ে যান',
+  "Let's start!": 'চলুন শুরু করি!',
+  "Hi, I'm Hani! Welcome to Hangul 60": 'হাই, আমি হানি! Hangul 60-তে স্বাগতম',
+  'Want a quick tour of the main features? It takes under a minute.':
+    'প্রধান ফিচারগুলোর একটা ছোট্ট ট্যুর দেখবেন? এক মিনিটেরও কম লাগবে।',
+  'I will show you around in under a minute — or tap Skip and explore on your own.':
+    'এক মিনিটের কম সময়ে সব ঘুরিয়ে দেখাব — অথবা Skip চেপে নিজে নিজে ঘুরে দেখুন।',
+  '60 lessons, 60 minutes a day': '৬০টি লেসন, প্রতিদিন ৬০ মিনিট',
+  'One lesson a day takes you from reading Hangul to real Korean conversation, in Bangla and English.':
+    'প্রতিদিন একটি লেসন আপনাকে হাঙ্গুল পড়া থেকে সত্যিকারের কোরিয়ান কথোপকথনে নিয়ে যাবে, বাংলা ও ইংরেজিতে।',
+  'Listen, shadow the sentence out loud, and get scored on your pronunciation.':
+    'শুনুন, বাক্যটি জোরে জোরে অনুসরণ করে বলুন, আর উচ্চারণের স্কোর পান।',
+  'Open Speaking lab': 'স্পিকিং ল্যাব খুলুন',
+  'Practice games': 'অনুশীলনের গেম',
+  'Flashcard Speed Round, Listening Dictation and Sentence Builder make revision feel like a game — and earn XP.':
+    'Flashcard Speed Round, Listening Dictation আর Sentence Builder রিভিশনকে গেমের মতো মজার করে — XP-ও পাবেন।',
+  'Play the games': 'গেমগুলো খেলুন',
+  'Grammar reference and Word of the Day': 'ব্যাকরণ রেফারেন্স ও আজকের শব্দ',
+  'Every grammar pattern in one searchable place, plus a fresh Korean word on your dashboard every day.':
+    'সব ব্যাকরণ প্যাটার্ন এক জায়গায় খুঁজে পাবেন, আর প্রতিদিন ড্যাশবোর্ডে নতুন একটি কোরিয়ান শব্দ।',
+  'Open grammar reference': 'ব্যাকরণ রেফারেন্স খুলুন',
+  'Day 61+ and your certificate': 'Day 61+ ও আপনার সার্টিফিকেট',
+  'After Day 60, keep going with daily Day 61+ sessions. Finish the course and earn a certificate with a QR code anyone can scan to verify.':
+    'Day 60-এর পর প্রতিদিন Day 61+ সেশনে এগিয়ে যান। কোর্স শেষ করে QR কোডসহ সার্টিফিকেট পান, যা স্ক্যান করে যে কেউ যাচাই করতে পারবে।',
+  'See Day 61+': 'Day 61+ দেখুন',
+  'Daily reminders': 'প্রতিদিনের রিমাইন্ডার',
+  'Turn on reminders in Settings and I will nudge you at your study time so your streak never breaks. Ready? Let us start Day 1!':
+    'Settings থেকে রিমাইন্ডার চালু করুন, পড়ার সময় আমি মনে করিয়ে দেব যাতে স্ট্রিক না ভাঙে। প্রস্তুত? চলুন Day 1 শুরু করি!',
+  'Open Settings': 'সেটিংস খুলুন',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

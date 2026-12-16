@@ -9,6 +9,7 @@ import { AccountSection } from '../components/settings/AccountSection';
 import { InstallSection } from '../components/settings/InstallSection';
 import { useAuth } from '../contexts/AuthContext';
 import { useSettings } from '../contexts/SettingsContext';
+import { TOUR_REPLAY_EVENT } from '../lib/tour';
 
 /**
  * Settings page. Public so guests and signed-in users both get theme,
@@ -47,6 +48,25 @@ export default function SettingsPage() {
             <Link to="/start" className="text-sm font-semibold text-accent hover:underline">
               {t('Change answers')}
             </Link>
+          </Card>
+
+          <Card className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <span className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 bg-white/[.04] text-accent">
+                <Compass size={17} />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-ivory">{t('Welcome tour')}</p>
+                <p className="text-xs text-slate-400">{t('Let Hani show you the main features again.')}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(TOUR_REPLAY_EVENT))}
+              className="text-sm font-semibold text-accent hover:underline"
+            >
+              {t('Watch tour again')}
+            </button>
           </Card>
 
           <Card className="p-6 md:p-7">
