@@ -531,6 +531,8 @@ const BN: Record<string, string> = {
   'Start again': 'আবার শুরু',
   'Back to Practice Lab': 'প্র্যাকটিস ল্যাবে ফিরুন',
   'This drill does not change your progress.': 'এই ড্রিল আপনার প্রোগ্রেস বদলায় না।',
+  'Pass a sentence to earn XP. Green words are correct, red words need another try.':
+    'বাক্য পাস করলেই XP পাবেন। সবুজ শব্দ সঠিক, লাল শব্দ আবার চেষ্টা করুন।',
   'Round {n} of {total}': 'রাউন্ড {n} / {total}',
   'Score {score}': 'স্কোর {score}',
   'Which one did you hear?': 'কোনটা শুনলেন?',
@@ -762,6 +764,23 @@ const BN: Record<string, string> = {
   'Close. Some syllables differ. Listen to the model again and retry.': 'কাছাকাছি। কিছু সিলেবল আলাদা। মডেলটি আবার শুনে আবার চেষ্টা করুন।',
   'The recognized text is quite different from the target. Check the model audio and try again.':
     'শোনা লেখাটি লক্ষ্য থেকে বেশ আলাদা। মডেল অডিও শুনে আবার চেষ্টা করুন।',
+  'Score {n}%': 'স্কোর {n}%',
+  'Excellent — every word matched.': 'চমৎকার — প্রতিটি শব্দ মিলেছে।',
+  'Green = correct, amber = close, red = wrong or missing.':
+    'সবুজ = সঠিক, হলুদ = কাছাকাছি, লাল = ভুল বা বাদ পড়েছে।',
+  'Word by word result': 'শব্দ অনুযায়ী ফলাফল',
+  'Heard: {text}': 'শোনা গেছে: {text}',
+  'Listening… say the sentence now.': 'শুনছে… এখন বাক্যটা বলুন।',
+  'Speech recognition needs an internet connection. Check your connection and try again.':
+    'স্পিচ রিকগনিশনের জন্য ইন্টারনেট লাগবে। সংযোগ দেখে আবার চেষ্টা করুন।',
+  'No microphone was found. Check your device microphone and try again.':
+    'মাইক্রোফোন পাওয়া যায়নি। ডিভাইসের মাইক্রোফোন দেখে আবার চেষ্টা করুন।',
+  'Listening stopped. Tap Start speaking to try again.':
+    'শোনা থেমে গেছে। আবার চেষ্টা করতে "বলা শুরু করুন" ট্যাপ করুন।',
+  'On iPhone: update iOS, turn on Dictation in Settings → General → Keyboard, allow microphone access for Safari, then reopen this page. Chrome on desktop or Android also works.':
+    'iPhone-এ: iOS আপডেট করুন, Settings → General → Keyboard-এ Dictation চালু করুন, Safari-কে মাইক্রোফোনের অনুমতি দিন, তারপর এই পেজ আবার খুলুন। ডেস্কটপ বা অ্যান্ড্রয়েডে Chrome-ও চলবে।',
+  'The score compares what the browser heard with the target sentence. It is not a full pronunciation analysis.':
+    'স্কোরটি ব্রাউজার যা শুনেছে তার সঙ্গে লক্ষ্য বাক্যের তুলনা। এটি পূর্ণ উচ্চারণ বিশ্লেষণ নয়।',
   'Email or password is not right. Please check and try again.': 'ইমেইল বা পাসওয়ার্ড ঠিক নেই। দেখে আবার চেষ্টা করুন।',
   'Please open the verification link sent to your email first, then log in.': 'আগে আপনার ইমেইলে পাঠানো ভেরিফিকেশন লিংকটি খুলুন, তারপর লগ ইন করুন।',
   'An account with this email already exists. Try logging in instead.': 'এই ইমেইল দিয়ে অ্যাকাউন্ট আগেই আছে। লগ ইন করার চেষ্টা করুন।',
@@ -1589,6 +1608,37 @@ const BN: Record<string, string> = {
   'You are offline. Lessons and stories still work from this device.':
     'আপনি অফলাইনে আছেন। লেসন ও গল্প এই ডিভাইস থেকেই চলবে।',
   'Back online. Your progress will sync again.': 'আবার অনলাইনে। আপনার অগ্রগতি আবার সিঙ্ক হবে।',
+
+  // Easy first week (Days 1-7)
+  'Easy first week': 'সহজ প্রথম সপ্তাহ',
+  'Saif says: one lesson today, step by step. I will explain as we go.':
+    'সাইফ বলছে: আজ একটি লেসন, ধাপে ধাপে। আমি সাথে সাথে বুঝিয়ে দেব।',
+  'Saif says: hints are free this week and retries cost nothing. Use them!':
+    'সাইফ বলছে: এই সপ্তাহে ইঙ্গিত ফ্রি আর আবার চেষ্টা করতে কিছুই লাগে না। ব্যবহার করুন!',
+  'Saif says: you are almost through week 1. Keep showing up — that is the hard part.':
+    'সাইফ বলছে: প্রথম সপ্তাহ প্রায় শেষ। প্রতিদিন আসতে থাকুন — এটাই কঠিন অংশ।',
+  'Same course, clearer guidance: hints are free this week and you can retry as often as you like.':
+    'একই কোর্স, আরও পরিষ্কার নির্দেশনা: এই সপ্তাহে ইঙ্গিত ফ্রি, আর যতবার খুশি আবার চেষ্টা করা যায়।',
+  'Free hint — no points lost.': 'ফ্রি ইঙ্গিত — কোনো পয়েন্ট কাটবে না।',
+  'No penalty for retrying this week. Hints are free — try again whenever you are ready.':
+    'এই সপ্তাহে আবার চেষ্টায় কোনো শাস্তি নেই। ইঙ্গিত ফ্রি — প্রস্তুত হলেই আবার চেষ্টা করুন।',
+  'Milestone: Day {day}': 'মাইলস্টোন: দিন {day}',
+  'Day 1 done! You started — most people never do.': 'দিন ১ শেষ! আপনি শুরু করেছেন — বেশিরভাগ মানুষ তা-ই করে না।',
+  'Three days in! Hangul is already getting easier, right?': 'তিন দিন হয়ে গেল! হাঙ্গুল ইতিমধ্যে সহজ লাগছে, তাই না?',
+  'Week 1 complete! You built the habit. From here it only gets smoother.':
+    'প্রথম সপ্তাহ শেষ! অভ্যাস তৈরি হয়ে গেছে। এখন থেকে শুধু সহজ হবে।',
+  'One lesson a day, explained step by step. Hints are free and retries cost nothing this week.':
+    'প্রতিদিন একটি লেসন, ধাপে ধাপে বোঝানো। এই সপ্তাহে ইঙ্গিত ফ্রি, আবার চেষ্টায় কোনো খরচ নেই।',
+  'Week 1 · {done} of 7 days done': 'প্রথম সপ্তাহ · ৭ দিনের মধ্যে {done} দিন শেষ',
+  'Miss a day? Your streak waits for you this week — just come back tomorrow.':
+    'একদিন বাদ গেল? এই সপ্তাহে আপনার স্ট্রিক অপেক্ষা করবে — কাল ফিরে আসুন।',
+  'Come back tomorrow and your streak starts.': 'কাল ফিরে আসুন, আপনার স্ট্রিক শুরু হবে।',
+  'Continue Day {day}': 'দিন {day} চালিয়ে যান',
+  'Read the explanation and listen to each word.': 'ব্যাখ্যাটি পড়ুন এবং প্রতিটি শব্দ শুনুন।',
+  'Then open Practice — use the free hint whenever you are stuck.':
+    'তারপর Practice খুলুন — আটকে গেলেই ফ্রি ইঙ্গিত ব্যবহার করুন।',
+  'Wrong answers are fine: they show you exactly what to review.':
+    'ভুল উত্তর ঠিক আছে: এগুলো দেখিয়ে দেয় ঠিক কী আবার দেখতে হবে।',
 
 };
 

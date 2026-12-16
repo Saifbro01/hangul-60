@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
+import { useProgress } from '../contexts/ProgressContext';
 import { useKoreanAudio } from '../hooks/useKoreanAudio';
 import { Button, Card, ProgressBar, Tag } from '../components/ui';
 import { SpeechChallenge } from '../components/SpeakingPanel';
@@ -43,6 +44,7 @@ const LOOP_PLAYS = 3;
 
 export default function SpeakingLabPage() {
   const { t, settings } = useSettings();
+  const { recordPracticeXp, recordSkills } = useProgress();
   const { speak, speaking, error, mode, setMode, cancel } = useKoreanAudio();
   const supported = recognitionSupported();
 
@@ -116,7 +118,12 @@ export default function SpeakingLabPage() {
 
   const record = (passed: boolean) => {
     if (!item) return;
+    const alreadyPassed = session.results[item.id]?.passed ?? false;
     setSession((value) => recordSpeakingAttempt(value, item.id, passed));
+    recordSkills([{ type: 'speaking', correct: passed }]);
+    // Small XP the first time a sentence passes in this session (no farming
+    // the same sentence); recordPracticeXp caps and syncs via the daily ledger.
+    if (passed && !alreadyPassed) recordPracticeXp(5);
   };
 
   const sourceLabel = item
@@ -277,6 +284,7 @@ export default function SpeakingLabPage() {
             target={item.korean}
             prompt={t('Say the sentence aloud.')}
             onAttempt={(recognized) => record(isPassingFeedback(compareSpeech(recognized, item.korean)))}
+            onNext={index + 1 < deck.length ? () => goTo(index + 1) : undefined}
           />
 
           {!supported && (
@@ -310,7 +318,7 @@ export default function SpeakingLabPage() {
               {t('Next')} <ArrowRight size={15} />
             </Button>
           </div>
-          <p className="text-xs text-[#7c766a]">{t('This drill does not change your progress.')}</p>
+          <p className="text-xs text-[#7c766a]">{t('Pass a sentence to earn XP. Green words are correct, red words need another try.')}</p>
         </>
       ) : null}
     </div>

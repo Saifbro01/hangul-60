@@ -131,8 +131,8 @@ describe('speaking session', () => {
 
 describe('isPassingFeedback', () => {
   it('passes match and close, not different', () => {
-    expect(isPassingFeedback({ level: 'match', score: 1, message: '' })).toBe(true);
-    expect(isPassingFeedback({ level: 'close', score: 0.7, message: '' })).toBe(true);
-    expect(isPassingFeedback({ level: 'different', score: 0.2, message: '' })).toBe(false);
+    expect(isPassingFeedback({ level: 'match', score: 1, message: '', words: [] })).toBe(true);
+    expect(isPassingFeedback({ level: 'close', score: 0.7, message: '', words: [] })).toBe(true);
+    expect(isPassingFeedback({ level: 'different', score: 0.2, message: '', words: [] })).toBe(false);
   });
 });
