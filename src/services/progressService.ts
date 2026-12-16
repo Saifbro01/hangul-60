@@ -7,6 +7,9 @@ import { emptyState, withCompletion } from '../utils/progressState';
 /** Smart-revision tables are optional until migration 0010 is applied. */
 let smartSyncSupported: boolean | null = null;
 
+/** Day 61+ table is optional until migration 0012 is applied. */
+let day61SyncSupported: boolean | null = null;
+
 function isMissingTable(error: unknown): boolean {
   if (!error || typeof error !== 'object') return false;
   const candidate = error as { code?: string; message?: string; details?: string };
@@ -125,6 +128,30 @@ export async function pullRemote(userId: string): Promise<ProgressState> {
     }
   }
 
+  // Optional Day 61+ sessions. Missing table means migration 0012 has not
+  // been applied yet; records then stay device-local until it is.
+  if (day61SyncSupported !== false) {
+    try {
+      const sessions = await client.from('day61_sessions').select('*').eq('user_id', userId);
+      if (sessions.error) throw sessions.error;
+      day61SyncSupported = true;
+
+      const day61Map: Record<string, ChallengeRecord> = { ...(state.day61 ?? {}) };
+      for (const row of (sessions.data ?? []) as any[]) {
+        const date = String(row.session_date).slice(0, 10);
+        day61Map[date] = {
+          date,
+          score: Number(row.score) || 0,
+          total: Number(row.total) || 0,
+          completedAt: row.completed_at ?? new Date().toISOString(),
+        };
+      }
+      state.day61 = day61Map;
+    } catch (error) {
+      if (isMissingTable(error)) day61SyncSupported = false;
+    }
+  }
+
   return state;
 }
 
@@ -140,6 +167,7 @@ export async function deleteRemoteProgress(userId: string): Promise<void> {
     'review_cards',
     'skill_stats',
     'daily_challenges',
+    'day61_sessions',
     'achievements',
   ]) {
     const { error } = await client.from(table).delete().eq('user_id', userId);
@@ -293,6 +321,38 @@ export async function pushChanges(userId: string, prev: ProgressState, next: Pro
       if (reviewRows.length || skillRows.length || challengeRows.length) smartSyncSupported = true;
     } catch (error) {
       if (isMissingTable(error)) smartSyncSupported = false;
+      else throw error;
+    }
+  }
+
+  // 6. Optional Day 61+ session rows (requires migration 0012). On sign-in
+  // prev is the remote state and next is the local+remote merge, so existing
+  // device-local records upload here; completing a session pushes its row
+  // through the same diff.
+  if (day61SyncSupported !== false) {
+    try {
+      const prevDay61 = prev.day61 ?? {};
+      const nextDay61 = next.day61 ?? {};
+      const day61Rows = Object.entries(nextDay61)
+        .filter(([date, record]) => JSON.stringify(prevDay61[date] ?? null) !== JSON.stringify(record))
+        .map(([date, record]: [string, ChallengeRecord]) => ({
+          user_id: userId,
+          session_date: date,
+          score: record.score,
+          total: record.total,
+          completed_at: record.completedAt,
+          updated_at: now,
+        }));
+
+      if (day61Rows.length) {
+        const { error } = await client
+          .from('day61_sessions')
+          .upsert(day61Rows, { onConflict: 'user_id,session_date' });
+        if (error) throw error;
+        day61SyncSupported = true;
+      }
+    } catch (error) {
+      if (isMissingTable(error)) day61SyncSupported = false;
       else throw error;
     }
   }

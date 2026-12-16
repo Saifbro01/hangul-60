@@ -232,8 +232,8 @@ export function mergeStates(a: ProgressState, b: ProgressState): ProgressState {
     reviews: mergeReviews(a.reviews, b.reviews),
     skills: mergeSkills(a.skills, b.skills),
     challenges: mergeChallenges(a.challenges, b.challenges),
-    // Day 61+ records are device-local; merging keeps the best score per date
-    // so a remote pull can never erase them.
+    // Day 61+ records sync via day61_sessions (migration 0012); merging keeps
+    // the best score per date so neither side can erase the other.
     day61: mergeChallenges(a.day61, b.day61),
   };
 }
@@ -257,14 +257,29 @@ function mergeSkills(a: ProgressState['skills'], b: ProgressState['skills']): No
   return out;
 }
 
-function mergeChallenges(
+/**
+ * Merges per-date best-score records (daily challenges and Day 61+ sessions).
+ * Deterministic and lossless: every date from either side survives, the
+ * higher score wins, ties break on the larger total, then the earlier
+ * completion — so merge(a, b) and merge(b, a) agree.
+ */
+export function mergeChallenges(
   a: ProgressState['challenges'],
   b: ProgressState['challenges'],
 ): NonNullable<ProgressState['challenges']> {
   const out: NonNullable<ProgressState['challenges']> = { ...(a ?? {}) };
   for (const [date, record] of Object.entries(b ?? {})) {
     const current = out[date];
-    if (!current || record.score > current.score) out[date] = record;
+    if (
+      !current ||
+      record.score > current.score ||
+      (record.score === current.score && record.total > current.total) ||
+      (record.score === current.score &&
+        record.total === current.total &&
+        record.completedAt < current.completedAt)
+    ) {
+      out[date] = record;
+    }
   }
   return out;
 }

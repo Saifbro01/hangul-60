@@ -140,9 +140,9 @@ export interface ProgressState {
   skills?: Record<string, SkillStat>;
   challenges?: Record<string, ChallengeRecord>;
   /**
-   * Best Day 61+ session per local date. Stored with the rest of the
-   * on-device progress; there is no cloud table for it yet, so it does
-   * not sync between devices (export/import does carry it).
+   * Best Day 61+ session per local date. Syncs via the day61_sessions
+   * table (migration 0012); until that is applied it stays device-local
+   * (export/import carries it either way).
    */
   day61?: Record<string, ChallengeRecord>;
 }

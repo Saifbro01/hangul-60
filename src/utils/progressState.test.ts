@@ -4,6 +4,8 @@ import {
   activeDaySet,
   earnedXpFloor,
   emptyState,
+  mergeChallenges,
+  mergeStates,
   reconcileXp,
   studyStreak,
   totalXp,
@@ -104,5 +106,46 @@ describe('weeklyMinutes', () => {
     expect(en).toHaveLength(7);
     expect(en[6].label).toBe('Wed');
     expect(bn[6].label).not.toBe('Wed');
+  });
+});
+
+describe('Day 61+ cloud sync merge', () => {
+  const rec = (date: string, score: number, total = 12, completedAt = `${date}T10:00:00.000Z`) => ({
+    date,
+    score,
+    total,
+    completedAt,
+  });
+
+  it('keeps records from both sides, best score per date', () => {
+    const local = { '2026-12-14': rec('2026-12-14', 9), '2026-12-15': rec('2026-12-15', 7) };
+    const remote = { '2026-12-15': rec('2026-12-15', 11), '2026-12-16': rec('2026-12-16', 12) };
+    const merged = mergeChallenges(local, remote);
+    expect(Object.keys(merged).sort()).toEqual(['2026-12-14', '2026-12-15', '2026-12-16']);
+    expect(merged['2026-12-15'].score).toBe(11);
+    expect(merged['2026-12-14'].score).toBe(9);
+  });
+
+  it('is deterministic: merge order does not matter, ties break stably', () => {
+    const a = { '2026-12-15': rec('2026-12-15', 10, 12, '2026-12-15T12:00:00.000Z') };
+    const b = { '2026-12-15': rec('2026-12-15', 10, 12, '2026-12-15T09:00:00.000Z') };
+    expect(mergeChallenges(a, b)).toEqual(mergeChallenges(b, a));
+    expect(mergeChallenges(a, b)['2026-12-15'].completedAt).toBe('2026-12-15T09:00:00.000Z');
+  });
+
+  it('handles missing records on either side without loss', () => {
+    const only = { '2026-12-16': rec('2026-12-16', 8) };
+    expect(mergeChallenges(only, undefined)).toEqual(only);
+    expect(mergeChallenges(undefined, only)).toEqual(only);
+    expect(mergeChallenges(undefined, undefined)).toEqual({});
+  });
+
+  it('mergeStates carries Day 61+ records from local and remote', () => {
+    const local = emptyState();
+    local.day61 = { '2026-12-15': rec('2026-12-15', 6) };
+    const remote = emptyState();
+    remote.day61 = { '2026-12-16': rec('2026-12-16', 12) };
+    const merged = mergeStates(local, remote);
+    expect(Object.keys(merged.day61 ?? {}).sort()).toEqual(['2026-12-15', '2026-12-16']);
   });
 });
