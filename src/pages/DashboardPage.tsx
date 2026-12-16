@@ -17,6 +17,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { AdSlot } from '../components/AdSlot';
 import { RecommendedNext } from '../components/RecommendedNext';
 import { WordOfDayCard } from '../components/WordOfDayCard';
+import { ShareProgressCard } from '../components/ShareProgressCard';
 import { MotivationQuote } from '../components/MotivationQuote';
 import { Card, EmptyState, Skeleton, Tag } from '../components/ui';
 import { LESSONS, MODULES, findVocab } from '../data/lessons';
@@ -121,6 +122,9 @@ export default function DashboardPage() {
         <Stat icon={Star} label={t('Total XP')} value={String(totalXp(state))} suffix="xp" />
         <Stat icon={Award} label={t('Badges')} value={`${badges.filter((b) => b.unlocked).length}`} suffix={`/ ${badges.length}`} />
       </div>
+
+      {/* Shareable progress card */}
+      <ShareProgressCard />
 
       {/* Mistake strip */}
       <Card className="flex flex-wrap items-center justify-between gap-4">

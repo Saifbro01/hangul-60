@@ -1424,6 +1424,70 @@ const BN: Record<string, string> = {
   'See learners, visits and learning numbers.': 'শিক্ষার্থী, ভিজিট ও শেখার সংখ্যা দেখুন।',
   'Open admin dashboard': 'অ্যাডমিন ড্যাশবোর্ড খুলুন',
 
+  // TOPIK mock timer
+  'TOPIK Mock Timer': 'TOPIK মক টাইমার',
+  'TOPIK I style · timed mock exam': 'TOPIK I স্টাইল · সময়বদ্ধ মক পরীক্ষা',
+  'A timed TOPIK I-style paper from your course: listening, vocabulary, grammar and reading. The clock auto-submits when it reaches zero.':
+    'আপনার কোর্স থেকে তৈরি সময়বদ্ধ TOPIK I-স্টাইল প্রশ্নপত্র: শোনা, শব্দভাণ্ডার, ব্যাকরণ ও পড়া। ঘড়ি শূন্যে পৌঁছালেই নিজে থেকে জমা হয়ে যাবে।',
+  'Timed TOPIK I-style mock exam: listening, vocabulary, grammar and reading.':
+    'সময়বদ্ধ TOPIK I-স্টাইল মক পরীক্ষা: শোনা, শব্দভাণ্ডার, ব্যাকরণ ও পড়া।',
+  '20 questions · 25 minutes · auto-submit': '২০টি প্রশ্ন · ২৫ মিনিট · অটো-সাবমিট',
+  'Timed TOPIK I mock exam with auto-submit': 'অটো-সাবমিটসহ সময়বদ্ধ TOPIK I মক পরীক্ষা',
+  'Choose your paper': 'আপনার প্রশ্নপত্র বেছে নিন',
+  'Mini mock': 'ছোট মক',
+  'Standard mock': 'স্ট্যান্ডার্ড মক',
+  'Full mock': 'পূর্ণ মক',
+  '{n} questions · {m} minutes': '{n}টি প্রশ্ন · {m} মিনিট',
+  'Listening first — tap play, then choose what you heard.':
+    'আগে শোনা — প্লে চাপুন, তারপর যা শুনলেন তা বেছে নিন।',
+  'Then vocabulary, grammar cloze and reading from your 60 lessons.':
+    'তারপর আপনার ৬০টি লেসন থেকে শব্দভাণ্ডার, ব্যাকরণের শূন্যস্থান ও পড়া।',
+  'You can move between questions and change answers until time runs out.':
+    'সময় শেষ না হওয়া পর্যন্ত প্রশ্নের মধ্যে ঘুরতে ও উত্তর বদলাতে পারবেন।',
+  'Your best on this paper: {n}%': 'এই প্রশ্নপত্রে আপনার সেরা: {n}%',
+  'Start mock exam': 'মক পরীক্ষা শুরু করুন',
+  'New mock exam': 'নতুন মক পরীক্ষা',
+  'Time left {time}': 'বাকি সময় {time}',
+  'Answered {done} / {total}': 'উত্তর দিয়েছেন {done} / {total}',
+  'Submit paper': 'প্রশ্নপত্র জমা দিন',
+  '{n} questions are still unanswered. Submit anyway?':
+    'এখনো {n}টি প্রশ্নের উত্তর বাকি। তবু জমা দেবেন?',
+  'Yes, submit': 'হ্যাঁ, জমা দিন',
+  'Keep answering': 'উত্তর দিতে থাকুন',
+  Questions: 'প্রশ্নগুলো',
+  'Play audio': 'অডিও শুনুন',
+  'Answer choices': 'উত্তরের বিকল্প',
+  '{correct} of {total} correct': '{total}টির মধ্যে {correct}টি সঠিক',
+  'Time used {time}': 'ব্যবহৃত সময় {time}',
+  'Time ran out — auto-submitted': 'সময় শেষ — নিজে থেকে জমা হয়েছে',
+  'Excellent — TOPIK I level work!': 'অসাধারণ — TOPIK I মানের কাজ!',
+  'Good work — keep building!': 'ভালো করেছেন — এগিয়ে যান!',
+  'Keep practising — review below and try again.':
+    'অনুশীলন চালিয়ে যান — নিচে দেখে আবার চেষ্টা করুন।',
+  'Score by section': 'অংশ অনুযায়ী স্কোর',
+  'Answer review': 'উত্তর পর্যালোচনা',
+  Wrong: 'ভুল',
+  'Not answered': 'উত্তর দেওয়া হয়নি',
+  'Correct answer': 'সঠিক উত্তর',
+
+  // Share progress card
+  'Share your progress': 'আপনার অগ্রগতি শেয়ার করুন',
+  'Progress card': 'অগ্রগতির কার্ড',
+  'Progress card image with streak, XP and lessons': 'স্ট্রিক, XP ও লেসনসহ অগ্রগতির কার্ডের ছবি',
+  'A picture of your streak, XP and lessons — made on your device, ready to share.':
+    'আপনার স্ট্রিক, XP ও লেসনের একটি ছবি — আপনার ডিভাইসেই তৈরি, শেয়ারের জন্য প্রস্তুত।',
+  'Level {n}': 'লেভেল {n}',
+  'Your Hangul 60 progress card: {done} of {total} lessons, {streak} day streak, {xp} XP':
+    'আপনার Hangul 60 অগ্রগতির কার্ড: {total}টি লেসনের মধ্যে {done}টি, {streak} দিনের স্ট্রিক, {xp} XP',
+  Share: 'শেয়ার করুন',
+  'Download PNG': 'PNG ডাউনলোড করুন',
+  'Progress card downloaded.': 'অগ্রগতির কার্ড ডাউনলোড হয়েছে।',
+  'Could not create the image. Please try again.': 'ছবিটি তৈরি করা যায়নি। আবার চেষ্টা করুন।',
+  'Share text copied — paste it anywhere, or download the image.':
+    'শেয়ারের লেখা কপি হয়েছে — যেকোনো জায়গায় পেস্ট করুন, অথবা ছবিটি ডাউনলোড করুন।',
+  'Tip: download the image, then attach it to your Facebook post for the full card.':
+    'টিপস: ছবিটি ডাউনলোড করে Facebook পোস্টে যোগ করুন, তাহলেই পুরো কার্ডটি দেখা যাবে।',
+
 };
 
 export function translate(language: Language, key: string, vars?: Record<string, string | number>): string {

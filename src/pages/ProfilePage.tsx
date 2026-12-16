@@ -7,6 +7,7 @@ import { useSettings } from '../contexts/SettingsContext';
 import { Avatar } from '../components/Avatar';
 import { AdSlot } from '../components/AdSlot';
 import { WeekRecap } from '../components/WeekRecap';
+import { ShareProgressCard } from '../components/ShareProgressCard';
 import { Button, Card, ProgressBar, useToast } from '../components/ui';
 import { useAvatar } from '../hooks/useAvatar';
 import { TOTAL_LESSONS, completedDays, courseComplete, passedFinal, totalXp, validateImport } from '../utils/progressState';
@@ -118,6 +119,8 @@ export default function ProfilePage() {
       </div>
 
       <WeekRecap />
+
+      <ShareProgressCard />
 
       <Card className="flex flex-wrap items-center justify-between gap-3">
         <div>
