@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
+import { ArrowUpRight, Blocks, BookmarkCheck, BookOpenCheck, Brain, Compass, Ear, Flame, GraduationCap, Headphones, Keyboard, Mic, ScrollText, Sparkles, Target, Zap, type LucideIcon } from 'lucide-react';
 import { useSettings } from '../contexts/SettingsContext';
 
 type PracticeItem = {
@@ -47,6 +47,14 @@ const REVIEW: PracticeItem[] = [
 ];
 
 const LABS: PracticeItem[] = [
+  {
+    to: '/topik',
+    title: 'TOPIK Mock Timer',
+    desc: 'Timed TOPIK I-style mock exam: listening, vocabulary, grammar and reading.',
+    meta: '20 questions · 25 minutes · auto-submit',
+    icon: GraduationCap,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
   {
     to: '/speed',
     title: 'Flashcard Speed Round',

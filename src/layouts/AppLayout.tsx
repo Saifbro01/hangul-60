@@ -68,6 +68,7 @@ const NAV_GROUPS = [
       { to: '/speed', label: 'Flashcard Speed Round', icon: Zap },
       { to: '/dictation', label: 'Listening Dictation', icon: Ear },
       { to: '/builder', label: 'Sentence Builder', icon: Blocks },
+      { to: '/topik', label: 'TOPIK Mock Timer', icon: GraduationCap },
       { to: '/grammar', label: 'Grammar reference', icon: ScrollText },
       { to: '/typing', label: 'Typing trainer', icon: Keyboard },
       { to: '/survival', label: 'Survival Korean', icon: Compass },
@@ -89,7 +90,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile'] },
 ];

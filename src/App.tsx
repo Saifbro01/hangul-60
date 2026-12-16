@@ -35,6 +35,7 @@ const PracticePage = lazy(() => import('./pages/PracticePage'));
 const SpeedRoundPage = lazy(() => import('./pages/SpeedRoundPage'));
 const DictationPage = lazy(() => import('./pages/DictationPage'));
 const SentenceBuilderPage = lazy(() => import('./pages/SentenceBuilderPage'));
+const TopikMockPage = lazy(() => import('./pages/TopikMockPage'));
 const SavedWordsPage = lazy(() => import('./pages/SavedWordsPage'));
 const SavedWordsPracticePage = lazy(() => import('./pages/SavedWordsPracticePage'));
 const LegalPage = lazy(() => import('./pages/LegalPage'));
@@ -182,6 +183,7 @@ export default function App() {
           <Route path="/speed" element={<SpeedRoundPage />} />
           <Route path="/dictation" element={<DictationPage />} />
           <Route path="/builder" element={<SentenceBuilderPage />} />
+          <Route path="/topik" element={<TopikMockPage />} />
           <Route path="/day61" element={<Day61Page />} />
           <Route path="/grammar" element={<GrammarPage />} />
           {/* Owner-only; the admin_stats RPC enforces access server-side. */}
