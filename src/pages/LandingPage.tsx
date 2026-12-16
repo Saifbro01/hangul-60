@@ -333,9 +333,9 @@ export default function LandingPage() {
       </main>
 
       <footer className="relative z-10 border-t border-[rgba(233,206,160,.09)] px-5 py-8">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-[11px] text-[#7e796e] sm:flex-row">
-          <span className="inline-flex items-center gap-2">
-            <Sparkles size={13} className="text-accent/70" /> HANGUL 60 · Seoul Atelier
+        <div className="mx-auto flex max-w-6xl flex-col items-center gap-2 text-center text-[11px] text-[#7e796e]">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold tracking-wide text-[#a9a295]">
+            <Sparkles size={13} className="text-accent/70" /> HANGUL 60
           </span>
           <span>{t('Made with love for every absolute beginner.')}</span>
           <span className="flex items-center gap-3">
