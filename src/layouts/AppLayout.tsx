@@ -79,6 +79,7 @@ const NAV_GROUPS = [
       { to: '/revision', label: 'Smart revision', icon: Bookmark },
       { to: '/deck', label: 'Vocabulary deck', icon: Layers },
       { to: '/stories', label: 'Story mode', icon: BookOpen },
+      { to: '/drama', label: 'K-drama Dialogue', icon: BookOpen },
       { to: '/challenge', label: 'Daily challenge', icon: Flame },
       { to: '/saved', label: 'Saved words', icon: BookmarkCheck },
     ],
@@ -98,7 +99,7 @@ const NAV_GROUPS = [
 const MOBILE_NAV = [
   { to: '/dashboard', label: 'Home', icon: Home, match: ['/dashboard'] },
   { to: '/lessons', label: 'Learn', icon: BookOpen, match: ['/lessons', '/lesson', '/learn', '/path'] },
-  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/keyboard', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/eps', '/deck', '/challenge', '/stories'] },
+  { to: '/practice', label: 'Practice', icon: Target, match: ['/practice', '/survival', '/reading', '/typing', '/keyboard', '/listening', '/speaking', '/day61', '/grammar', '/speed', '/dictation', '/builder', '/topik', '/eps', '/deck', '/challenge', '/stories', '/drama'] },
   { to: '/revision', label: 'Revision', icon: Bookmark, match: ['/revision'] },
   { to: '/profile', label: 'Profile', icon: User, match: ['/profile', '/shop', '/achievements'] },
 ];

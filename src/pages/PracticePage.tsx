@@ -112,6 +112,14 @@ const LABS: PracticeItem[] = [
     tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
   },
   {
+    to: '/drama',
+    title: 'K-drama Dialogue',
+    desc: 'Drama-style scenes: tap lines to listen, then quiz.',
+    meta: '6 scenes · audio · XP',
+    icon: BookOpen,
+    tone: 'border-accent/20 bg-accent/[.04] hover:border-accent/40 hover:bg-accent/[.08] text-accent',
+  },
+  {
     to: '/reading',
     title: 'Reading lab',
     desc: 'Build reading speed with sprints and short passages.',
