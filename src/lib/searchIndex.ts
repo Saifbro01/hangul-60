@@ -24,8 +24,8 @@ export interface SearchEntry {
 }
 
 const PAGES: { id: string; title: string; subtitle: string; to: string; keywords?: string }[] = [
-  { id: 'page-dashboard', title: 'Dashboard', subtitle: 'Today’s plan and progress', to: '/dashboard', keywords: 'home today streak plan' },
-  { id: 'page-word-of-day', title: 'Word of the day', subtitle: 'Today’s Korean word on the dashboard', to: '/dashboard', keywords: 'word of the day daily vocabulary today word' },
+  { id: 'page-dashboard', title: 'Home', subtitle: 'Today’s plan and progress', to: '/dashboard', keywords: 'home dashboard হোম ড্যাশবোর্ড today streak plan' },
+  { id: 'page-word-of-day', title: 'Word of the day', subtitle: 'Today’s Korean word on Home', to: '/dashboard', keywords: 'word of the day daily vocabulary today word' },
   { id: 'page-path', title: 'Learning path', subtitle: 'All eight modules at a glance', to: '/path', keywords: 'modules roadmap' },
   { id: 'page-lessons', title: 'All lessons', subtitle: 'Browse all 60 days', to: '/lessons', keywords: 'course days list' },
   { id: 'page-practice', title: 'Practice Lab', subtitle: 'Every practice mode in one place', to: '/practice', keywords: 'exercises labs training' },
@@ -43,7 +43,7 @@ const PAGES: { id: string; title: string; subtitle: string; to: string; keywords
   { id: 'page-dictation', title: 'Listening Dictation', subtitle: 'Hear it, then build or type it', to: '/dictation', keywords: 'dictation listening write type hear sentence game' },
   { id: 'page-builder', title: 'Sentence Builder', subtitle: 'Tap Korean words into a sentence', to: '/builder', keywords: 'sentence builder build word order tiles grammar game duolingo' },
   { id: 'page-topik', title: 'TOPIK Mock Timer', subtitle: 'Timed TOPIK I mock exam with auto-submit', to: '/topik', keywords: 'topik mock exam timer test timed practice paper listening reading grammar' },
-  { id: 'page-share-card', title: 'Share your progress', subtitle: 'Progress card image with streak, XP and lessons', to: '/dashboard', keywords: 'share progress card image facebook download streak xp' },
+  { id: 'page-share-card', title: 'Share your progress', subtitle: 'Progress card image with streak, XP and lessons', to: '/profile', keywords: 'share progress card image facebook download streak xp' },
   { id: 'page-day61', title: 'Day 61+', subtitle: 'Daily TOPIK I session after the course', to: '/day61', keywords: 'day 61 continue after graduation topik finisher advanced daily session' },
   { id: 'page-grammar', title: 'Grammar reference', subtitle: 'Search every pattern from the 60 lessons', to: '/grammar', keywords: 'grammar patterns particles reference lookup' },
   { id: 'page-survival', title: 'Survival Korean', subtitle: 'Real-life Seoul and Busan phrases', to: '/survival', keywords: 'travel phrases scenarios' },
@@ -162,11 +162,25 @@ export function searchEntries(entries: SearchEntry[], query: string, limit = 10)
   const scored: { entry: SearchEntry; rank: number; at: number }[] = [];
   for (const entry of entries) {
     const title = entry.title.toLowerCase();
-    const inTitle = title.indexOf(needle);
+    // Page titles double as translation keys, so an exact Bangla page
+    // name (e.g. হোম for Home) ranks like an exact English title.
+    const titleBn = entry.kind === 'page' ? translate('bn', entry.title).toLowerCase() : '';
+    const inTitle = Math.min(
+      ...[title.indexOf(needle), titleBn.indexOf(needle)].filter((at) => at >= 0),
+      Number.POSITIVE_INFINITY,
+    );
+    const titleAt = inTitle === Number.POSITIVE_INFINITY ? -1 : inTitle;
     const inAll = entry.haystack.toLowerCase().indexOf(needle);
-    if (inTitle === -1 && inAll === -1) continue;
-    const rank = title === needle ? 0 : title.startsWith(needle) ? 1 : inTitle >= 0 ? 2 : 3;
-    scored.push({ entry, rank, at: inTitle >= 0 ? inTitle : inAll });
+    if (titleAt === -1 && inAll === -1) continue;
+    const rank =
+      title === needle || titleBn === needle
+        ? 0
+        : title.startsWith(needle) || titleBn.startsWith(needle)
+          ? 1
+          : titleAt >= 0
+            ? 2
+            : 3;
+    scored.push({ entry, rank, at: titleAt >= 0 ? titleAt : inAll });
   }
 
   scored.sort((a, b) => a.rank - b.rank || a.at - b.at || a.entry.title.length - b.entry.title.length);

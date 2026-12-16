@@ -225,7 +225,8 @@ const BN: Record<string, string> = {
   'Cards due today': 'আজকের কার্ড',
   'Mistake words': 'ভুল শব্দ',
   'Word of the day': 'আজকের শব্দ',
-  'Today’s Korean word on the dashboard': 'ড্যাশবোর্ডে আজকের কোরিয়ান শব্দ',
+  'Today’s Korean word on Home': 'হোমে আজকের কোরিয়ান শব্দ',
+  '{n} day study streak. Open Home': '{n} দিনের স্টাডি স্ট্রিক। হোম খুলুন',
   'Save word': 'শব্দটি সেভ করুন',
 
   // Practice games (Speed Round + Dictation)

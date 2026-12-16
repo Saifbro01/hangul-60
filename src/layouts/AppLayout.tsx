@@ -49,7 +49,7 @@ import '../styles/mobile-nav.css';
 const NAV_GROUPS = [
   {
     label: 'Overview',
-    items: [{ to: '/dashboard', label: 'Dashboard', icon: Home }],
+    items: [{ to: '/dashboard', label: 'Home', icon: Home }],
   },
   {
     label: 'The course',
@@ -121,8 +121,15 @@ function SyncBadge({ compact = false }: { compact?: boolean }) {
 }
 
 function Brand({ compact = false }: { compact?: boolean }) {
+  const { t } = useSettings();
   return (
-    <Link to="/" className="group flex items-center gap-3">
+    // Inside the signed-in app the brand is a Home button: it always
+    // returns to the dashboard, never to the public landing page.
+    <Link
+      to="/dashboard"
+      aria-label={t('Home')}
+      className="group flex items-center gap-3 rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+    >
       <span className="relative grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-accent/35 bg-[radial-gradient(circle_at_30%_20%,rgba(217,184,120,.22),rgba(255,255,255,.02))] shadow-[inset_0_1px_0_rgba(255,255,255,.18)]">
         <span className="korean-display text-xl leading-none text-[#efd9a9]">ㅎ</span>
         <span className="absolute inset-0 rounded-2xl ring-1 ring-inset ring-white/[.06]" aria-hidden="true" />
@@ -221,7 +228,7 @@ export default function AppLayout() {
                     className={({ isActive }) =>
                       `group relative flex min-h-11 items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-semibold transition-all duration-200 ${
                         isActive
-                          ? 'bg-[linear-gradient(90deg,rgba(217,184,120,.14),rgba(217,184,120,.02))] text-[#f3e3bd]'
+                          ? 'bg-[linear-gradient(90deg,rgba(217,184,120,.18),rgba(217,184,120,.03))] font-bold text-[#f3e3bd] ring-1 ring-inset ring-accent/30'
                           : 'text-[#918b7e] hover:bg-white/[.04] hover:text-[#e9e2d5]'
                       }`
                     }
@@ -248,7 +255,7 @@ export default function AppLayout() {
         <div className="space-y-3">
           <NavLink
             to="/dashboard"
-            aria-label={`${streak} day study streak. Open dashboard`}
+            aria-label={t('{n} day study streak. Open Home', { n: streak })}
             className="block rounded-2xl border border-[rgba(233,206,160,.14)] bg-[radial-gradient(circle_at_85%_0%,rgba(217,184,120,.13),transparent_60%)] p-4 transition hover:border-[rgba(233,206,160,.3)]"
           >
             <p className="eyebrow text-[9px] text-[#a89a7c]">{t('Current streak')}</p>

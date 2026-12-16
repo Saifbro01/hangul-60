@@ -20,7 +20,6 @@ import { WordOfDayCard } from '../components/WordOfDayCard';
 import { DailyMissionCard } from '../components/DailyMissionCard';
 import { EasyStartCard } from '../components/FirstWeek';
 import { showEasyStart } from '../lib/firstWeek';
-import { ShareProgressCard } from '../components/ShareProgressCard';
 import { RewardShopCard } from '../components/RewardShopCard';
 import { PetCard } from '../components/PetCard';
 import { MotivationQuote } from '../components/MotivationQuote';
@@ -86,11 +85,11 @@ export default function DashboardPage() {
   const greeting = t(hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening');
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-4 md:space-y-5">
       {/* Editorial header */}
       <header className="flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
         <div className="min-w-0">
-          <p className="eyebrow">{dateLabel}</p>
+          <p className="eyebrow">{t('Home')} · {dateLabel}</p>
           <h1 className="mt-2 text-[1.75rem] font-semibold leading-tight text-ivory md:text-[2.35rem]">
             {greeting},{' '}
             <span className="whitespace-nowrap text-[#e9dcc2]">
@@ -114,21 +113,26 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      {/* Today: next lesson, short actions, progress and time */}
-      <RecommendedNext />
-
-      {/* Your pet: studying keeps it happy and growing */}
+      {/*
+        Home hierarchy, top to bottom: pet, today's lesson, daily
+        mission/challenge, word of the day. Everything below is
+        secondary. The share-progress card lives only in Profile
+        (compact), not here.
+      */}
       <PetCard />
 
-      {showEasyStart(currentDay, doneCount) && (
-        <EasyStartCard currentDay={currentDay} completedCount={doneCount} streak={streak} />
-      )}
+      {/* Today: next lesson CTA, short actions, progress and time */}
+      <RecommendedNext />
 
-      {/* Daily mission */}
+      {/* Daily mission / challenge */}
       <DailyMissionCard />
 
       {/* Word of the day */}
       <WordOfDayCard />
+
+      {showEasyStart(currentDay, doneCount) && (
+        <EasyStartCard currentDay={currentDay} completedCount={doneCount} streak={streak} />
+      )}
 
       {/* Stat row */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -140,9 +144,6 @@ export default function DashboardPage() {
 
       {/* XP rewards teaser */}
       <RewardShopCard />
-
-      {/* Shareable progress card */}
-      <ShareProgressCard />
 
       {/* Mistake strip */}
       <Card className="flex flex-wrap items-center justify-between gap-4">

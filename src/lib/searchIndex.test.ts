@@ -49,6 +49,16 @@ describe('search index', () => {
     expect(searchEntries(SEARCH_INDEX, 'zzzzzz')).toEqual([]);
   });
 
+  it('calls the dashboard Home and keeps the share card in Profile', () => {
+    const home = SEARCH_INDEX.find((entry) => entry.id === 'page-dashboard');
+    expect(home?.title).toBe('Home');
+    expect(home?.to).toBe('/dashboard');
+    expect(translate('bn', 'Home')).toBe('হোম');
+    expect(searchEntries(SEARCH_INDEX, 'হোম')[0]?.to).toBe('/dashboard');
+    const share = SEARCH_INDEX.find((entry) => entry.id === 'page-share-card');
+    expect(share?.to).toBe('/profile');
+  });
+
   it('caps the number of results', () => {
     expect(searchEntries(SEARCH_INDEX, 'a', 4)).toHaveLength(4);
   });
