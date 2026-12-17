@@ -3,19 +3,24 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, CheckCircle2, Heart } from 'lucide-react';
 import { Button, Card, useToast } from '../components/ui';
 import { useSettings } from '../contexts/SettingsContext';
-import { isValidClaim, saveDonationClaim } from '../lib/donation';
+import { isValidClaim, saveDonationClaim, submitDonationClaimCloud } from '../lib/donation';
+import { useAuth } from '../contexts/AuthContext';
 import { BINANCE_QR_DATA_URI, DONATE_QR_DATA_URI } from '../lib/donateQr';
 
 export default function DonatePage() {
   const { t } = useSettings();
+  const { user } = useAuth();
   const { show } = useToast();
   const [tab, setTab] = useState<'bangla' | 'binance'>('bangla');
   const [paid, setPaid] = useState(false);
   const [txn, setTxn] = useState('');
   const [amount, setAmount] = useState('');
 
-  const submit = () => {
+  const submit = async () => {
     if (!isValidClaim(txn)) { show(t('Please enter your transaction ID.'), 'error'); return; }
+    if (!user?.email) { show(t('Please sign in first so we can verify your donation.'), 'error'); return; }
+    const err = await submitDonationClaimCloud({ userId: user.id, email: user.email, amount: amount.trim() || undefined, method: tab === 'bangla' ? 'mfs' : 'crypto', transactionId: txn });
+    if (err) { show(t('Could not save verification. Please try again.'), 'error'); return; }
     saveDonationClaim({ transactionId: txn, amount: amount.trim() || undefined });
     setPaid(true);
     show(t('Thank you so much for supporting Hangul 60! ❤️'), 'success');
@@ -70,7 +75,7 @@ export default function DonatePage() {
             <p className="text-sm leading-6 text-slate-400">{t('Enter the transaction ID from your payment app. We will check it manually — verification is not automatic. You can also keep a screenshot of the payment receipt.')}</p>
             <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="numeric" placeholder={t('Amount (BDT, optional)')} className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none focus:border-accent/60" />
             <input value={txn} onChange={(e) => setTxn(e.target.value)} placeholder={t('Transaction ID')} className="w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 outline-none focus:border-accent/60" />
-            <Button onClick={submit} className="min-h-12 w-full justify-center">{t('I paid — verify')}</Button>
+            <Button onClick={() => void submit()} className="min-h-12 w-full justify-center">{t('I paid — verify')}</Button>
           </Card>
         </>
       )}

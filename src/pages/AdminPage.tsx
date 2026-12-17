@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { BarChart3, Eye, GraduationCap, RefreshCw, ShieldAlert, Users } from 'lucide-react';
+import { BarChart3, Eye, GraduationCap, Heart, RefreshCw, ShieldAlert, Users } from 'lucide-react';
+import { fetchAdminDonations, type AdminDonation } from '../lib/donation';
 import { Card } from '../components/ui';
 import { useSettings } from '../contexts/SettingsContext';
 import {
@@ -22,11 +23,15 @@ export default function AdminPage() {
   const { t, settings } = useSettings();
   const [result, setResult] = useState<AdminStatsResult | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [tab, setTab] = useState<'stats'|'donations'>('stats');
+  const [donations, setDonations] = useState<AdminDonation[]|null>(null);
+  const [donationMsg, setDonationMsg] = useState('');
 
   const load = useCallback(async () => {
     setRefreshing(true);
     try {
       setResult(await fetchAdminStats());
+      const d = await fetchAdminDonations(); if(d.status==='ok'){setDonations(d.rows);setDonationMsg('');} else {setDonations([]);setDonationMsg(d.status==='not-set-up'?'Run migration 0017_donation_claims.sql in Supabase, then refresh.':d.message);}
     } finally {
       setRefreshing(false);
     }
@@ -61,6 +66,24 @@ export default function AdminPage() {
         </button>
       </div>
 
+      <div className="flex gap-2">
+        <button onClick={()=>setTab('stats')} className={`rounded-xl px-4 py-2 font-bold ${tab==='stats'?'bg-accent/20 text-accent':'border border-white/10'}`}>{t('Stats')}</button>
+        <button onClick={()=>setTab('donations')} className={`flex items-center gap-2 rounded-xl px-4 py-2 font-bold ${tab==='donations'?'bg-accent/20 text-accent':'border border-white/10'}`}><Heart size={16}/>{t('Donations')}</button>
+      </div>
+      {tab==='donations' && (
+        <section aria-label={t('Donations')}>
+          <SectionTitle icon={<Heart size={15}/>} title={t('Last 20 donations')} />
+          {donationMsg && <Card><p className="text-sm text-slate-400">{donationMsg}</p></Card>}
+          {!donationMsg && donations?.length===0 && <Card><p className="text-sm text-slate-400">{t('No donation verification submitted yet.')}</p></Card>}
+          <div className="space-y-2">{donations?.map(d=>(
+            <Card key={d.id} className="p-4">
+              <div className="flex flex-wrap justify-between gap-2"><span className="font-bold break-all">{d.email}</span><span className="text-sm text-slate-400">{new Date(d.created_at).toLocaleString()}</span></div>
+              <p className="mt-1 text-sm text-slate-300">{d.method==='crypto'?'Crypto / Binance':'MFS / Bangla QR'}{d.amount?` · ${d.amount}`:''} · Txn: <span className="break-all">{d.transaction_id}</span></p>
+            </Card>))}
+          </div>
+        </section>
+      )}
+      {tab==='stats' && <>
       {result === null && <p className="text-sm text-slate-400">{t('Loading…')}</p>}
 
       {result?.status === 'not-authorized' && (
@@ -95,6 +118,7 @@ export default function AdminPage() {
       )}
 
       {result?.status === 'ok' && <StatsView stats={result.stats} language={settings.language} />}
+      </>}
     </div>
   );
 }
