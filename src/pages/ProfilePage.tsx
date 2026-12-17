@@ -8,6 +8,7 @@ import { AdSlot } from '../components/AdSlot';
 import { WeekRecap } from '../components/WeekRecap';
 import { ShareProgressCard } from '../components/ShareProgressCard';
 import { InviteFriendsCard } from '../components/InviteFriendsCard';
+import { DonateCard } from '../components/DonateCard';
 import { HorangiAvatar } from '../components/SaifAvatar';
 import { PetCard } from '../components/PetCard';
 import { petNameOf, petSpeciesOf } from '../lib/pet';
@@ -157,6 +158,8 @@ export default function ProfilePage() {
       <InviteFriendsCard />
 
       <ShareProgressCard compact />
+
+      <DonateCard />
 
       {configured && user && (
         <Card className="flex flex-wrap items-center justify-between gap-3">
