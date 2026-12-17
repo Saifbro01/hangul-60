@@ -3,7 +3,7 @@ import { Heart, X, CheckCircle2 } from 'lucide-react';
 import { Card, Button, useToast } from './ui';
 import { useSettings } from '../contexts/SettingsContext';
 import { isValidClaim, loadDonationClaims, saveDonationClaim } from '../lib/donation';
-import { DONATE_QR_DATA_URI } from '../lib/donateQr';
+import { DONATE_QR_DATA_URI, BINANCE_QR_DATA_URI } from '../lib/donateQr';
 
 export function DonateCard() {
   const { t } = useSettings();
@@ -12,6 +12,7 @@ export function DonateCard() {
   const [paid, setPaid] = useState(false);
   const [txn, setTxn] = useState('');
   const [amount, setAmount] = useState('');
+  const [tab, setTab] = useState<'bangla'|'binance'>('bangla');
   const [claims, setClaims] = useState(() => loadDonationClaims());
 
   const submit = () => {
@@ -52,7 +53,12 @@ export function DonateCard() {
 
             {!paid ? (
               <>
-                <img src={DONATE_QR_DATA_URI} alt="Bangla QR — scan to pay" className="mx-auto mt-4 w-full max-w-[320px] rounded-2xl bg-white p-2" />
+                <div className="mt-4 grid grid-cols-2 gap-2">
+                  <button onClick={() => setTab('bangla')} className={`rounded-xl border px-3 py-2 text-sm font-semibold ${tab==='bangla' ? 'border-accent/60 bg-accent/15 text-accent' : 'border-white/10 hover:bg-white/5'}`}>{t('Pay With MFS')}</button>
+                  <button onClick={() => setTab('binance')} className={`rounded-xl border px-3 py-2 text-sm font-semibold ${tab==='binance' ? 'border-accent/60 bg-accent/15 text-accent' : 'border-white/10 hover:bg-white/5'}`}>{t('Pay With Crypto')}</button>
+                </div>
+                <img src={tab==='bangla' ? DONATE_QR_DATA_URI : BINANCE_QR_DATA_URI} alt={tab==='bangla' ? 'Bangla QR — scan to pay' : 'Binance — scan with Binance App to pay'} className="mx-auto mt-4 w-full max-w-[320px] rounded-2xl bg-white p-2" />
+                {tab==='binance' ? <p className="mt-2 text-center text-xs text-slate-400">Binance · {t('Scan with the Binance app to pay any amount.')}</p> : <p className="mt-2 text-center text-xs text-slate-400">Bangla QR · bKash / Nagad / Rocket / bank app</p>}
                 <p className="mt-3 text-center text-sm font-semibold">{t('Scan to pay · Any amount')}</p>
                 <div className="mt-4 space-y-3 rounded-2xl border border-white/10 bg-white/[.04] p-3">
                   <p className="text-sm font-semibold">{t('After payment, verify here')}</p>

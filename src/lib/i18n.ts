@@ -463,6 +463,9 @@ const BN: Record<string, string> = {
   'Your last donation claim': 'আপনার সর্বশেষ ডোনেশন দাবি',
   'pending verification': 'ভেরিফিকেশন বাকি',
   'Close': 'বন্ধ করুন',
+  'Pay With MFS': 'MFS দিয়ে পেমেন্ট',
+  'Pay With Crypto': 'Crypto দিয়ে পেমেন্ট',
+  'Scan with the Binance app to pay any amount.': 'Binance অ্যাপ দিয়ে স্ক্যান করে যেকোনো পরিমাণ পেমেন্ট করুন।',
   'Signed in — your progress syncs to this account.':
     'সাইন ইন করা আছে — আপনার অগ্রগতি এই অ্যাকাউন্টে সিঙ্ক হয়।',
   'Delete my data': 'আমার ডেটা মুছুন',
