@@ -77,6 +77,8 @@ html {
 *::-webkit-scrollbar-track { background: rgba(255,255,255,.03); }
 *::-webkit-scrollbar-thumb { border-radius: 99px; background: rgba(217,184,120,.42); }
 
+html, body { overflow-x: clip; max-width: 100%; }
+img, video, canvas, svg { max-width: 100%; }
 body {
   margin: 0;
   background: var(--th-bg, #07070a);
