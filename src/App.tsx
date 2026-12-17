@@ -50,6 +50,7 @@ const StartPage = lazy(() => import('./pages/StartPage'));
 const SettingsPage = lazy(() => import('./pages/SettingsPage'));
 const AdminPage = lazy(() => import('./pages/AdminPage'));
 const ShopPage = lazy(() => import('./pages/ShopPage'));
+const DonatePage = lazy(() => import('./pages/DonatePage'));
 import { ReminderWatcher } from './components/ReminderWatcher';
 import { ReferralWatcher } from './components/ReferralWatcher';
 import { NewUserRedirect } from './components/NewUserRedirect';
@@ -220,6 +221,7 @@ export default function App() {
           <Route path="/mistakes" element={<MistakesPage />} />
           <Route path="/challenge" element={<ChallengePage />} />
           <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/donate" element={<DonatePage />} />
           <Route path="/profile/avatar" element={<AvatarPage />} />
           <Route path="/achievements" element={<AchievementsPage />} />
           <Route path="/shop" element={<ShopPage />} />
