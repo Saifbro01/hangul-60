@@ -221,7 +221,7 @@ export default function AppLayout() {
           <kbd className="rounded border border-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-[#7c766a]">{searchShortcut}</kbd>
         </button>
 
-        <nav className="mt-9 flex flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label={t('Main')}>
+        <nav className="mt-9 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto pb-6" aria-label={t('Main')}>
           {NAV_GROUPS.map((group) => (
             <div key={group.label}>
               <p className="eyebrow mb-2 px-3 text-[9px] tracking-[.32em] text-[#8b7f66]">{t(group.label)}</p>

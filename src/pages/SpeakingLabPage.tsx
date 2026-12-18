@@ -179,7 +179,7 @@ export default function SpeakingLabPage() {
             </button>
           ))}
           {filter.source !== 'survival' && (
-            <label className="ml-auto flex items-center gap-2 text-xs text-[#a9a295]">
+            <label className="ml-auto flex w-full min-w-0 items-center gap-2 text-xs text-[#a9a295] sm:w-auto">
               {t('Module')}
               <select
                 value={filter.module ?? ''}
@@ -189,7 +189,7 @@ export default function SpeakingLabPage() {
                     module: event.target.value === '' ? null : Number(event.target.value),
                   }))
                 }
-                className="min-h-10 rounded-full border border-white/10 bg-white/[.04] px-3 py-2 text-xs font-semibold text-slate-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                className="min-h-10 min-w-0 flex-1 rounded-full border border-white/10 bg-white/[.04] px-3 py-2 text-xs font-semibold text-slate-200 sm:flex-none focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <option value="">{t('All modules')}</option>
                 {MODULES.map((m) => (
