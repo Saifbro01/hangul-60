@@ -1,5 +1,5 @@
 import { useNavigate, Link } from 'react-router-dom';
-import { LogOut, CheckCircle2 } from 'lucide-react';
+import { LogOut, CheckCircle2, Settings, ChevronRight } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useProgress } from '../contexts/ProgressContext';
 import { useSettings } from '../contexts/SettingsContext';
@@ -49,6 +49,20 @@ export default function ProfilePage() {
         <p className="eyebrow">{t('Your account')}</p>
         <h1 className="mt-2 text-[2.4rem] font-semibold leading-tight text-ivory">{t('Profile')}</h1>
       </div>
+
+      <Link
+        to="/settings"
+        className="flex min-h-14 items-center gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 transition hover:bg-accent/20"
+      >
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
+          <Settings size={22} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block text-base font-bold text-ivory">{t('Settings')}</span>
+          <span className="block text-xs text-slate-400">{t('Audio, language, notifications and appearance. Saved on this device; never touches your progress.')}</span>
+        </span>
+        <ChevronRight size={20} className="shrink-0 text-accent" />
+      </Link>
 
       <Card className="space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -127,12 +141,6 @@ export default function ProfilePage() {
           {t('Open saved words')}
         </Link>
       </Card>
-
-      <div className="flex justify-end">
-        <Link to="/settings" className="inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3 py-1.5 text-xs font-semibold text-slate-300 hover:bg-white/5">
-          {t('Settings')}
-        </Link>
-      </div>
 
       <WeekRecap />
 
