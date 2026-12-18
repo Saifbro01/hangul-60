@@ -52,16 +52,11 @@ export default function ProfilePage() {
 
       <Link
         to="/settings"
-        className="flex min-h-14 items-center gap-3 rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 transition hover:bg-accent/20"
+        className="flex min-h-11 items-center gap-2.5 rounded-xl border border-accent/30 bg-accent/[.07] px-3.5 py-2 transition hover:bg-accent/15"
       >
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-accent/20 text-accent">
-          <Settings size={22} />
-        </span>
-        <span className="min-w-0 flex-1">
-          <span className="block text-base font-bold text-ivory">{t('Settings')}</span>
-          <span className="block text-xs text-slate-400">{t('Audio, language, notifications and appearance. Saved on this device; never touches your progress.')}</span>
-        </span>
-        <ChevronRight size={20} className="shrink-0 text-accent" />
+        <Settings size={18} className="shrink-0 text-accent" />
+        <span className="min-w-0 flex-1 truncate text-sm font-semibold text-ivory">{t('Settings')}</span>
+        <ChevronRight size={16} className="shrink-0 text-slate-400" />
       </Link>
 
       <Card className="space-y-5">
